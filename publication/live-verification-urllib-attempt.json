@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-02T15:53:00.870546+00:00",
+  "site_commit": "2ec69da",
+  "checks": [
+    {
+      "path": "/downloads/young-idempotent-polynomial-obstruction.pdf",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "path": "/articles/math-young-idempotent-polynomial-obstruction",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "path": "/data/articles.json",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "path": "/sitemap.xml",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "path": "/feed.xml",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "path": "/pagefind/pagefind-entry.json",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "published": false
+}

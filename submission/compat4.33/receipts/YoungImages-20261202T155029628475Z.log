@@ -1,0 +1,55 @@
+YoungImages.lean:35:82: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -1 • ?x
+in the target expression
+  (↑8)⁻¹ • ((∑ w ∈ parabolicPerms, g w) * (1 + -1 • g t)) = 8⁻¹ • ((∑ w ∈ parabolicPerms, g w) * (1 - g t))
+
+g : W →* E
+⊢ (↑8)⁻¹ • ((∑ w ∈ parabolicPerms, g w) * (1 + -1 • g t)) = 8⁻¹ • ((∑ w ∈ parabolicPerms, g w) * (1 - g t))
+Try this:
+  [apply] abel_nf
+YoungImages.lean:45:82: error: unsolved goals
+g : W →* E
+rows : ∑ w ∈ quad r01 r23, g w = (1 + g r01) * (1 + g r23)
+⊢ 1 + ((-1 • 1) • g c02 + ((-1 • 1) • g c13 + g c02 * g c13)) = 1 + (g c02 * g c13 + (-1 • g c02 + -1 • g c13))
+YoungImages.lean:49:47: warning: This simp argument is unused:
+  neg_one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_mul_neg, one_mul, one_smul, sub_mul, mul_sub, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YoungImages.lean:86:168: error: unsolved goals
+g : W →* E
+g_p : ∀ (i : Fin 3), g (p i) = CompatMatrixObstruction.S i
+⊢ 1 + -1 • CompatMatrixObstruction.S 0 + -1 • CompatMatrixObstruction.S 1 +
+          CompatMatrixObstruction.S 0 * CompatMatrixObstruction.S 1 +
+        CompatMatrixObstruction.S 1 * CompatMatrixObstruction.S 0 +
+      -1 • (CompatMatrixObstruction.S 0 * CompatMatrixObstruction.S 1 * CompatMatrixObstruction.S 0) =
+    1 + -CompatMatrixObstruction.S 0 + -CompatMatrixObstruction.S 1 +
+          CompatMatrixObstruction.S 0 * CompatMatrixObstruction.S 1 +
+        CompatMatrixObstruction.S 1 * CompatMatrixObstruction.S 0 +
+      -(CompatMatrixObstruction.S 0 * CompatMatrixObstruction.S 1 * CompatMatrixObstruction.S 0)
+YoungImages.lean:89:19: warning: This simp argument is unused:
+  neg_one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [permSign_one, permSign_mul, sign_p, neg_mul_neg, one_mul, map_one, map_mul, g_p, one_smul,
+    sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YoungImages.lean:114:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+YoungImages.lean:132:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+YoungImages.lean:163:83: error: unsolved goals
+perm : W →* H 4
+shape : CompatTableaux.Shape
+U : Std 4 shape
+⊢ (↑(∏ c ∈ (↑shape).cells, ((↑shape).rowLen c.1 - c.2 + ((↑shape).colLen c.2 - c.1) - 1)))⁻¹ •
+      ((∑ x ∈ rowPerms shape ↑U, CompatQuotientModel.representation (perm x)) *
+        ∑ x ∈ colPerms shape ↑U, ↑↑(Equiv.Perm.sign x) • CompatQuotientModel.representation (perm x)) =
+    (↑(∏ c ∈ (↑shape).cells, ((↑shape).rowLen c.1 - c.2 + ((↑shape).colLen c.2 - c.1) - 1)))⁻¹ •
+      ((∑ x ∈ rowPerms shape ↑U, ↑CompatQuotientModel.representation.toRingHom (perm x)) *
+        ∑ w ∈ colPerms shape ↑U, ↑↑(Equiv.Perm.sign w) • ↑CompatQuotientModel.representation.toRingHom (perm w))

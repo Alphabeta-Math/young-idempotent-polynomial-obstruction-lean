@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-02T15:45:09.868697+00:00",
+  "repository": "lefttosolve2/open-math-agents",
+  "commit": "0e92283d9a6d87f2b4bd373251c062fa05d8c4d2",
+  "transport": "authenticated GitHub CLI REST API; connector upstream repository access failed",
+  "files": [
+    {
+      "path": "tools/check.sh",
+      "ok": false,
+      "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n"
+    },
+    {
+      "path": "tools/lint.py",
+      "ok": false,
+      "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n"
+    },
+    {
+      "path": "tools/oma_stage.lean",
+      "ok": false,
+      "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n"
+    },
+    {
+      "path": "tools/oma_audit.lean",
+      "ok": false,
+      "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n"
+    },
+    {
+      "path": "tools/proof_checkout.py",
+      "ok": false,
+      "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n"
+    },
+    {
+      "path": "tools/oma.sh",
+      "ok": false,
+      "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n"
+    },
+    {
+      "path": "tools/batch_pr.sh",
+      "ok": false,
+      "error": "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). (HTTP 429)\n"
+    }
+  ]
+}

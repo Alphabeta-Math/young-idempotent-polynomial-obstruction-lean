@@ -1,0 +1,68 @@
+{
+  "status": "compiled and recursively audited",
+  "source_sha256": "3b4596cc43eba43b0ae9673b7af661ff61bf68532d388f2641fabfba5c2b025a",
+  "artifact_sha256": "52033c94dde3bdfec0e0b4b183869c6b94ff375f8d959170a67cd9b88391c132",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_body_byte_identical_to_native": true,
+  "import_path": "helpers.CyclicCommutantSpanning",
+  "import_resolution": "Add compatibility package root to LEAN_PATH; olean deliberately stays under helpers/ to preserve worker write scope.",
+  "native_proof_credit": false,
+  "receipts": [
+    {
+      "source": "helpers/CyclicCommutantSpanning.lean",
+      "source_sha256": "3b4596cc43eba43b0ae9673b7af661ff61bf68532d388f2641fabfba5c2b025a",
+      "command": [
+        "flock",
+        "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+        "timeout",
+        "--kill-after=8s",
+        "180s",
+        "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j1",
+        "helpers/CyclicCommutantSpanning.lean",
+        "-o",
+        "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33/helpers/CyclicCommutantSpanning.olean"
+      ],
+      "cwd": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33",
+      "started_at": "2026-12-02T15:35:09.427467+00:00",
+      "ended_at": "2026-12-02T15:36:29.029857+00:00",
+      "elapsed_seconds_including_slot_wait": 79.60282748600002,
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lean": "leanprover/lean4:v4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "native_proof_credit": false,
+      "upstream_rebuild": false,
+      "timeout_inside_acquired_slot": true
+    },
+    {
+      "source": "helpers/CyclicCommutantSpanningAudit.lean",
+      "source_sha256": "f2246327bbc8a29b5c2585b2e11ed3d8d1fe2ec73ea068c3bcfd844be4868b00",
+      "command": [
+        "flock",
+        "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+        "timeout",
+        "--kill-after=8s",
+        "180s",
+        "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j1",
+        "helpers/CyclicCommutantSpanningAudit.lean"
+      ],
+      "cwd": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33",
+      "started_at": "2026-12-02T15:36:29.035995+00:00",
+      "ended_at": "2026-12-02T15:36:48.634432+00:00",
+      "elapsed_seconds_including_slot_wait": 19.598448646996985,
+      "exit_code": 0,
+      "log_sha256": "738b4410c39dafd37eda102f97b61069ed85ef4e896b48d00b26365f793b4024",
+      "lean": "leanprover/lean4:v4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "native_proof_credit": false,
+      "upstream_rebuild": false,
+      "timeout_inside_acquired_slot": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "time_utc": "2026-12-02T15:38:54.175702+00:00",
+  "scope": "standalone full statement and minimal definition connection only",
+  "files": {
+    "submission/StatementCandidate.lean": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+    "submission/notes/checker-pin.json": "36cfde1b8018f8699d3eb7a43e24a2cb702069b6d8cf8a6d102cfba216e31223",
+    "submission/notes/join-current.txt": "faf01a9c0bfe8151d29e4db880fe3e6ef5a96b4509156d553ec0d09e364024bd",
+    "submission/notes/refresh-receipt.json": "dec2a3d10c8beb2d8e86d547ff8b4eb62156c4c50cc2287444e4cbf57ca01433",
+    "submission/notes/native-statement-connection-attempt1.log": "26418872d4b48bf4e84b8eb6525abce22ebe88a5ce22de46ddc703fc4b11b090",
+    "submission/notes/checker-preparation.md": "8a9a26473bbe3cae1649a13d8555c7e11dd43db2aba8326b6000ecaa7e12e598",
+    "submission/notes/native-statement-connection.json": "9edc2bcc7c3c53b44d2812c7473b807b56b78aa94b45e297edf727058b92d543",
+    "submission/notes/statement-compile.json": "762f6c3a7a0ebb75d1bae618c1924563ace744959d6b57132056661d6d1d1074",
+    "submission/notes/native-statement-connection-attempt1.json": "f164f5582956baaf372aec1b8ced8fafced0c730f192571576324c3b5fc76e5c",
+    "submission/notes/NativeStatementConnectionAttempt1.lean": "0514d1933cc26fe926850d4d296ad1c51444e26bad6749327111e84ba26cd542",
+    "submission/notes/statement-compile.log": "4c1b434255f1384c30172c06110361c71638002c536a61a19171bab6eaf2f7bc",
+    "submission/notes/source-fidelity.md": "45b832a21a722165746675b67c0f9f3c85d833dbb6cbae7b772eb92b063a5e32",
+    "submission/notes/statement-summary.json": "347c44668c576112631cec7bdba333f52a8a2300ad7ab6d020209140713b4dbd",
+    "submission/notes/native-statement-connection.log": "c2c10236711ac17ffec895e0e9ca6b47f811a880ebbd7da563ad625a926f6e5f",
+    "submission/notes/NativeStatementConnection.lean": "2fa4a1015dd0523e5b49b36b0e3df391fa9a7b084c7c42cd49553a28abcf13b9"
+  }
+}

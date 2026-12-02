@@ -1,0 +1,24 @@
+QuotientModel.lean:35:4: error: Type mismatch: After simplification, term
+  congrArg (⇑transfer) (hi_mixed_check i)
+ has type
+  @Eq E
+    (transfer (reflectionMatrix i) * transfer (-dotMatrix (CompatFiniteModel.hi i)) -
+      transfer (-dotMatrix (CompatFiniteModel.lo i)) * transfer (reflectionMatrix i))
+    1
+but is expected to have type
+  @Eq E
+    (transfer (reflectionMatrix i) * transfer (-dotMatrix (OMA.S_mo_469530.hi i)) -
+      transfer (-dotMatrix (OMA.S_mo_469530.lo i)) * transfer (reflectionMatrix i))
+    1
+QuotientModel.lean:36:4: error: Type mismatch: After simplification, term
+  congrArg (⇑transfer) (lo_mixed_check i)
+ has type
+  @Eq E
+    (transfer (-dotMatrix (CompatFiniteModel.hi i)) * transfer (reflectionMatrix i) -
+      transfer (reflectionMatrix i) * transfer (-dotMatrix (CompatFiniteModel.lo i)))
+    1
+but is expected to have type
+  @Eq E
+    (transfer (-dotMatrix (OMA.S_mo_469530.hi i)) * transfer (reflectionMatrix i) -
+      transfer (reflectionMatrix i) * transfer (-dotMatrix (OMA.S_mo_469530.lo i)))
+    1

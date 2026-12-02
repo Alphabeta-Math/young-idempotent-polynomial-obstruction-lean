@@ -1,0 +1,46 @@
+{
+  "CyclicCommutantSpanning.lean": {
+    "sha256": "3b4596cc43eba43b0ae9673b7af661ff61bf68532d388f2641fabfba5c2b025a",
+    "bytes": 2980
+  },
+  "CyclicCommutantSpanning.lean.json": {
+    "sha256": "648814e1c1b6f969281f6430eeeb302886738d1c6be36e1bfc64e1965e16a995",
+    "bytes": 1141
+  },
+  "CyclicCommutantSpanning.lean.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "CyclicCommutantSpanning.olean": {
+    "sha256": "52033c94dde3bdfec0e0b4b183869c6b94ff375f8d959170a67cd9b88391c132",
+    "bytes": 100752
+  },
+  "CyclicCommutantSpanningAudit.lean": {
+    "sha256": "f2246327bbc8a29b5c2585b2e11ed3d8d1fe2ec73ea068c3bcfd844be4868b00",
+    "bytes": 78
+  },
+  "CyclicCommutantSpanningAudit.lean.json": {
+    "sha256": "158bca541a2142e34c65e5c878fbe34a0418f65d7ee20bb741fbc79d2a72ece0",
+    "bytes": 1002
+  },
+  "CyclicCommutantSpanningAudit.lean.log": {
+    "sha256": "738b4410c39dafd37eda102f97b61069ed85ef4e896b48d00b26365f793b4024",
+    "bytes": 85
+  },
+  "README.md": {
+    "sha256": "b84002117cdf65694361679bbc8f0125df61ae6dff0aed1ede7b281ea9129dc8",
+    "bytes": 1606
+  },
+  "check-cyclic.py": {
+    "sha256": "822b38c9bf02a6c17ff6c0b5c81c955de55e0ed31975a562a70c418b22f40a98",
+    "bytes": 3100
+  },
+  "cyclic-extraction.json": {
+    "sha256": "9592c264a2bbfafc0156182dbf7e2b4d2fec90c9481de7a4c117f8a2bb092e67",
+    "bytes": 1119
+  },
+  "cyclic-verification.json": {
+    "sha256": "cd0c105b02c9b10f39fbb72cf5e429a97336e71a4c9a26eaf45b63b71abd985f",
+    "bytes": 2950
+  }
+}

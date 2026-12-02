@@ -1,0 +1,17 @@
+MatrixObstruction.lean:136:58: error: unsolved goals
+k i : Fin 24
+⊢ (if k = i then 1 else 0) = Pi.single k 1 i
+MatrixObstruction.lean:146:8: warning: This simp argument is unused:
+  Module.Basis.repr_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.single_apply, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MatrixObstruction.lean:146:32: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Module.Basis.repr_self, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

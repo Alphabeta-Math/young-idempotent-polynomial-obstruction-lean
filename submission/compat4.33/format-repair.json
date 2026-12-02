@@ -1,0 +1,15 @@
+{
+  "changes": "custom local infix notation expanded to the identical left-associated function applications; formerly global numeric resource allowances scoped per declaration",
+  "mathematical_statement_or_logic_changed": false,
+  "sources": {
+    "SparseCertificate.lean": {
+      "before_sha256": "135bca9c60e025b9b641e59baeda3c46050ec93da165cc563d4f2f0937bd936d",
+      "after_sha256": "8d68022c64fe4b8c3839b8b368b199b4d8d16c2a62cecbc7ae2752682b48672f"
+    },
+    "YoungImages.lean": {
+      "before_sha256": "fc027eacbd81faed49adb3cbeab730cd632113aa2400e5942cff76f6b535e8e9",
+      "after_sha256": "493b898218c3ae38700a8df776018df465d7f6a4b7d6312a7d864413f52a8e21"
+    }
+  },
+  "trusted_compilation": "pending after official lint admission; no modular/helper rebuild"
+}

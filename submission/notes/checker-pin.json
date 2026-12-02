@@ -1,0 +1,26 @@
+{
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": {
+    "url": "https://github.com/leanprover-community/mathlib4",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+    "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "name": "mathlib",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "v4.33.1",
+    "inherited": false,
+    "configFile": "lakefile.lean"
+  },
+  "actual_pin_files": {
+    "/home/lazyinspirit/Projects/open-math-agents/.oma/formal-conjectures/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "/home/lazyinspirit/Projects/open-math-agents/.oma/formal-conjectures/lake-manifest.json": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+  },
+  "fresh_live_protocol_sha256": "faf01a9c0bfe8151d29e4db880fe3e6ef5a96b4509156d553ec0d09e364024bd",
+  "checker_fresh_downloads": "rate-limited; see refresh-receipt.json",
+  "statement_token_counts": {
+    "theorem": 1,
+    "sorry": 1
+  }
+}

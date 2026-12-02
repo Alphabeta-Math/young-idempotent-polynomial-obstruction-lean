@@ -1,0 +1,27 @@
+{
+  "source": "helpers/CyclicCommutantSpanning.lean",
+  "source_sha256": "3b4596cc43eba43b0ae9673b7af661ff61bf68532d388f2641fabfba5c2b025a",
+  "command": [
+    "flock",
+    "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+    "timeout",
+    "--kill-after=8s",
+    "180s",
+    "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j1",
+    "helpers/CyclicCommutantSpanning.lean",
+    "-o",
+    "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33/helpers/CyclicCommutantSpanning.olean"
+  ],
+  "cwd": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33",
+  "started_at": "2026-12-02T15:35:09.427467+00:00",
+  "ended_at": "2026-12-02T15:36:29.029857+00:00",
+  "elapsed_seconds_including_slot_wait": 79.60282748600002,
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "native_proof_credit": false,
+  "upstream_rebuild": false,
+  "timeout_inside_acquired_slot": true
+}

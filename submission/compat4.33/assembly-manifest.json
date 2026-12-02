@@ -1,0 +1,45 @@
+{
+  "source_files": [
+    {
+      "source": "FiniteModel.lean",
+      "sha256": "dfaf1381a9599612f849455c5f4b6d3c3e6c431561748fa9ee654dd48f500181"
+    },
+    {
+      "source": "SparseCertificate.lean",
+      "sha256": "8d68022c64fe4b8c3839b8b368b199b4d8d16c2a62cecbc7ae2752682b48672f"
+    },
+    {
+      "source": "helpers/CyclicCommutantSpanning.lean",
+      "sha256": "3b4596cc43eba43b0ae9673b7af661ff61bf68532d388f2641fabfba5c2b025a"
+    },
+    {
+      "source": "MatrixObstruction.lean",
+      "sha256": "3c40451969e9887aa95d4320ab81e5c9934cdb96a83f762970d572bfd0678b55"
+    },
+    {
+      "source": "TableauData.lean",
+      "sha256": "6b5a7ef2cc328e06dcd10fb4c3d552173e2353f1fe0b5c054d7196953900b67d"
+    },
+    {
+      "source": "QuotientModel.lean",
+      "sha256": "26f16ad2bb4b5b852500fa0a61c8dcdc3275fe6e444a32869bc736522e8d7072"
+    },
+    {
+      "source": "YoungImages.lean",
+      "sha256": "493b898218c3ae38700a8df776018df465d7f6a4b7d6312a7d864413f52a8e21"
+    },
+    {
+      "source": "CompatDisproof.lean",
+      "sha256": "c0e8d1985a365bac9427cbff0d0ad1ea38533397f1e4b88dec135ad6bb3bf926"
+    }
+  ],
+  "statement_sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+  "local_sha256": "521d9f66471292f8df9d312a703b277aa34fa97f93d9705a14e2b98aefa28726",
+  "official_sha256": "1120b6e20fe00504d2871544077a5fa5b32a0f78edeb6588c412a752a344edca",
+  "only_difference": "the frozen problem-statement module import; mathematical definitions/proofs unchanged",
+  "official_namespace": "OMA.S_mo_469530",
+  "theorem": "OMA.disproof",
+  "target": "not OMA.S_mo_469530.Crc",
+  "all_complex_polynomials": true,
+  "native_proof_credit": false
+}

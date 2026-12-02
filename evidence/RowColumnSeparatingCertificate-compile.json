@@ -26,9 +26,24 @@
   },
   "axioms": {
     "code": 0,
-    "output": "'RowColumnSeparatingCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    "output": "'FailureForNormalizedRowColumnIdempotents' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ParabolicSandwichFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ParabolicSandwichDegreeGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowColumnTripleProductDegree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EvaluatedRegularModuleNoncollapse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CoinvariantModel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CyclicCommutantSpanning' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowColumnSeparatingCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FailureForSeminormalIdempotents' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeminormalSeparatingCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FailureOfSymmetricIdealReduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreeStrandExamplesVanish' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PolynomialCollapseOverTheCentre' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SymmetricGroupCoxeterPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DegenerateAffineHeckeAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StandardYoungTableau' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DominanceOnPartitions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TableauRowColumnStabilizers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeminormalTableauProjector' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DegenerateAffineHeckePBW' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "ok": true,
   "workspace_sha256": "650f1b541f90205d3945c2297976ad753db104865f15b8b68ad6d03bdb2dc324",
-  "olean_sha256": "4a73359ff1d7cd193fd577339d0d4c46727745fb02c08d62f76caac3755533ef"
+  "olean_sha256": "67685e2fe7eb748778a4fc5df318168f2a9d19cf47f6333db7db6682dd528c1e",
+  "finalLibraryAudit": {
+    "sourceSha256": "6c88908942d37e73ed1a8d5e91ff131c32a2b6d55a0a05cb854312254d91ac53",
+    "oleanSha256": "67685e2fe7eb748778a4fc5df318168f2a9d19cf47f6333db7db6682dd528c1e",
+    "previousOleanSha256": "4a73359ff1d7cd193fd577339d0d4c46727745fb02c08d62f76caac3755533ef",
+    "command": [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/evidence/final-library-axioms.lean"
+    ],
+    "log": "evidence/final-library-axioms.log",
+    "timestamp": "2026-12-02T16:09:38.845Z"
+  }
 }

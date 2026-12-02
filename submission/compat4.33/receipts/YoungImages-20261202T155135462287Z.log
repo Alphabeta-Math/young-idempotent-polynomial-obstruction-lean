@@ -1,0 +1,39 @@
+YoungImages.lean:38:82: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -?r • ?x
+in the target expression
+  (↑8)⁻¹ • ((∑ w ∈ parabolicPerms, g w) * (1 + -1 • g t)) = 8⁻¹ • ((∑ w ∈ parabolicPerms, g w) * (1 - g t))
+
+g : W →* E
+⊢ (↑8)⁻¹ • ((∑ w ∈ parabolicPerms, g w) * (1 + -1 • g t)) = 8⁻¹ • ((∑ w ∈ parabolicPerms, g w) * (1 - g t))
+Try this:
+  [apply] abel_nf
+YoungImages.lean:48:82: error: unsolved goals
+g : W →* E
+rows : ∑ w ∈ quad r01 r23, g w = (1 + g r01) * (1 + g r23)
+⊢ 1 + ((-1 • 1) • g c02 + ((-1 • 1) • g c13 + g c02 * g c13)) = 1 + (g c02 * g c13 + (-1 • g c02 + -1 • g c13))
+YoungImages.lean:52:47: warning: This simp argument is unused:
+  neg_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_mul_neg, one_mul, one_smul, one_smul, sub_mul, mul_sub, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YoungImages.lean:89:168: error: unsolved goals
+g : W →* E
+g_p : ∀ (i : Fin 3), g (p i) = CompatMatrixObstruction.S i
+⊢ 1 + -1 • CompatMatrixObstruction.S 0 + -1 • CompatMatrixObstruction.S 1 +
+          CompatMatrixObstruction.S 0 * CompatMatrixObstruction.S 1 +
+        CompatMatrixObstruction.S 1 * CompatMatrixObstruction.S 0 +
+      -1 • (CompatMatrixObstruction.S 0 * CompatMatrixObstruction.S 1 * CompatMatrixObstruction.S 0) =
+    1 + -CompatMatrixObstruction.S 0 + -CompatMatrixObstruction.S 1 +
+          CompatMatrixObstruction.S 0 * CompatMatrixObstruction.S 1 +
+        CompatMatrixObstruction.S 1 * CompatMatrixObstruction.S 0 +
+      -(CompatMatrixObstruction.S 0 * CompatMatrixObstruction.S 1 * CompatMatrixObstruction.S 0)
+YoungImages.lean:92:19: warning: This simp argument is unused:
+  neg_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [permSign_one, permSign_mul, sign_p, neg_mul_neg, one_mul, map_one, map_mul, g_p, one_smul,
+    one_smul, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

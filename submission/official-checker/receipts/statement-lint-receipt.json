@@ -1,0 +1,15 @@
+{
+  "time_utc": "2026-12-02T15:42:55.444784+00:00",
+  "command": [
+    "python3",
+    "-I",
+    "tools/lint.py",
+    "statements/mo-469530.lean",
+    "data/catalog.json"
+  ],
+  "exit_code": 0,
+  "statement_sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+  "lint_sha256": "5a5dc580e29a3cab0bca9094f77480545baa07dab2f3431c7a02370291b1814c",
+  "verdict_sha256": "c496c9028d3b2cd7415ff238fb67e02cb554680cfb223c60f22e76fc9a3239e6",
+  "scope": "Exact trusted static lint only; no Lean compilation or proof credit. Official checker compilation pending exclusive native build release."
+}

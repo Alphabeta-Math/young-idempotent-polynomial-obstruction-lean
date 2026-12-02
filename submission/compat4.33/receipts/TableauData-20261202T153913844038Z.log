@@ -1,0 +1,3 @@
+TableauData.lean:191:11: error(lean.invalidField): Invalid field `sum_rowLens_eq_card`: The environment does not contain `YoungDiagram.sum_rowLens_eq_card`, so it is not possible to project the field `sum_rowLens_eq_card` from an expression
+  ↑d
+of type `YoungDiagram`

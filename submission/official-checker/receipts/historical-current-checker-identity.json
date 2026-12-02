@@ -1,0 +1,14 @@
+{
+  "time_utc": "2026-12-02T09:59:16.275071+00:00",
+  "fresh_head": "c18e30531e28f7aa093a86eeea84eb3cab5055f9",
+  "fresh_tools_tree": "2daf2b5f3b6f1cd923e117bac4475e6de6edf2ee",
+  "old_actual_checker_source_commit": "b19f4939a2a43b75b6d14d27b0a2d2d1706ed818",
+  "identical_Git_blobs": {
+    "check.sh": "9388ae4d306e65d3bd48e89a6a1e17bc8a8da916",
+    "lint.py": "e4c9765c06bf5de2caecb236364bc6a171671348",
+    "oma.sh": "19b9ccd4e3c89daf2129ce91b17b1872541e18a5"
+  },
+  "conclusion": "Actual statement compiler/lint/oma scripts used are byte-identical to the fresh main versions; no repeated compilation is required for these unchanged checker inputs.",
+  "batch_script_changed": true,
+  "batch_script_current_blob": "fc84cc1819c33cc73c11090a8516f595f0b45484"
+}

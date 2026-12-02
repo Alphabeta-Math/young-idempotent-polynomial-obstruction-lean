@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "stderr": "unexpected end of JSON input\n",
+  "time": "2026-12-02T16:07:41.906047+00:00",
+  "note": "Same deterministic Git tree request retried through CLI after connector ReadTimeout; no ref or PR existed."
+}

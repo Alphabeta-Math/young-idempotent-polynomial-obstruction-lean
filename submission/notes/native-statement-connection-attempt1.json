@@ -1,0 +1,23 @@
+{
+  "command": [
+    "flock",
+    "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+    "timeout",
+    "--kill-after=8s",
+    "240s",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/notes/NativeStatementConnection.lean"
+  ],
+  "cwd": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean",
+  "returncode": 1,
+  "elapsed_seconds": 5.292899131774902,
+  "source_sha256": "0514d1933cc26fe926850d4d296ad1c51444e26bad6749327111e84ba26cd542",
+  "statement_sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+  "native_endpoint_sha256": "4e45ab576e7ba3359bc60051400a0921f8790bb116094bec03ebade9e9f9a013",
+  "log_sha256": "26418872d4b48bf4e84b8eb6525abce22ebe88a5ce22de46ddc703fc4b11b090",
+  "purpose": "definition equality only; no native proof credit or state changes",
+  "claim": "public Crc = native all-size Crc by rfl"
+}

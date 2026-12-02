@@ -1,0 +1,21 @@
+import Proofs
+#print axioms FailureForNormalizedRowColumnIdempotents
+#print axioms ParabolicSandwichFactorization
+#print axioms ParabolicSandwichDegreeGap
+#print axioms RowColumnTripleProductDegree
+#print axioms EvaluatedRegularModuleNoncollapse
+#print axioms CoinvariantModel
+#print axioms CyclicCommutantSpanning
+#print axioms RowColumnSeparatingCertificate
+#print axioms FailureForSeminormalIdempotents
+#print axioms SeminormalSeparatingCertificate
+#print axioms FailureOfSymmetricIdealReduction
+#print axioms ThreeStrandExamplesVanish
+#print axioms PolynomialCollapseOverTheCentre
+#print axioms SymmetricGroupCoxeterPresentation
+#print axioms DegenerateAffineHeckeAlgebra
+#print axioms StandardYoungTableau
+#print axioms DominanceOnPartitions
+#print axioms TableauRowColumnStabilizers
+#print axioms SeminormalTableauProjector
+#print axioms DegenerateAffineHeckePBW

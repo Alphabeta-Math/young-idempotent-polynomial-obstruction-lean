@@ -1,0 +1,28 @@
+{
+  "native_source": "Proofs/CoinvariantModel.lean",
+  "native_source_sha256": "c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+  "extracted_sections": [
+    "exponents/artin/swap",
+    "sparse dot and reflection columns",
+    "sparse composition correctness and commuting dots",
+    "cyclic columns",
+    "Coxeter and mixed generator relations"
+  ],
+  "compiler": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "native_credit": false,
+  "additional_verified_native_sources": {
+    "Proofs/RowColumnSeparatingCertificate.lean": "6c88908942d37e73ed1a8d5e91ff131c32a2b6d55a0a05cb854312254d91ac53",
+    "Proofs/CyclicCommutantSpanning.lean": "462fd5a0edb1c6180560f75c03c6a719db2cbf6af880eba8a42c6168908337d0",
+    "Proofs/FailureForNormalizedRowColumnIdempotents.lean": "4e45ab576e7ba3359bc60051400a0921f8790bb116094bec03ebade9e9f9a013",
+    "Proofs/DominanceOnPartitions.lean": "b34d55990044be6f762e507e34fbc1b4affb12861cb5503ef4b7aee8afc114f8"
+  },
+  "statement_source_sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+  "source_connection": "submission/notes/native-statement-connection.json establishes public Crc = extracted native Crc by rfl; proof port independently checks explicit quotient model and all-degree certificate",
+  "local_mathlib_backport": {
+    "file": "TableauData.lean",
+    "declaration": "CompatTableaux.sum_rowLens_eq_card",
+    "source": "pinned65d730 Mathlib.Combinatorics.Young.YoungDiagram.sum_rowLens_eq_card",
+    "method": "same elementary fiber-cardinality proof reconstructed on pinned0df444 APIs"
+  }
+}

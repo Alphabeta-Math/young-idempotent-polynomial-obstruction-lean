@@ -1,0 +1,25 @@
+{
+  "source": "YoungImages.lean",
+  "source_sha256": "1d09e2c6683ea94c778bcfa8e03d9f6395f0d27777657ee3d2d47b6020118c19",
+  "command": [
+    "bash",
+    "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+    "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+    "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j1",
+    "-o",
+    "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33/.lake/build/lib/lean/YoungImages.olean",
+    "YoungImages.lean"
+  ],
+  "lean_path": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "exit_code": 1,
+  "elapsed_seconds": 3.025791150997975,
+  "log": "receipts/YoungImages-20261202T155135462287Z.log",
+  "log_sha256": "55f8e7abfd4c4268e7d980e99ea6d71ee4666d3a74a7b6a38bf0071ada35560f",
+  "artifact": null,
+  "artifact_sha256": null,
+  "native_proof_credit": false,
+  "upstream_rebuild": false
+}

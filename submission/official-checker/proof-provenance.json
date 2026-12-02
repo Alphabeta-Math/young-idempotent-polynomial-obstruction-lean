@@ -1,0 +1,11 @@
+{
+  "source_origin": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33/OfficialDisproofCandidate.lean",
+  "proof_source_sha256": "1120b6e20fe00504d2871544077a5fa5b32a0f78edeb6588c412a752a344edca",
+  "statement_sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+  "statement_acceptance_verdict_sha256": "9f7930d1a02237ce710a685f62e5aa096b2e30e969c37fff4ab55d11109973f2",
+  "checker_sha256": "03997bded097075142ab95571f088482a7136b2c1c642ec0d03b4ca8f43b2018",
+  "lint_sha256": "5a5dc580e29a3cab0bca9094f77480545baa07dab2f3431c7a02370291b1814c",
+  "freshness_limit": "Fresh upstream head metadata0e92283d was available, selected script contents returned429; no new bytes or identity assumed. Existing historical trusted scripts remain unchanged.",
+  "previous_lint_rejected_source_sha256": "4bf2277c45ee14452f889f0e89d3b31f922ff0aaf8f34eab744082e2c4f3418e",
+  "format_repair_evidence": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33/format-repair.json"
+}

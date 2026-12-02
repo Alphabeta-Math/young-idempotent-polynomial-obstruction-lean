@@ -8,7 +8,7 @@
   "visibility": "public",
   "lean": "leanprover/lean4:v4.36.0-rc2",
   "mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
-  "deferCloseout": true,
+  "deferCloseout": false,
   "defectReport": "https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md",
   "itemImports": {
     "EvaluatedRegularModuleNoncollapse": [

@@ -1,0 +1,31 @@
+{
+  "time_utc": "2026-12-02T15:43:32.609182+00:00",
+  "command": [
+    "flock",
+    "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+    "timeout",
+    "--kill-after=8s",
+    "1900s",
+    "bash",
+    "tools/check.sh",
+    "statements/mo-469530.lean",
+    "receipts/statement-verdict.json"
+  ],
+  "cwd": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/official-checker",
+  "exit_code": 0,
+  "elapsed_seconds": 11.142605774002732,
+  "statement_sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+  "checker_sha256": "03997bded097075142ab95571f088482a7136b2c1c642ec0d03b4ca8f43b2018",
+  "lint_sha256": "5a5dc580e29a3cab0bca9094f77480545baa07dab2f3431c7a02370291b1814c",
+  "provenance_sha256": "66cce9ec2ee048c99fb833f9c1ed03d767a78d5fe5299ff8a104cac061805791",
+  "resource_shim_sha256": "f92abe6cff8d1fdb7bea88e9cfa361ded1a17aeda1c10cfb8a92c56c04e04f57",
+  "resource_adjustment": "Unchanged checker invokes PATH shim; only lake env lean gets -j1. Strict autoImplicit flags remain from trusted check.sh.",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verdict_sha256": "9f7930d1a02237ce710a685f62e5aa096b2e30e969c37fff4ab55d11109973f2",
+  "scope": "Local official-script check, not remote CI; intentional statement hole only; no proof credit.",
+  "upstream_rebuild": false,
+  "shared_checkout_mutated": false
+}

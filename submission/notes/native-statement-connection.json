@@ -1,0 +1,24 @@
+{
+  "command": [
+    "flock",
+    "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+    "timeout",
+    "--kill-after=8s",
+    "240s",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/notes/NativeStatementConnection.lean"
+  ],
+  "cwd": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean",
+  "returncode": 0,
+  "elapsed_seconds": 7.228098154067993,
+  "source_sha256": "2fa4a1015dd0523e5b49b36b0e3df391fa9a7b084c7c42cd49553a28abcf13b9",
+  "statement_sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+  "native_endpoint_sha256": "4e45ab576e7ba3359bc60051400a0921f8790bb116094bec03ebade9e9f9a013",
+  "log_sha256": "c2c10236711ac17ffec895e0e9ca6b47f811a880ebbd7da563ad625a926f6e5f",
+  "purpose": "definition equality only; no native proof credit or state changes",
+  "claim": "public Crc = native all-size Crc by rfl",
+  "connection_only_adjustment": "noncomputable section avoids imported TauCeti specialization executable-code compiler error; public statement unchanged"
+}

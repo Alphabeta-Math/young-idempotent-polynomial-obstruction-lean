@@ -1,0 +1,25 @@
+{
+  "source": "StatementCandidate.lean",
+  "source_sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+  "command": [
+    "bash",
+    "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+    "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+    "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j1",
+    "-o",
+    "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33/.lake/build/lib/lean/StatementCandidate.olean",
+    "StatementCandidate.lean"
+  ],
+  "lean_path": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/compat4.33/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/lazyinspirit/Projects/wreath-mixed-hom-lean/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "exit_code": 0,
+  "elapsed_seconds": 22.146857622996322,
+  "log": "receipts/StatementCandidate-20261202T153724355175Z.log",
+  "log_sha256": "7a6f91af7cb541272544debbc978cce805854c101602eb196125c57186956854",
+  "artifact": ".lake/build/lib/lean/StatementCandidate.olean",
+  "artifact_sha256": "cb941be4148efc181a5f5200544d7589ccbad7b61c56df4eda6b90ce32726ca9",
+  "native_proof_credit": false,
+  "upstream_rebuild": false
+}

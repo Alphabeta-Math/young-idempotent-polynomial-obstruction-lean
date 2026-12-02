@@ -1,0 +1,74 @@
+{
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "trusted_script_commit": "b19f4939a2a43b75b6d14d27b0a2d2d1706ed818",
+  "historical_identity_verified_head": "c18e30531e28f7aa093a86eeea84eb3cab5055f9",
+  "freshness_limit": "Script identity was verified against c18e305 on 2026-12-02; no new network freshness claim. This runner is a local check, not remote CI.",
+  "isolation": "Private Git metadata reads source object store through alternates; only pinned lakefile, manifest, and toolchain checked out. No shared build directory is linked. Matching packages are read through a symlink.",
+  "clone_note": "Ordinary shared clone failed locally because source is a partial clone with unavailable unrelated objects; no fetch was retried. Minimal alternate-object checkout avoids those unrelated objects.",
+  "shared_checkout_mutated": false,
+  "upstream_rebuild": false,
+  "files": {
+    "tools/check.sh": {
+      "sha256": "03997bded097075142ab95571f088482a7136b2c1c642ec0d03b4ca8f43b2018",
+      "origin": "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/current-protocol/tools__check.sh"
+    },
+    "tools/large_proofs.txt": {
+      "sha256": "7a9617c892e3ae0df7920a030c333b7e0b64b939b23035a7c17596a24b482c73",
+      "origin": "/home/lazyinspirit/Projects/open-math-agents git b19f4939a2a43b75b6d14d27b0a2d2d1706ed818:tools/large_proofs.txt"
+    },
+    "tools/lint.py": {
+      "sha256": "5a5dc580e29a3cab0bca9094f77480545baa07dab2f3431c7a02370291b1814c",
+      "origin": "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/current-protocol/tools__lint.py"
+    },
+    "tools/oma_audit.lean": {
+      "sha256": "a02f308e18dd140361e4a3f32d2f115dea2b9bcc8d699811cf9dcb8da32b506c",
+      "origin": "/home/lazyinspirit/Projects/open-math-agents git b19f4939a2a43b75b6d14d27b0a2d2d1706ed818:tools/oma_audit.lean"
+    },
+    "tools/oma_stage.lean": {
+      "sha256": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4",
+      "origin": "/home/lazyinspirit/Projects/open-math-agents git b19f4939a2a43b75b6d14d27b0a2d2d1706ed818:tools/oma_stage.lean"
+    },
+    "tools/proof_checkout.py": {
+      "sha256": "369fd772f51cea7e16f76337da8f37641182d68771ecfa0f3be0841afb855b0f",
+      "origin": "/home/lazyinspirit/Projects/open-math-agents git b19f4939a2a43b75b6d14d27b0a2d2d1706ed818:tools/proof_checkout.py"
+    },
+    "runtime/data/catalog.json": {
+      "sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+      "origin": "/home/lazyinspirit/Projects/open-math-agents/data/catalog.json",
+      "ignored_runtime_copy": true
+    },
+    "runtime/data/extra.json": {
+      "sha256": "e48871bb7f1b00596561f85b02328f17b5991562b57fbbd0fe9cc932d7a56a0a",
+      "origin": "/home/lazyinspirit/Projects/open-math-agents/data/extra.json",
+      "ignored_runtime_copy": true
+    },
+    "runtime/data/extra2.json": {
+      "sha256": "d85c52385b56273779f8a604937baa91146000713cdc61dbe7c27d3895c04a7b",
+      "origin": "/home/lazyinspirit/Projects/open-math-agents/data/extra2.json",
+      "ignored_runtime_copy": true
+    },
+    "runtime/data/extra3.json.gz": {
+      "sha256": "4e11e7ac496237d2d45725701ddd92ea9cf95a5b8938934182d0796018724a84",
+      "origin": "/home/lazyinspirit/Projects/open-math-agents/data/extra3.json.gz",
+      "ignored_runtime_copy": true
+    },
+    "runtime/data/placeholders.json": {
+      "sha256": "98184f51c141da93a807c219b9a73241229e1c4ef1ec610260dbd4278b18be50",
+      "origin": "/home/lazyinspirit/Projects/open-math-agents/data/placeholders.json",
+      "ignored_runtime_copy": true
+    },
+    "statements/mo-469530.lean": {
+      "sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+      "origin": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/StatementCandidate.lean"
+    }
+  },
+  "cache_semantics": "Package symlink is not a read-only filesystem mount. Reused cache is treated as read-only; no lake build, update, or upstream rebuild is invoked for this statement.",
+  "available_pinned_root_files": [
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain"
+  ],
+  "alternates_origin": "/home/lazyinspirit/Projects/open-math-agents/.oma/formal-conjectures/.git/objects"
+}

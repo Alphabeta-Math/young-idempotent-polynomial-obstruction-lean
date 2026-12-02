@@ -1,0 +1,19 @@
+{
+  "command": [
+    "flock",
+    "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/StatementCandidate.lean"
+  ],
+  "cwd": "/home/lazyinspirit/Projects/open-math-agents/.oma/formal-conjectures",
+  "returncode": 0,
+  "elapsed_seconds": 137.33663392066956,
+  "source_sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+  "log_sha256": "4c1b434255f1384c30172c06110361c71638002c536a61a19171bab6eaf2f7bc",
+  "lean": "v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "native_state_edited": false
+}

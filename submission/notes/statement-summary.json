@@ -1,0 +1,41 @@
+{
+  "time_utc": "2026-12-02T15:38:54.175702+00:00",
+  "statement": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/StatementCandidate.lean",
+  "statement_sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4",
+  "namespace": "OMA.S_mo_469530",
+  "closed_main_type": "Crc",
+  "native_connection": "rfl equality to exact native Crc let-block extracted from verified FailureForNormalizedRowColumnIdempotents",
+  "statement_compile": "pass; intentional main placeholder only; not completed proof evidence",
+  "native_connection_compile": "pass; no main placeholder in connection helper",
+  "official_checker_statement_verdict": "separate runner owned by young_prior_work; not claimed here",
+  "disproof_compilation_and_axiom_audit": "separate proof-port task; not claimed here",
+  "pure_definition_port_changes": "none; selected old Mathlib import paths only",
+  "connection_only_adjustment": "noncomputable section suppresses imported TauCeti swap-specialization executable-code requirement; public definitions identical",
+  "ambient_main_parameters": false,
+  "imports": [
+    "Mathlib.Data.Complex.Basic",
+    "Mathlib.LinearAlgebra.FreeAlgebra",
+    "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+    "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+    "Mathlib.Algebra.MvPolynomial.Eval",
+    "Mathlib.Combinatorics.Young.YoungDiagram",
+    "Mathlib.GroupTheory.Perm.Sign",
+    "Mathlib.Algebra.Group.Subgroup.Lattice"
+  ],
+  "theorem_declarations": [
+    "main"
+  ],
+  "intentional_holes": 1,
+  "native_source_or_state_edits": false,
+  "frozen_english_edits": false,
+  "remote_writes_or_commits": false,
+  "cached_trusted_checker_files": {
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/current-protocol/tools__check.sh": "03997bded097075142ab95571f088482a7136b2c1c642ec0d03b4ca8f43b2018",
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/current-protocol/tools__lint.py": "5a5dc580e29a3cab0bca9094f77480545baa07dab2f3431c7a02370291b1814c",
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/current-protocol/tools__oma.sh": "5fa58ef50a3dc406a05c0f34fa487c1606e4958d50009475417a3cbae2e5bd33",
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/current-protocol/current-tools__batch_pr.sh": "8c4b74a516b18c94fcdf256ef95f781f9e55281aaa15b1d7c53f94bef17a4125",
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/current-protocol/current-checker-identity.json": "1bcb97fc8d89398af0deaa0089a5581ed4a19c966c956dff50379a302e92669d",
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/current-protocol/policy-reading.json": "29b0f65566a5b5430932de05800fb3aa9e1b6ae45be7b3f2cafcfcfb5b98e94e"
+  },
+  "fresh_selected_checker_files": "429; no additional retries; see refresh-receipt.json"
+}

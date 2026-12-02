@@ -1,0 +1,7 @@
+/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/notes/NativeStatementConnection.lean:76:4: error: failed to compile definition, compiler IR check failed at `adjacent`. Error: depends on declaration 'Equiv.swap._at_.TauCeti.BraidGroup.transposition.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/notes/NativeStatementConnection.lean:126:21: warning: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

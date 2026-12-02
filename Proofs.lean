@@ -1,1 +1,20 @@
--- Generated imports are added at completion.
+import Proofs.FailureForNormalizedRowColumnIdempotents
+import Proofs.ParabolicSandwichFactorization
+import Proofs.ParabolicSandwichDegreeGap
+import Proofs.RowColumnTripleProductDegree
+import Proofs.EvaluatedRegularModuleNoncollapse
+import Proofs.CoinvariantModel
+import Proofs.CyclicCommutantSpanning
+import Proofs.RowColumnSeparatingCertificate
+import Proofs.FailureForSeminormalIdempotents
+import Proofs.SeminormalSeparatingCertificate
+import Proofs.FailureOfSymmetricIdealReduction
+import Proofs.ThreeStrandExamplesVanish
+import Proofs.PolynomialCollapseOverTheCentre
+import Proofs.SymmetricGroupCoxeterPresentation
+import Proofs.DegenerateAffineHeckeAlgebra
+import Proofs.StandardYoungTableau
+import Proofs.DominanceOnPartitions
+import Proofs.TableauRowColumnStabilizers
+import Proofs.SeminormalTableauProjector
+import Proofs.DegenerateAffineHeckePBW

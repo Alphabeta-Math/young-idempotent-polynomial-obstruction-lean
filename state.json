@@ -9,7 +9,7 @@
     "visibility": "public",
     "lean": "leanprover/lean4:v4.36.0-rc2",
     "mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
-    "deferCloseout": true,
+    "deferCloseout": false,
     "defectReport": "https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md",
     "itemImports": {
       "EvaluatedRegularModuleNoncollapse": [
@@ -231,27 +231,27 @@
   },
   "proved": {
     "CyclicCommutantSpanning": "462fd5a0edb1c6180560f75c03c6a719db2cbf6af880eba8a42c6168908337d0",
+    "SymmetricGroupCoxeterPresentation": "aa3aaf16592d7e95fd6e7072e64256daf2fb060e5e46d02b6e23c3b5909f42cd",
     "StandardYoungTableau": "1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
     "DominanceOnPartitions": "b34d55990044be6f762e507e34fbc1b4affb12861cb5503ef4b7aee8afc114f8",
+    "DegenerateAffineHeckeAlgebra": "3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
     "TableauRowColumnStabilizers": "95b63ae6c9cb70d7e245fe81caefb7c591e5374073210916c361fb637fb38f84",
     "SeminormalTableauProjector": "2d8f4dea21e26885fa8609aef35ab610ea182d4152c2051f0670f2cb8695ebe6",
-    "SymmetricGroupCoxeterPresentation": "aa3aaf16592d7e95fd6e7072e64256daf2fb060e5e46d02b6e23c3b5909f42cd",
-    "DegenerateAffineHeckeAlgebra": "3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
-    "DegenerateAffineHeckePBW": "0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
     "CoinvariantModel": "c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+    "DegenerateAffineHeckePBW": "0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
     "ParabolicSandwichFactorization": "9a62536f0649cbd66edf972db7d8e16164449b0cc247fbe2896532485c0b4634",
-    "ThreeStrandExamplesVanish": "e4761b97042ff452df2a23389efb58b2ea13b5d710e0a474f723b33e08dddf88",
-    "FailureOfSymmetricIdealReduction": "9641c820017de28e1b146c48e4b1c942acbfe5e49a80442241ca25ab6f275849",
     "RowColumnSeparatingCertificate": "6c88908942d37e73ed1a8d5e91ff131c32a2b6d55a0a05cb854312254d91ac53",
-    "ParabolicSandwichDegreeGap": "85c56f3976d95bc498c00c199f14f6d8e6a5c5423fc427fed846814018ea2310",
-    "FailureForNormalizedRowColumnIdempotents": "4e45ab576e7ba3359bc60051400a0921f8790bb116094bec03ebade9e9f9a013",
     "SeminormalSeparatingCertificate": "da0c1e195dc6d1494d9b499814075dbc226d1d104259fb864db91464862f0cab",
+    "FailureOfSymmetricIdealReduction": "9641c820017de28e1b146c48e4b1c942acbfe5e49a80442241ca25ab6f275849",
+    "ThreeStrandExamplesVanish": "e4761b97042ff452df2a23389efb58b2ea13b5d710e0a474f723b33e08dddf88",
     "PolynomialCollapseOverTheCentre": "b88928a4db92a66a2d81cd116e99c4034597c817082a0b438e9dad1ba9978eaf",
-    "EvaluatedRegularModuleNoncollapse": "406133078aae2fb4509ff882135262330981127104272d6a08c800a9a056449e",
+    "FailureForNormalizedRowColumnIdempotents": "4e45ab576e7ba3359bc60051400a0921f8790bb116094bec03ebade9e9f9a013",
+    "ParabolicSandwichDegreeGap": "85c56f3976d95bc498c00c199f14f6d8e6a5c5423fc427fed846814018ea2310",
+    "FailureForSeminormalIdempotents": "96d70d643ca0022637c54ec9609580dd50f6e643f3738be026d921fa9dbd0906",
     "RowColumnTripleProductDegree": "dbf8690319498a01dc5fbd28b1b72cc61470a1f94014f4ffa85aa4549ca15f14",
-    "FailureForSeminormalIdempotents": "96d70d643ca0022637c54ec9609580dd50f6e643f3738be026d921fa9dbd0906"
+    "EvaluatedRegularModuleNoncollapse": "406133078aae2fb4509ff882135262330981127104272d6a08c800a9a056449e"
   },
-  "complete": false,
+  "complete": true,
   "proofProgress": {
     "DominanceOnPartitions": {
       "proof": "by\n  intro n\n  let Partition := {d : YoungDiagram // YoungDiagram.card d = n}\n  -- Zero-based row indices below r represent the first r parts of the partition.\n  let prefixSum := fun (d : Partition) (r : Nat) =>\n    Finset.sum (Finset.range r) (YoungDiagram.rowLen d.val)\n  -- Every occupied row meets the first column by down-closure.\n  have row_index_lt (d : Partition) (c : Nat × Nat) (hc : c ∈ d.val.cells) :\n      c.1 < (YoungDiagram.rowLens d.val).length := by\n    rw [YoungDiagram.length_rowLens, ← YoungDiagram.mem_iff_lt_colLen]\n    exact YoungDiagram.up_left_mem d.val (Nat.le_refl _) (Nat.zero_le _) hc\n  have padded (d : Partition) (i : Nat) (hi : (YoungDiagram.rowLens d.val).length ≤ i) :\n      YoungDiagram.rowLen d.val i = 0 := by\n    apply Nat.eq_zero_of_not_pos\n    intro h\n    have hc : (i, 0) ∈ d.val.cells := YoungDiagram.mem_iff_lt_rowLen.mpr h\n    exact Nat.not_lt_of_ge hi (row_index_lt d (i, 0) hc)\n  -- Count cells by row over the entire prefix. The row-list sum would first\n  -- need to be transported to this prefix when the cutoff exceeds its length.\n  have full (d : Partition) (r : Nat) (hr : (YoungDiagram.rowLens d.val).length ≤ r) :\n      prefixSum d r = n := by\n    have rows : ∀ c ∈ d.val.cells, c.1 ∈ Finset.range r :=\n      fun c hc => Finset.mem_range.mpr (Nat.lt_of_lt_of_le (row_index_lt d c hc) hr)\n    have total := Finset.card_eq_sum_card_fiberwise rows\n    change d.val.cells.card =\n      Finset.sum (Finset.range r) (fun i => (YoungDiagram.row d.val i).card)\n      at total\n    simp only [← YoungDiagram.rowLen_eq_card] at total\n    exact total.symm.trans d.property\n  -- Above the larger row count both sums are n, and at r = 0 both are zero.\n  let precedes := fun (mu lam : Partition) =>\n    ∀ r : Fin (max (YoungDiagram.rowLens mu.val).length (YoungDiagram.rowLens lam.val).length + 1),\n      prefixSum mu r.val ≤ prefixSum lam r.val\n  have precedes_iff (mu lam : Partition) :\n      precedes mu lam ↔ ∀ r : Nat, 1 ≤ r → prefixSum mu r ≤ prefixSum lam r := by\n    constructor\n    · intro h r _\n      let stop := max (YoungDiagram.rowLens mu.val).length (YoungDiagram.rowLens lam.val).length\n      by_cases hr : r ≤ stop\n      · exact h ⟨r, Nat.lt_succ_of_le hr⟩\n      · have hs : stop ≤ r := Nat.le_of_lt (Nat.lt_of_not_ge hr)\n        rw [full mu r (Nat.le_trans (Nat.le_max_left _ _) hs),\n          full lam r (Nat.le_trans (Nat.le_max_right _ _) hs)]\n    · intro h r\n      by_cases hr : 1 ≤ r.val\n      · exact h r.val hr\n      · have hz : r.val = 0 := Nat.eq_zero_of_not_pos hr\n        simp [prefixSum, hz]\n  -- The source recovers the parts from successive equal prefix sums.\n  -- Cancel the common shorter prefix in Nat, then recover the cells.\n  have antisymm (mu lam : Partition) (h₁ : precedes mu lam) (h₂ : precedes lam mu) :\n      mu = lam := by\n    have eq_prefix (r : Nat) : prefixSum mu r = prefixSum lam r := by\n      cases r with\n      | zero => simp [prefixSum]\n      | succ r =>\n        exact Nat.le_antisymm ((precedes_iff mu lam).mp h₁ _ (Nat.succ_pos _))\n          ((precedes_iff lam mu).mp h₂ _ (Nat.succ_pos _))\n    have eq_row (i : Nat) : YoungDiagram.rowLen mu.val i = YoungDiagram.rowLen lam.val i := by\n      have hs := eq_prefix (i + 1)\n      change Finset.sum (Finset.range (i + 1)) (YoungDiagram.rowLen mu.val) =\n        Finset.sum (Finset.range (i + 1)) (YoungDiagram.rowLen lam.val) at hs\n      rw [Finset.sum_range_succ, Finset.sum_range_succ] at hs\n      change prefixSum mu i + YoungDiagram.rowLen mu.val i =\n        prefixSum lam i + YoungDiagram.rowLen lam.val i at hs\n      rw [eq_prefix i] at hs\n      exact Nat.add_left_cancel hs\n    apply Subtype.ext\n    apply YoungDiagram.ext\n    apply Finset.ext\n    intro ⟨i, j⟩\n    rw [YoungDiagram.mem_cells, YoungDiagram.mem_cells,\n      YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_rowLen, eq_row i]\n  let order : PartialOrder Partition :=\n    { le := precedes\n      lt := fun mu lam => precedes mu lam ∧ lam ≠ mu\n      le_refl := fun d r => Nat.le_refl (prefixSum d r.val)\n      le_trans := fun a b c hab hbc => (precedes_iff a c).mpr fun r hr =>\n        Nat.le_trans ((precedes_iff a b).mp hab r hr) ((precedes_iff b c).mp hbc r hr)\n      lt_iff_le_not_ge := by\n        intro mu lam\n        constructor\n        · exact fun ⟨h, hne⟩ => ⟨h, fun h' => hne (antisymm lam mu h' h)⟩\n        · rintro ⟨h, hnot⟩\n          exact ⟨h, fun e => hnot (e ▸ h)⟩\n      le_antisymm := antisymm }\n  exact ⟨order, ⟨fun lam mu => (¬ precedes mu lam) ∧ (¬ precedes lam mu),\n    fun lam mu => precedes_iff mu lam, fun _ _ => Iff.rfl, fun _ _ => Iff.rfl, padded, full⟩⟩",
