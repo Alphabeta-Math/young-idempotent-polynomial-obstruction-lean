@@ -1,0 +1,10 @@
+{
+  "type": "∀ n : Nat,\n  let s : Fin (n - 1) → FreeGroup (Fin (n - 1)) := FreeGroup.of\n  let rels : Set (FreeGroup (Fin (n - 1))) :=\n    {r |\n      (∃ i : Fin (n - 1), r = s i ^ 2) ∨\n      (∃ i j : Fin (n - 1), j.val = i.val + 1 ∧\n        r = (s i * s j * s i) * (s j * s i * s j)⁻¹) ∨\n      (∃ i j : Fin (n - 1), (i.val + 1 < j.val ∨ j.val + 1 < i.val) ∧\n        r = (s i * s j) * (s j * s i)⁻¹)}\n  ∃ e : MulEquiv (PresentedGroup rels) (Equiv.Perm (Fin n)),\n    ∀ i : Fin (n - 1),\n      e (PresentedGroup.of (rels := rels) i) =\n        Equiv.swap\n          (⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n 1)⟩ : Fin n)\n          (⟨i.val + 1, Nat.add_lt_of_lt_sub i.isLt⟩ : Fin n)",
+  "value": null,
+  "source": "portal",
+  "sourceReason": "The plan supplies this endpoint only from the portal. The Lean generator indexed by zero-based i swaps i and i+1, corresponding to the portal generator indexed by i+1. At n=0 and n=1 the generator type and relator set are empty. The project defect report records a symmetric-polynomial inference error in a separate MathOverflow argument. The owner specifies the cross relation s_i*x_(i+1)-x_i*s_i=1 for the downstream Hecke presentation. [Alphabeta Math Library, “The symmetric group has the Coxeter presentation”, Statement, lines 24–31 at 363e86f797eea4a7200d9ba311d75b4099d494e4.](https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/thm-the-symmetric-group-has-the-coxeter-presentation.md#L24-L31)",
+  "artifacts": [
+    "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/evidence/agent-work/translator-78ebce2c-6cb9-473c-a19d-687bd8ca9fdc/Check.lean",
+    "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/evidence/agent-work/translator-78ebce2c-6cb9-473c-a19d-687bd8ca9fdc/proposal.json"
+  ]
+}

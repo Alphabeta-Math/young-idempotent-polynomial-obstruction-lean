@@ -1,0 +1,725 @@
+{
+  "role": "reviewer-1",
+  "context": {
+    "input": {
+      "title": "A parabolic obstruction to polynomial collapse between Young idempotents",
+      "request": "Formalize the new English manuscript english/young-idempotent-polynomial-obstruction.tex and PDF, not all results of its references. The original question is Fan Zhou, MathOverflow469530 (19 April2024): for every n and standard tableaux T,S,R with a saturated length-two dominance chain of shapes, and every dot polynomials P,Q in the actual type-A degenerate affine Hecke algebra over Complex, find a polynomial F with eT P eS Q eR=eT F eR. Prove the full negative answer using n4, tableaux T=(14;2;3),S=(12;34),R=(123;4),P=Q=x1. Explicitly distinguish normalized row-column Young symmetrizers and standard seminormal primitive orthogonal idempotents; both fail. Use the SOURCE cross relation s_i*x_(i+1)-x_i*s_i=1. The original source has no idempotent formula, so declare both conventions instead of claiming one is uniquely intended. Do not extend the conclusion to arbitrary primitive choices, rational F, or the unspecified Koszul application. Preserve a CLOSED all-size positive statement suitable for LeftToSolve followed by its negation, not just failure for arbitrary supplied matrices. All source algebra/tableau/idempotent/representation connections must be established, with no assumptions of the desired matrix equalities, nonmembership, finite polynomial spanning property or PBW. A genuine finite-dimensional representation gives a complete disproof without faithfulness, provided all defining relations and all-degree polynomial image are proved. Both PBW and exact coinvariant proofs are in the manuscript; replicate correct English proofs where possible, otherwise emulate/adapt with method and provenance explanations. The compact n4 rational coefficient certificate is an exact all-polynomial obstruction, not a bounded-degree search. Use only reputable pinned Mathlib/core and applicable verified owner proofs; no sorry/admit/native_decide/new axioms in actual proofs. Allowed axioms only propext, Classical.choice, Quot.sound. Reuse owner string-diagram/parabolic declarations when applicable, recording actual compiled evidence and proof usage; do not import owner theory merely ornamentally. No optional diagnostics, profiling, unrelated batteries or unnecessary upstream builds. Engine owns all translation reviews, proof credit, compilation, recursive axiom checks, persistent Step4 coordinator and final proof-link audit. Read the current local English source and source review/evidence. Article/portal URLs refer to this repository; unpublished local exact sources are available before their initial push. Stop after verified Step4 with deferCloseout=true; preserve all work in this one repo, single main branch.\n\nNative planning sources: read the COMPLETE local english/young-idempotent-polynomial-obstruction.tex and PDF. Exact finite data, source checks and all-degree proof are present under evidence/target-selection, data/raw-generators.json and exploration/formal-route/{route.md,api-inventory.json}. The four labelled results are row-column full negative, actual coinvariant quotient basis/model, generic cyclic-commutant span, and seminormal full negative; inventory all actual article results, without turning ordinary internal proof inferences into separate goals. The actual quotient-basis/model lemma must be proved as stated, not replaced by a weaker arbitrary-matrix claim. For it, explicit triangular relation reduction plus independence via cyclic matrices may emulate the English Groebner argument without a general Groebner library. Preserve field C; only the finite calculation entries are rational/integral. The main counterexamples can use the finite representation alternative, with exact source/projector connections, instead of formalizing a full global DAHA PBW theorem.\n\nExact14-module owner AlgebraUpDot closure is staged under vendor/mackey-core with original source/artifact pins and fresh successful recursive Std3 import audit under evidence/owner-reuse. No upstream rebuild was used. scripts/prepare_owner.py restores archived artifacts for the pinned environment. The owner AlgebraUpDot.eval/eval_apply/eval_ofGroupDot are applicable to actual regular-strand dot interpretation; do not pretend they prove polynomial span or DAHA relations. Only select owner declarations actually used. Keep raw matrix data/certificate computations out of external proven-declaration lists until Lean proves them. Actual all-size closed source predicates and general definitions are delivery obligations; do not merely prove a fixed matrix inequation or assume representation relations/spanning. Public upstream statement+disproof must use current supported batch protocol after native verification; official Lean4.33.1 compatibility is a later minimal connection, no optional diagnostics. The engine may use the complete local English source even if its initial remote raw URL has not propagated. \n\nPOST-STEP2 SUPERVISORY SCOPE: Preserve the native20-item plan and exact inventoried source statements. Owner import MackeyDiagrams.AlgebraDot is configured for EvaluatedRegularModuleNoncollapse so its existing compiled evaluations can actually be used. Centre-module criterion needs centrality of symmetric coefficients; do not add a full classification of the centre, global classification/primitivity theorems, or extra computational diagnostics as independent goals unless the actual reviewed endpoint logically requires them. The main positive collapse predicates use the explicitly prescribed all-size formulas. All actual inventoried PBW and coinvariant-quotient results remain obligations; do not replace these by a weaker finite model or conditional PBW assumption. Ordinary proof decomposition stays local; substantial necessary additions follow the native coordinator/engine rules.\n",
+      "article": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf",
+      "portal": "https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean",
+      "directory": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean",
+      "github": "Alphabeta-Math/young-idempotent-polynomial-obstruction-lean",
+      "visibility": "public",
+      "lean": "leanprover/lean4:v4.36.0-rc2",
+      "mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+      "deferCloseout": true,
+      "defectReport": "https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md",
+      "itemImports": {
+        "EvaluatedRegularModuleNoncollapse": [
+          "MackeyDiagrams.AlgebraDot"
+        ]
+      }
+    },
+    "item": {
+      "id": "StandardYoungTableau",
+      "title": "Standard Young tableaux",
+      "kind": "definition",
+      "main": false,
+      "article": null,
+      "portal": {
+        "statement": "Let $\\lambda\\vdash n$ and let $[\\lambda]$ be its Young diagram\n([[def-partition-young-diagram-and-conjugate-partition]]). A **tableau of shape\n$\\lambda$**, or $\\lambda$-tableau, is a bijection\n$$t:[\\lambda]\\longrightarrow\\{1,2,\\dots,n\\}.$$\nWe write $t(i,j)$ for the entry of $t$ in the node $(i,j)$, and we display $t$\nas the diagram $[\\lambda]$ with each node carrying its entry. Thus a tableau\nplaces each of the numbers $1,\\dots,n$ in exactly one node of $[\\lambda]$. For\n$\\lambda=\\varnothing$ the diagram is empty and the empty map is the unique\ntableau of shape $\\varnothing$, the **empty tableau**. The **shape** of a\ntableau $t$ is the partition $\\lambda$ with $t:[\\lambda]\\to\\{1,\\dots,n\\}$,\nwhich is determined by $t$ because $[\\lambda]$ determines $\\lambda$.\n\n**Standard tableaux.** A tableau $t$ of shape $\\lambda$ is **standard** if its\nentries strictly increase along rows and down columns, that is, if\n$$t(i,j)<t(i,j+1)\\quad\\text{whenever }(i,j),(i,j+1)\\in[\\lambda],$$\n$$t(i,j)<t(i+1,j)\\quad\\text{whenever }(i,j),(i+1,j)\\in[\\lambda].$$\nThe empty tableau is standard, because both conditions are vacuous, and it is\nthe unique standard tableau of shape $\\varnothing$. Following the classical\nnotation we write $f^\\lambda$ for the number of standard $\\lambda$-tableaux.",
+        "locator": "Alphabeta Math Library, “Young tableau, standard tableau, and shape”, Definition, tableau and standardness clauses, lines 28–46 at 363e86f797eea4a7200d9ba311d75b4099d494e4.",
+        "url": "https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/def-young-tableau-standard-tableau-and-shape.md#L28-L46"
+      },
+      "deps": [],
+      "external": [
+        "MathlibYoungDiagramOfRowLens"
+      ]
+    },
+    "plan": {
+      "items": [
+        {
+          "id": "FailureForNormalizedRowColumnIdempotents",
+          "title": "Failure for normalized row-column idempotents",
+          "article": {
+            "statement": "The full assertion $\\mathcal C_{\\mathrm{rc}}$ is false. More precisely, for\n(6) and $P=Q=x_1$,\n\\[\n \\forall F\\in\\mathbb{C}[x_1,x_2,x_3,x_4],\\qquad\n e_T^{\\mathrm{rc}}x_1e_S^{\\mathrm{rc}}x_1e_R^{\\mathrm{rc}}\\ne e_T^{\\mathrm{rc}}F e_R^{\\mathrm{rc}}.\n\\]\n\n[…]\n\nLet $\\widehat{\\mathcal H}_n$ be the complex degenerate affine Hecke algebra generated by\n$\\mathbb{C}[S_n]$ and commuting $x_1,\\ldots,x_n$. Write $s_i=(i,i+1)$ and use\nZhou's convention [2, Definition 8.1.1]:\n\\[\n s_i x_{i+1}-x_i s_i=1,\\qquad\n s_i x_i-x_{i+1}s_i=-1,\\qquad\n s_i x_j=x_j s_i\\quad(j\\ne i,i+1).\n\\tag{1}\n\\]\nThe $s_i$ obey the ordinary symmetric-group relations.\n\n[…]\n\nProducts of permutations are composed with the right factor acting first.\n\nFor partitions of the same integer, $\\lambda\\leq\\mu$ in dominance means\n$\\sum_{i\\leq k}\\lambda_i\\leq\\sum_{i\\leq k}\\mu_i$ for every $k$.\nWrite $\\lambda\\lessdot\\mu$ when $\\lambda<\\mu$ and no partition lies strictly\nbetween them. For a standard tableau $U$, let $R_U,C_U$ be its row and\ncolumn subgroups, and let $h_{\\operatorname{sh} U}$ be the product of the hook lengths.\nOne standard meaning of Young idempotent is\n\\[\n e_U^{\\mathrm{rc}}=\\frac{1}{h_{\\operatorname{sh} U}}\n \\left(\\sum_{r\\in R_U}r\\right)\n \\left(\\sum_{c\\in C_U}\\operatorname{sgn}(c)c\\right).\n\\tag{3}\n\\]\nThe Young symmetrizer identity makes this a primitive idempotent; see,\nfor example, [3, Chapter 1].\nIt need not be an orthogonal projector.\n\n[…]\n\nFor $\\epsilon\\in\\{\\mathrm{rc},\\mathrm{sn}\\}$ define the full\npositive assertion $\\mathcal C_\\epsilon$ by\n\\[\n\\begin{aligned}\n &\\text{for every }n\\geq1,\\ \\lambda,\\mu,\\nu\\vdash n\n   \\text{ with }\\lambda\\lessdot\\mu\\lessdot\\nu,\\\\\n &T\\in\\operatorname{Std}(\\lambda),\\ S\\in\\operatorname{Std}(\\mu),\\ R\\in\\operatorname{Std}(\\nu),\n   \\quad P,Q\\in\\mathbb{C}[x_1,\\ldots,x_n],\\\\\n &\\text{there exists }F\\in\\mathbb{C}[x_1,\\ldots,x_n]\\text{ such that }\\quad\n e_T^\\epsilon P e_S^\\epsilon Q e_R^\\epsilon=e_T^\\epsilon F e_R^\\epsilon\n \\quad\\text{in }\\widehat{\\mathcal H}_n.\n\\end{aligned}\n\\tag{5}\n\\]\n\n[…]\n\nFix the following standard tableaux:\n\\[\n T=\\begin{array}{|c|c|}\\hline1&4\\\\\\hline2\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}3\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}\\end{array},\\qquad S=\\begin{array}{|c|c|}\\hline1&2\\\\\\hline3&4\\\\\\hline\\end{array},\\qquad R=\\begin{array}{|c|c|c|}\\hline1&2&3\\\\\\hline4\\!\\!&\\multicolumn{2}{c}{}\\\\\\cline{1-1}\\end{array}.\n\\tag{6}\n\\]\nThe five partitions of 4 form the chain\n$(1,1,1,1)<(2,1,1)<(2,2)<(3,1)<(4)$.\nThus the shapes in (6) meet the tight-chain hypothesis.",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 2, §2, Theorem 1 (thm:rc), (6). Conventions and assertion on pp. 1–2, §1, (1), (3), and (5).",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "RowColumnSeparatingCertificate",
+            "DegenerateAffineHeckeAlgebra",
+            "DominanceOnPartitions",
+            "TableauRowColumnStabilizers"
+          ],
+          "external": []
+        },
+        {
+          "id": "ParabolicSandwichFactorization",
+          "title": "Exact parabolic sandwich factorization",
+          "article": {
+            "statement": "The PBW theorem gives\n\\[\n \\{x^a w:a\\in\\mathbb N^n,\\ w\\in S_n\\}\n \\quad\\text{as a basis of }\\widehat{\\mathcal H}_n.\n\\tag{2}\n\\]\nGive $x_i$ degree 1 and $w$ degree 0. Then\n$\\operatorname{gr}\\widehat{\\mathcal H}_n=\\mathbb{C}[x_1,\\ldots,x_n]\\rtimes\\mathbb{C}[S_n]$, with\n$w f=(w\\cdot f)w$ and $w\\cdot x_i=x_{w(i)}$.\nProducts of permutations are composed with the right factor acting first.\n\n[…]\n\nPut $J=S_{\\{1,2,3\\}}$, $t=(14)$, and\n\\[\n A=\\sum_{w\\in J}\\operatorname{sgn}(w)w,\\qquad B=\\sum_{w\\in J}w.\n\\]\nThe hook products in (6) are $8,12,8$, and (3) gives\n\\[\n\\begin{split}\n e_T^{\\mathrm{rc}}&=(1+t)A/8,\\\\\n e_S^{\\mathrm{rc}}&=(1+(12))(1+(34))(1-(13))(1-(24))/12,\\\\\n e_R^{\\mathrm{rc}}&=B(1-t)/8.\n\\end{split}\n\\tag{7}\n\\]\nNormal-order $AFB$ by PBW. Its group terms stay in $J$, because crossing a\npolynomial past a word in $s_1,s_2$ introduces no group element outside $J$.\nMoreover $AFBu=AFB$ for every $u\\in J$. Uniqueness of PBW coefficients,\nand transitivity of right multiplication on $J$, imply the exact identity\n\\[\n AFB=D_F(x)B\n\\tag{8}\n\\]\nfor a polynomial $D_F$, without localization.",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, pp. 2–3, §2, Theorem 1 proof, step 1 “The shared parabolic projectors,” (7)–(8). PBW conventions on p. 1, (2).",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "DegenerateAffineHeckePBW",
+            "TableauRowColumnStabilizers"
+          ],
+          "external": []
+        },
+        {
+          "id": "ParabolicSandwichDegreeGap",
+          "title": "PBW degree gap for row-column polynomial sandwiches",
+          "article": {
+            "statement": "Let $\\widehat{\\mathcal H}_n$ be the complex degenerate affine Hecke algebra generated by\n$\\mathbb{C}[S_n]$ and commuting $x_1,\\ldots,x_n$. Write $s_i=(i,i+1)$ and use\nZhou's convention [2, Definition 8.1.1]:\n\\[\n s_i x_{i+1}-x_i s_i=1,\\qquad\n s_i x_i-x_{i+1}s_i=-1,\\qquad\n s_i x_j=x_j s_i\\quad(j\\ne i,i+1).\n\\tag{1}\n\\]\nThe $s_i$ obey the ordinary symmetric-group relations.\nThe PBW theorem gives\n\\[\n \\{x^a w:a\\in\\mathbb N^n,\\ w\\in S_n\\}\n \\quad\\text{as a basis of }\\widehat{\\mathcal H}_n.\n\\tag{2}\n\\]\nGive $x_i$ degree 1 and $w$ degree 0. Then\n$\\operatorname{gr}\\widehat{\\mathcal H}_n=\\mathbb{C}[x_1,\\ldots,x_n]\\rtimes\\mathbb{C}[S_n]$, with\n$w f=(w\\cdot f)w$ and $w\\cdot x_i=x_{w(i)}$.\nProducts of permutations are composed with the right factor acting first.\n\n[…]\n\nFix the following standard tableaux:\n\\[\n T=\\begin{array}{|c|c|}\\hline1&4\\\\\\hline2\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}3\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}\\end{array},\\qquad S=\\begin{array}{|c|c|}\\hline1&2\\\\\\hline3&4\\\\\\hline\\end{array},\\qquad R=\\begin{array}{|c|c|c|}\\hline1&2&3\\\\\\hline4\\!\\!&\\multicolumn{2}{c}{}\\\\\\cline{1-1}\\end{array}.\n\\tag{6}\n\\]\nThe five partitions of 4 form the chain\n$(1,1,1,1)<(2,1,1)<(2,2)<(3,1)<(4)$.\nThus the shapes in (6) meet the tight-chain hypothesis.\n\n[…]\n\nPut $J=S_{\\{1,2,3\\}}$, $t=(14)$, and\n\\[\n A=\\sum_{w\\in J}\\operatorname{sgn}(w)w,\\qquad B=\\sum_{w\\in J}w.\n\\]\nThe hook products in (6) are $8,12,8$, and (3) gives\n\\[\n\\begin{split}\n e_T^{\\mathrm{rc}}&=(1+t)A/8,\\\\\n e_S^{\\mathrm{rc}}&=(1+(12))(1+(34))(1-(13))(1-(24))/12,\\\\\n e_R^{\\mathrm{rc}}&=B(1-t)/8.\n\\end{split}\n\\tag{7}\n\\]\nNormal-order $AFB$ by PBW. Its group terms stay in $J$, because crossing a\npolynomial past a word in $s_1,s_2$ introduces no group element outside $J$.\nMoreover $AFBu=AFB$ for every $u\\in J$. Uniqueness of PBW coefficients,\nand transitivity of right multiplication on $J$, imply the exact identity\n\\[\n AFB=D_F(x)B\n\\tag{8}\n\\]\nfor a polynomial $D_F$, without localization.\n\n[…]\n\nIf $D_F=0$, the collapsed sandwich is zero. Otherwise let $h$ be the\nhighest homogeneous part of $D_F$. For $r=s_1,s_2$, left multiplication\nby $r$ negates $AFB$. Taking its highest PBW symbol in (8) gives\n$r(h)B=-hB$, hence $r(h)=-h$. Consequently $h$ is $J$-alternating and is\ndivisible by\n\\[\n \\Delta_J=(x_1-x_2)(x_1-x_3)(x_2-x_3).\n\\]\nIndeed it vanishes on each of the three reflection hyperplanes, whose\nlinear equations are pairwise relatively prime. Thus $\\deg D_F\\geq3$.\nBy (7)--(8),\n\\[\n e_T^{\\mathrm{rc}}F e_R^{\\mathrm{rc}}=(1+t)D_F B(1-t)/64.\n\\tag{9}\n\\]\n\n[…]\n\nHence every nonzero expression (9) has degree\nexactly $\\deg D_F$, in particular at least 3.",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, pp. 2–3, §2, Theorem 1 proof, step 2 “A degree gap for all collapsed sandwiches,” (6)–(9). Algebra and filtration on p. 1, (1)–(2).",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "ParabolicSandwichFactorization",
+            "DegenerateAffineHeckePBW"
+          ],
+          "external": [
+            "MathlibTotalDegreeMulNonzero"
+          ]
+        },
+        {
+          "id": "RowColumnTripleProductDegree",
+          "title": "Exact PBW degree and leading coefficient of the row-column triple product",
+          "article": {
+            "statement": "The PBW theorem gives\n\\[\n \\{x^a w:a\\in\\mathbb N^n,\\ w\\in S_n\\}\n \\quad\\text{as a basis of }\\widehat{\\mathcal H}_n.\n\\tag{2}\n\\]\nGive $x_i$ degree 1 and $w$ degree 0. Then\n$\\operatorname{gr}\\widehat{\\mathcal H}_n=\\mathbb{C}[x_1,\\ldots,x_n]\\rtimes\\mathbb{C}[S_n]$, with\n$w f=(w\\cdot f)w$ and $w\\cdot x_i=x_{w(i)}$.\nProducts of permutations are composed with the right factor acting first.\n\n[…]\n\nFix the following standard tableaux:\n\\[\n T=\\begin{array}{|c|c|}\\hline1&4\\\\\\hline2\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}3\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}\\end{array},\\qquad S=\\begin{array}{|c|c|}\\hline1&2\\\\\\hline3&4\\\\\\hline\\end{array},\\qquad R=\\begin{array}{|c|c|c|}\\hline1&2&3\\\\\\hline4\\!\\!&\\multicolumn{2}{c}{}\\\\\\cline{1-1}\\end{array}.\n\\tag{6}\n\\]\nThe five partitions of 4 form the chain\n$(1,1,1,1)<(2,1,1)<(2,2)<(3,1)<(4)$.\nThus the shapes in (6) meet the tight-chain hypothesis.\n\nPut $J=S_{\\{1,2,3\\}}$, $t=(14)$, and\n\\[\n A=\\sum_{w\\in J}\\operatorname{sgn}(w)w,\\qquad B=\\sum_{w\\in J}w.\n\\]\nThe hook products in (6) are $8,12,8$, and (3) gives\n\\[\n\\begin{split}\n e_T^{\\mathrm{rc}}&=(1+t)A/8,\\\\\n e_S^{\\mathrm{rc}}&=(1+(12))(1+(34))(1-(13))(1-(24))/12,\\\\\n e_R^{\\mathrm{rc}}&=B(1-t)/8.\n\\end{split}\n\\tag{7}\n\\]\n\n[…]\n\nLet $W=e_T^{\\mathrm{rc}}x_1e_S^{\\mathrm{rc}}x_1e_R^{\\mathrm{rc}}$. Its degree is at most 2.\n\n[…]\n\nTherefore\n\\[\n [\\,x_1^2(34)\\,]\\operatorname{gr}_2 W=\\frac{3}{768}=\\frac1{256}\\ne0.\n\\tag{10}\n\\]\nThus $W$ has exact degree 2, while every nonzero collapsed sandwich has\ndegree at least 3.",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 3, §2, Theorem 1 proof, step 3 “A nonzero degree-two triple product,” (10). Tableaux and idempotents on p. 2, (6)–(7), and PBW conventions on p. 1, (2).",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "ParabolicSandwichFactorization",
+            "ParabolicSandwichDegreeGap",
+            "DegenerateAffineHeckePBW"
+          ],
+          "external": []
+        },
+        {
+          "id": "EvaluatedRegularModuleNoncollapse",
+          "title": "Noncollapse of the evaluated regular-module maps",
+          "article": {
+            "statement": "Fix the following standard tableaux:\n\\[\n T=\\begin{array}{|c|c|}\\hline1&4\\\\\\hline2\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}3\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}\\end{array},\\qquad S=\\begin{array}{|c|c|}\\hline1&2\\\\\\hline3&4\\\\\\hline\\end{array},\\qquad R=\\begin{array}{|c|c|c|}\\hline1&2&3\\\\\\hline4\\!\\!&\\multicolumn{2}{c}{}\\\\\\cline{1-1}\\end{array}.\n\\tag{6}\n\\]\nThe five partitions of 4 form the chain\n$(1,1,1,1)<(2,1,1)<(2,2)<(3,1)<(4)$.\nThus the shapes in (6) meet the tight-chain hypothesis.\n\n[…]\n\nPut $J=S_{\\{1,2,3\\}}$, $t=(14)$, and\n\\[\n A=\\sum_{w\\in J}\\operatorname{sgn}(w)w,\\qquad B=\\sum_{w\\in J}w.\n\\]\nThe hook products in (6) are $8,12,8$, and (3) gives\n\\[\n\\begin{split}\n e_T^{\\mathrm{rc}}&=(1+t)A/8,\\\\\n e_S^{\\mathrm{rc}}&=(1+(12))(1+(34))(1-(13))(1-(24))/12,\\\\\n e_R^{\\mathrm{rc}}&=B(1-t)/8.\n\\end{split}\n\\tag{7}\n\\]\n\n[…]\n\nLet $W=e_T^{\\mathrm{rc}}x_1e_S^{\\mathrm{rc}}x_1e_R^{\\mathrm{rc}}$.\n\n[…]\n\nWe use the distinction between drawn diagrams and evaluated maps in\nXiao's bimodule calculus [5, Section 1.2, Nodes and linear dot labels;\nSection 5]. On the strand\n${}_{\\mathbb{C}[S_4]}\\mathbb{C}[S_4]_{\\mathbb{C}}$ with lower group $1$, every group element is\nindividually eligible for a right-multiplication dot: the condition\n$h d=d h$ for $h\\in1$ is empty. Thus each term in the group-algebra labels\nin (7) is eligible, and so are their finite linear\ncombinations as linear nodes. This would not follow merely from cancellation\nin a sum on a strand with a nontrivial lower group.\n\nFor the following drawing we explicitly enlarge the regular left algebra to\n$\\widehat{\\mathcal H}_4$, retaining the trivial right group. A filled node is right\nmultiplication by its group-algebra label; an open node is the new Hecke\npolynomial decoration, right multiplication by the displayed $x_i$ or $F$.\nOpen nodes are not group-element dots from the original calculus.\nRead multiplication from bottom to top: $r_b\\circ r_a(u)=uab$.\n\n[…]\n\n\\[\n (u\\longmapsto uW)\\ \\ne\\ (u\\longmapsto u e_T^{\\mathrm{rc}}F e_R^{\\mathrm{rc}})\n \\qquad\\text{for every polynomial }F\n\\]\n\n[…]\n\nThese evaluated regular-module maps are unequal because their values on $1$\nare unequal.",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 4, §2, “Evaluated dot and projector diagrams,” unnumbered diagram and adjoining text. The tableaux and explicit filled labels are on p. 2, (6)–(7), and W is defined on p. 3.",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "FailureForNormalizedRowColumnIdempotents",
+            "ParabolicSandwichFactorization"
+          ],
+          "external": [
+            "OwnerAlgebraUpDotEval",
+            "OwnerAlgebraUpDotEvalApply",
+            "OwnerAlgebraUpDotEvalOfGroupDot"
+          ]
+        },
+        {
+          "id": "CoinvariantModel",
+          "title": "The coinvariant model",
+          "article": {
+            "statement": "Let\n\\[\n V=\\mathbb{C}[z_1,z_2,z_3,z_4]/(e_1,e_2,e_3,e_4),\n\\]\nwhere $e_j$ are elementary symmetric polynomials. It has the ordered basis\n\\[\n \\mathcal B=\\{z_2^a z_3^b z_4^c:0\\leq a<2,\\ 0\\leq b<3,\\ 0\\leq c<4\\},\n\\tag{11}\n\\]\nordered lexicographically by $(a,b,c)$, beginning $1,z_4,z_4^2,z_4^3$.\nWrite $\\sigma_i$ for the exchange of $z_i,z_{i+1}$ and\n$\\partial_i=(1-\\sigma_i)/(z_i-z_{i+1})$. The operators\n\\[\n x_i\\longmapsto -Z_i,\\qquad s_i\\longmapsto\\tau_i=\\sigma_i+\\partial_i,\n\\tag{12}\n\\]\nwhere $Z_i$ is multiplication by $z_i$, define a representation of the\nsource algebra (1) on $V$.\n\n[…]\n\nLet $\\widehat{\\mathcal H}_n$ be the complex degenerate affine Hecke algebra generated by\n$\\mathbb{C}[S_n]$ and commuting $x_1,\\ldots,x_n$. Write $s_i=(i,i+1)$ and use\nZhou's convention [2, Definition 8.1.1]:\n\\[\n s_i x_{i+1}-x_i s_i=1,\\qquad\n s_i x_i-x_{i+1}s_i=-1,\\qquad\n s_i x_j=x_j s_i\\quad(j\\ne i,i+1).\n\\tag{1}\n\\]\nThe $s_i$ obey the ordinary symmetric-group relations.",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, pp. 4–5, §3, Lemma 2 (lem:model), (11)–(12); source algebra (1) on p. 1.",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "DegenerateAffineHeckeAlgebra"
+          ],
+          "external": [
+            "MathlibFreeAlgebraLift",
+            "MathlibRingQuotLift",
+            "MathlibElementarySymmetric",
+            "MathlibIdealQuotientLiftAlg",
+            "MathlibMatrixScalarMap",
+            "MathlibMatrixToLinAlgEquiv",
+            "MathlibAdjacentSwapsGenerate"
+          ]
+        },
+        {
+          "id": "CyclicCommutantSpanning",
+          "title": "Cyclic commutant spanning",
+          "article": {
+            "statement": "Let $V$ have basis $v_a$, indexed by the 24 exponent triples in (11),\nwith $v_0$ the constant vector. Suppose commuting operators $Z_1,\\ldots,Z_4$\nsatisfy\n$M_a v_0=v_a$, where $M_a=Z_2^{a_2}Z_3^{a_3}Z_4^{a_4}$.\nEvery polynomial in the $Z_i$ is a linear combination of the $M_a$.\n\n[…]\n\n\\[\n \\mathcal B=\\{z_2^a z_3^b z_4^c:0\\leq a<2,\\ 0\\leq b<3,\\ 0\\leq c<4\\},\n\\tag{11}\n\\]",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 6, §3, Lemma 3 (lem:cyclic); exponent triples in (11) on p. 4.",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [],
+          "external": [
+            "MathlibPolynomialInduction",
+            "MathlibFiniteCoordinateExpansion"
+          ]
+        },
+        {
+          "id": "RowColumnSeparatingCertificate",
+          "title": "The row-column certificate",
+          "article": {
+            "statement": "Fix the following standard tableaux:\n\\[\n T=\\begin{array}{|c|c|}\\hline1&4\\\\\\hline2\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}3\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}\\end{array},\\qquad S=\\begin{array}{|c|c|}\\hline1&2\\\\\\hline3&4\\\\\\hline\\end{array},\\qquad R=\\begin{array}{|c|c|c|}\\hline1&2&3\\\\\\hline4\\!\\!&\\multicolumn{2}{c}{}\\\\\\cline{1-1}\\end{array}.\n\\tag{6}\n\\]\nThe five partitions of 4 form the chain\n$(1,1,1,1)<(2,1,1)<(2,2)<(3,1)<(4)$.\nThus the shapes in (6) meet the tight-chain hypothesis.\n\n[…]\n\nPut $J=S_{\\{1,2,3\\}}$, $t=(14)$, and\n\\[\n A=\\sum_{w\\in J}\\operatorname{sgn}(w)w,\\qquad B=\\sum_{w\\in J}w.\n\\]\nThe hook products in (6) are $8,12,8$, and (3) gives\n\\[\n\\begin{split}\n e_T^{\\mathrm{rc}}&=(1+t)A/8,\\\\\n e_S^{\\mathrm{rc}}&=(1+(12))(1+(34))(1-(13))(1-(24))/12,\\\\\n e_R^{\\mathrm{rc}}&=B(1-t)/8.\n\\end{split}\n\\tag{7}\n\\]\n\n[…]\n\nFor $L\\in\\operatorname{End}(V)$ define the five selected entries\n\\[\n v(L)=\\bigl([\\,1\\,]L(z_4),[\\,1\\,]L(z_4^2),[\\,1\\,]L(z_4^3),\n             [\\,z_4\\,]L(z_4),[\\,z_4\\,]L(z_4^2)\\bigr).\n\\tag{13}\n\\]\nCoefficients refer to the unique normal form in (11).\nLet $L_m^\\epsilon=\\rho(e_T^\\epsilon)M_m\\rho(e_R^\\epsilon)$, with $M_m$\nmultiplication by $m$, and let\n$W_\\epsilon=\\rho(e_T^\\epsilon x_1e_S^\\epsilon x_1e_R^\\epsilon)$.\n\n[…]\n\nFor (7), the selected entries vanish for the other 20\nmonomials of (11). The four remaining rows are\n\\[\n\\begin{array}{c|rrrrr}\n m&\\multicolumn{5}{c}{v(L_m^{\\mathrm{rc}})}\\\\\\hline\n z_2z_3^2&\\frac14&-\\frac18&-\\frac1{16}&\\frac12&0\\\\\n z_2z_3^2z_4&-\\frac1{16}&0&-\\frac1{32}&\\frac18&-\\frac38\\\\\n z_2z_3^2z_4^2&\\frac1{16}&-\\frac18&\\frac1{32}&\\frac18&-\\frac12\\\\\n z_2z_3^2z_4^3&-\\frac3{16}&\\frac18&-\\frac1{32}&-\\frac{15}{16}&\\frac58\n\\end{array}\n\\tag{14}\n\\]\nThe functional\n\\[\n \\ell_{\\mathrm{rc}}(L)=(-169,-209,-2,32,39)\\cdot v(L)\n\\]\nkills every row, whereas\n\\[\n v(W_{\\mathrm{rc}})=(\\tfrac18,-\\tfrac18,0,\\tfrac14,-\\tfrac14),\\qquad\n \\ell_{\\mathrm{rc}}(W_{\\mathrm{rc}})=\\tfrac{13}4\\ne0.\n\\tag{15}\n\\]\nLemmas 2 and 3 therefore give a second proof\nof Theorem 1: equality in $\\widehat{\\mathcal H}_4$ would imply equality in this\nrepresentation, where $\\ell_{\\mathrm{rc}}$ separates the two sides for every\npolynomial, of arbitrary degree and with arbitrary complex coefficients.",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 6, §3 and §3.1 “The row-column certificate,” unnumbered result, (13)–(15). Projectors (7) on p. 2 and the model (11)–(12) on pp. 4–5.",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "CoinvariantModel",
+            "CyclicCommutantSpanning",
+            "TableauRowColumnStabilizers"
+          ],
+          "external": [
+            "MathlibMatrixScalarMap",
+            "MathlibMatrixMulVecComposition"
+          ]
+        },
+        {
+          "id": "FailureForSeminormalIdempotents",
+          "title": "Failure for seminormal idempotents",
+          "article": {
+            "statement": "The full assertion $\\mathcal C_{\\mathrm{sn}}$ is false. For exactly the tableaux\n(6) and $P=Q=x_1$, no polynomial $F$ satisfies\n$e_T^{\\mathrm{sn}}x_1e_S^{\\mathrm{sn}}x_1e_R^{\\mathrm{sn}}=e_T^{\\mathrm{sn}}F e_R^{\\mathrm{sn}}$ in $\\widehat{\\mathcal H}_4$.\n\n[…]\n\nLet $\\widehat{\\mathcal H}_n$ be the complex degenerate affine Hecke algebra generated by\n$\\mathbb{C}[S_n]$ and commuting $x_1,\\ldots,x_n$. Write $s_i=(i,i+1)$ and use\nZhou's convention [2, Definition 8.1.1]:\n\\[\n s_i x_{i+1}-x_i s_i=1,\\qquad\n s_i x_i-x_{i+1}s_i=-1,\\qquad\n s_i x_j=x_j s_i\\quad(j\\ne i,i+1).\n\\tag{1}\n\\]\nThe $s_i$ obey the ordinary symmetric-group relations.\n\n[…]\n\nProducts of permutations are composed with the right factor acting first.\n\nFor partitions of the same integer, $\\lambda\\leq\\mu$ in dominance means\n$\\sum_{i\\leq k}\\lambda_i\\leq\\sum_{i\\leq k}\\mu_i$ for every $k$.\nWrite $\\lambda\\lessdot\\mu$ when $\\lambda<\\mu$ and no partition lies strictly\nbetween them. For a standard tableau $U$, let $R_U,C_U$ be its row and\ncolumn subgroups, and let $h_{\\operatorname{sh} U}$ be the product of the hook lengths.\n\n[…]\n\nFor the separate seminormal reading, put $J_1=0$ and\n$J_k=\\sum_{i<k}(ik)$. If $U_{\\leq k}$ is the tableau on entries at most $k$,\n$c_U(k)$ is the column index minus the row index of the box containing $k$,\nand $\\operatorname{Add}(\\lambda)$ is the set of contents of addable boxes, set\n\\[\n e_U^{\\mathrm{sn}}=\n \\prod_{k=1}^n\\ \\prod_{a\\in\\operatorname{Add}(\\operatorname{sh} U_{\\leq k-1})\\setminus\\{c_U(k)\\}}\n \\frac{J_k-a}{c_U(k)-a}.\n\\tag{4}\n\\]\nThis is the standard Jucys--Murphy spectral construction of the seminormal\nprimitive orthogonal idempotents [4, Section 2].\nThe elements $J_k$ commute, so the displayed factors commute.\n\nThe source [1] does not specify which of these conventions it means.\nWe therefore keep them separate.\n\n[…]\n\nFor $\\epsilon\\in\\{\\mathrm{rc},\\mathrm{sn}\\}$ define the full\npositive assertion $\\mathcal C_\\epsilon$ by\n\\[\n\\begin{aligned}\n &\\text{for every }n\\geq1,\\ \\lambda,\\mu,\\nu\\vdash n\n   \\text{ with }\\lambda\\lessdot\\mu\\lessdot\\nu,\\\\\n &T\\in\\operatorname{Std}(\\lambda),\\ S\\in\\operatorname{Std}(\\mu),\\ R\\in\\operatorname{Std}(\\nu),\n   \\quad P,Q\\in\\mathbb{C}[x_1,\\ldots,x_n],\\\\\n &\\text{there exists }F\\in\\mathbb{C}[x_1,\\ldots,x_n]\\text{ such that }\\quad\n e_T^\\epsilon P e_S^\\epsilon Q e_R^\\epsilon=e_T^\\epsilon F e_R^\\epsilon\n \\quad\\text{in }\\widehat{\\mathcal H}_n.\n\\end{aligned}\n\\tag{5}\n\\]\n\n[…]\n\nFix the following standard tableaux:\n\\[\n T=\\begin{array}{|c|c|}\\hline1&4\\\\\\hline2\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}3\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}\\end{array},\\qquad S=\\begin{array}{|c|c|}\\hline1&2\\\\\\hline3&4\\\\\\hline\\end{array},\\qquad R=\\begin{array}{|c|c|c|}\\hline1&2&3\\\\\\hline4\\!\\!&\\multicolumn{2}{c}{}\\\\\\cline{1-1}\\end{array}.\n\\tag{6}\n\\]\nThe five partitions of 4 form the chain\n$(1,1,1,1)<(2,1,1)<(2,2)<(3,1)<(4)$.\nThus the shapes in (6) meet the tight-chain hypothesis.",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 6, §3.2, Theorem 4 (thm:sn). Conventions and assertion on pp. 1–2, §1, (1), (4), and (5); tableaux (6) on p. 2.",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "SeminormalSeparatingCertificate",
+            "DegenerateAffineHeckeAlgebra",
+            "DominanceOnPartitions",
+            "SeminormalTableauProjector"
+          ],
+          "external": []
+        },
+        {
+          "id": "SeminormalSeparatingCertificate",
+          "title": "The seminormal separating certificate",
+          "article": {
+            "statement": "Fix the following standard tableaux:\n\\[\n T=\\begin{array}{|c|c|}\\hline1&4\\\\\\hline2\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}3\\!\\!&\\multicolumn{1}{c}{}\\\\\\cline{1-1}\\end{array},\\qquad S=\\begin{array}{|c|c|}\\hline1&2\\\\\\hline3&4\\\\\\hline\\end{array},\\qquad R=\\begin{array}{|c|c|c|}\\hline1&2&3\\\\\\hline4\\!\\!&\\multicolumn{2}{c}{}\\\\\\cline{1-1}\\end{array}.\n\\tag{6}\n\\]\nThe five partitions of 4 form the chain\n$(1,1,1,1)<(2,1,1)<(2,2)<(3,1)<(4)$.\nThus the shapes in (6) meet the tight-chain hypothesis.\n\n[…]\n\nPut $J=S_{\\{1,2,3\\}}$, $t=(14)$, and\n\\[\n A=\\sum_{w\\in J}\\operatorname{sgn}(w)w,\\qquad B=\\sum_{w\\in J}w.\n\\]\n\n[…]\n\nFor $L\\in\\operatorname{End}(V)$ define the five selected entries\n\\[\n v(L)=\\bigl([\\,1\\,]L(z_4),[\\,1\\,]L(z_4^2),[\\,1\\,]L(z_4^3),\n             [\\,z_4\\,]L(z_4),[\\,z_4\\,]L(z_4^2)\\bigr).\n\\tag{13}\n\\]\nCoefficients refer to the unique normal form in (11).\nLet $L_m^\\epsilon=\\rho(e_T^\\epsilon)M_m\\rho(e_R^\\epsilon)$, with $M_m$\nmultiplication by $m$, and let\n$W_\\epsilon=\\rho(e_T^\\epsilon x_1e_S^\\epsilon x_1e_R^\\epsilon)$.\n\n[…]\n\nPut $J_3=(13)+(23)$ and $J_4=(14)+(24)+(34)$.\nFormula (4) specializes to\n\\[\n e_T^{\\mathrm{sn}}=\\frac{A}{6}\\frac{J_4+3}{4},\\qquad\n e_R^{\\mathrm{sn}}=\\frac{B}{6}\\frac{3-J_4}{4},\\qquad\n e_S^{\\mathrm{sn}}=\\frac{(1+(12))(2-J_3)(4-J_4^2)}{24}.\n\\tag{16}\n\\]\n\n[…]\n\nIn the model of Lemma 2, the four nonzero selected rows are\n\\[\n\\begin{array}{c|rrrrr}\n m&\\multicolumn{5}{c}{v(L_m^{\\mathrm{sn}})}\\\\\\hline\n z_2z_3^2&\\frac14&-\\frac16&0&\\frac23&-\\frac13\\\\\n z_2z_3^2z_4&0&-\\frac1{24}&0&\\frac14&-\\frac5{12}\\\\\n z_2z_3^2z_4^2&-\\frac1{24}&0&0&-\\frac14&0\\\\\n z_2z_3^2z_4^3&-\\frac1{16}&\\frac1{24}&-\\frac1{96}&-\\frac38&\\frac14\n\\end{array}\n\\tag{17}\n\\]\nThe remaining 20 selected rows vanish. Now\n\\[\n \\ell_{\\mathrm{sn}}(L)=(-48,-62,16,8,11)\\cdot v(L)\n\\]\nannihilates every row, but\n\\[\n v(W_{\\mathrm{sn}})=(\\tfrac1{24},-\\tfrac1{24},0,\\tfrac1{12},-\\tfrac1{12}),\n \\qquad \\ell_{\\mathrm{sn}}(W_{\\mathrm{sn}})=\\tfrac13\\ne0.\n\\tag{18}\n\\]\nBy Lemma 3, $\\ell_{\\mathrm{sn}}$ kills the image of every collapsed\npolynomial sandwich. An equality in the original algebra would hold in\nthis representation and contradict (18).",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 7, §3.2, Theorem 4 proof, unnumbered certificate, (16)–(18). Selected entries (13) on p. 6, tableaux (6) on p. 2, and the model (11)–(12) on pp. 4–5.",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "CoinvariantModel",
+            "CyclicCommutantSpanning",
+            "SeminormalTableauProjector"
+          ],
+          "external": [
+            "MathlibMatrixScalarMap",
+            "MathlibMatrixMulVecComposition"
+          ]
+        },
+        {
+          "id": "FailureOfSymmetricIdealReduction",
+          "title": "Failure of reduction modulo the positive-degree symmetric ideal",
+          "article": {
+            "statement": "The source correctly observes that for symmetric $f$ and different shapes,\n$e_T f e_S=f e_Te_S=0$. Its next inference, to work with $P$ modulo the\nideal of positive-degree symmetric polynomials, is not valid as an identity\nin the original algebra: for arbitrary $g$,\n\\[\n e_T(fg)e_S=f(e_Tg e_S)\n\\]\nneed not vanish. This already fails inside its three-strand column--hook--row\nchain. For the row-column hook $S=(12,3)$, the identity-permutation\ncoefficient of the leading symbol of $e_{\\mathrm{column}}x_1e_S$ is\n\\[\n (x_1-2x_2+x_3)/18\\ne0.\n\\]\nMultiplication by the nonzero central polynomial $x_1+x_2+x_3$ remains\nnonzero by PBW, although $(x_1+x_2+x_3)x_1$ belongs to the proposed ideal.\n\n[…]\n\nLet $\\widehat{\\mathcal H}_n$ be the complex degenerate affine Hecke algebra generated by\n$\\mathbb{C}[S_n]$ and commuting $x_1,\\ldots,x_n$. Write $s_i=(i,i+1)$ and use\nZhou's convention [2, Definition 8.1.1]:\n\\[\n s_i x_{i+1}-x_i s_i=1,\\qquad\n s_i x_i-x_{i+1}s_i=-1,\\qquad\n s_i x_j=x_j s_i\\quad(j\\ne i,i+1).\n\\tag{1}\n\\]\nThe $s_i$ obey the ordinary symmetric-group relations.\n\n[…]\n\nOne standard meaning of Young idempotent is\n\\[\n e_U^{\\mathrm{rc}}=\\frac{1}{h_{\\operatorname{sh} U}}\n \\left(\\sum_{r\\in R_U}r\\right)\n \\left(\\sum_{c\\in C_U}\\operatorname{sgn}(c)c\\right).\n\\tag{3}\n\\]\nThe Young symmetrizer identity makes this a primitive idempotent; see,\nfor example, [3, Chapter 1].\nIt need not be an orthogonal projector.",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 8, §4, “Symmetric polynomials versus their ideal,” unnumbered three-strand counterexample. Algebra and row-column convention (1), (3) on p. 1.",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "DegenerateAffineHeckePBW",
+            "TableauRowColumnStabilizers"
+          ],
+          "external": [
+            "MathlibTotalDegreeMulNonzero"
+          ]
+        },
+        {
+          "id": "ThreeStrandExamplesVanish",
+          "title": "Vanishing of the three-strand examples",
+          "article": {
+            "statement": "The displayed examples in MO469530 are valid but zero on both sides.\nFor the full sign and trivial projectors in $\\widehat{\\mathcal H}_3$, any PBW-normal corner\nelement is $D(x)\\sum_{w\\in S_3}w$. Left sign covariance makes its nonzero\nleading coefficient alternating, hence of degree at least 3.\nAll the source's displayed expressions have total dot degree at most 2,\nincluding those with a middle hook projector. They therefore vanish.\nThese identities cannot distinguish the idempotent conventions; this is\na limitation of the examples, not an error in the displayed equalities.\n\n[…]\n\nLet $\\widehat{\\mathcal H}_n$ be the complex degenerate affine Hecke algebra generated by\n$\\mathbb{C}[S_n]$ and commuting $x_1,\\ldots,x_n$. Write $s_i=(i,i+1)$ and use\nZhou's convention [2, Definition 8.1.1]:\n\\[\n s_i x_{i+1}-x_i s_i=1,\\qquad\n s_i x_i-x_{i+1}s_i=-1,\\qquad\n s_i x_j=x_j s_i\\quad(j\\ne i,i+1).\n\\tag{1}\n\\]\nThe $s_i$ obey the ordinary symmetric-group relations.\nThe PBW theorem gives\n\\[\n \\{x^a w:a\\in\\mathbb N^n,\\ w\\in S_n\\}\n \\quad\\text{as a basis of }\\widehat{\\mathcal H}_n.\n\\tag{2}\n\\]\nGive $x_i$ degree 1 and $w$ degree 0. Then\n$\\operatorname{gr}\\widehat{\\mathcal H}_n=\\mathbb{C}[x_1,\\ldots,x_n]\\rtimes\\mathbb{C}[S_n]$, with\n$w f=(w\\cdot f)w$ and $w\\cdot x_i=x_{w(i)}$.\nProducts of permutations are composed with the right factor acting first.",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 8, §4, “The three-strand examples,” unnumbered PBW corner and vanishing result. Algebra and PBW conventions (1)–(2) on p. 1.",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "DegenerateAffineHeckePBW"
+          ],
+          "external": [
+            "MathlibTotalDegreeMulNonzero"
+          ]
+        },
+        {
+          "id": "PolynomialCollapseOverTheCentre",
+          "title": "A finite method over the centre",
+          "article": {
+            "statement": "A useful global replacement keeps coefficients in\n$Z_n=\\mathbb{C}[x_1,\\ldots,x_n]^{S_n}$. The polynomial algebra is free of rank $n!$\nover $Z_n$, with an Artin or Schubert basis, and PBW makes $\\widehat{\\mathcal H}_n$ free\nof rank $(n!)^2$ over $Z_n$. Express the finitely many $e_T b e_R$ and the\ntriple product in that central PBW basis. Polynomial collapse is exactly\nmembership in the $Z_n$-submodule generated by those columns; module\nGröbner reduction can decide it and recover $F$ when it exists.\nPassing instead to $\\operatorname{Frac}(Z_n)$ asks for a central-rational\nexpression and can discard polynomial obstructions. No rational-collapse\nclassification is claimed here.\n\n[…]\n\nFor $\\epsilon\\in\\{\\mathrm{rc},\\mathrm{sn}\\}$ define the full\npositive assertion $\\mathcal C_\\epsilon$ by\n\\[\n\\begin{aligned}\n &\\text{for every }n\\geq1,\\ \\lambda,\\mu,\\nu\\vdash n\n   \\text{ with }\\lambda\\lessdot\\mu\\lessdot\\nu,\\\\\n &T\\in\\operatorname{Std}(\\lambda),\\ S\\in\\operatorname{Std}(\\mu),\\ R\\in\\operatorname{Std}(\\nu),\n   \\quad P,Q\\in\\mathbb{C}[x_1,\\ldots,x_n],\\\\\n &\\text{there exists }F\\in\\mathbb{C}[x_1,\\ldots,x_n]\\text{ such that }\\quad\n e_T^\\epsilon P e_S^\\epsilon Q e_R^\\epsilon=e_T^\\epsilon F e_R^\\epsilon\n \\quad\\text{in }\\widehat{\\mathcal H}_n.\n\\end{aligned}\n\\tag{5}\n\\]",
+            "locator": "Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 8, §4, “A finite method over the centre,” unnumbered module-membership criterion. The collapse equation is (5) on p. 2.",
+            "url": "https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf"
+          },
+          "kind": "theorem",
+          "main": true,
+          "portal": null,
+          "deps": [
+            "DegenerateAffineHeckePBW"
+          ],
+          "external": [
+            "MathlibElementarySymmetricEquiv",
+            "MathlibMonicAdjoinRootPowerBasis",
+            "MathlibPolynomialDistinctRootBound",
+            "MathlibFiniteSpanCoefficients",
+            "MathlibFiniteProductDickson"
+          ]
+        },
+        {
+          "id": "SymmetricGroupCoxeterPresentation",
+          "title": "The symmetric group has the adjacent-transposition Coxeter presentation",
+          "kind": "theorem",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "For $n\\ge2$, the symmetric group $S_n$ has the presentation\n\n$$S_n=\\langle s_1,\\dots,s_{n-1}\\mid s_i^2=1,\\ s_is_{i+1}s_i=s_{i+1}s_is_{i+1},\\ s_is_j=s_js_i\\ (|i-j|>1)\\rangle,$$\n\nwhere, after relabelling the underlying set $n=\\{0,\\ldots,n-1\\}$ as\n$\\{1,\\ldots,n\\}$, $s_i$ corresponds to the adjacent transposition\n$(i\\ i+1)$. For\n$n=0,1$, the trivial group has the empty presentation.",
+            "locator": "Alphabeta Math Library, “The symmetric group has the Coxeter presentation”, Statement, lines 24–31 at 363e86f797eea4a7200d9ba311d75b4099d494e4.",
+            "url": "https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/thm-the-symmetric-group-has-the-coxeter-presentation.md#L24-L31"
+          },
+          "deps": [],
+          "external": [
+            "MathlibPresentedGroupToGroup",
+            "MathlibAdjacentSwapsGenerate"
+          ]
+        },
+        {
+          "id": "DegenerateAffineHeckeAlgebra",
+          "title": "The presentation of the complex degenerate affine Hecke algebra",
+          "kind": "definition",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "Work over the field $\\mathbb C$ and fix an integer $d\\ge 0$\n([[def-algebra-over-a-commutative-ring]], [[def-commutative-ring]]). Let\n$\\mathcal F_d$ be the free associative unital $\\mathbb C$-algebra on the\n$d+\\max(d-1,0)$ symbols $x_1,\\dots,x_d,s_1,\\dots,s_{d-1}$ (for $d=0$ there is only\nthe unit; for $d=1$ only $x_1$), with its word basis and universal property\n([[lem-hh-free-associative-ring-and-relations-descent]]), and let\n$I_d\\mathrel{\\trianglelefteq}\\mathcal F_d$ be the two-sided ideal\n([[def-left-right-and-two-sided-ideal]], [[def-generated-and-principal-ideals]])\ngenerated by the following elements:\n\n- $x_ix_j-x_jx_i$ for all $1\\le i,j\\le d$;\n- $s_i^2-1$ for $1\\le i\\le d-1$;\n- $s_is_{i+1}s_i-s_{i+1}s_is_{i+1}$ for $1\\le i\\le d-2$;\n- $s_is_j-s_js_i$ for $1\\le i,j\\le d-1$ with $|i-j|>1$;\n- $s_ix_j-x_js_i$ for $j\\notin\\{i,i+1\\}$, $s_ix_{i+1}-x_is_i-1$, and\n  $x_{i+1}s_i-s_ix_i-1$, for $1\\le i\\le d-1$ and $1\\le j\\le d$.\n\nThe **degenerate affine Hecke algebra** is the quotient $\\mathbb C$-algebra\n$$H_d:=\\mathcal F_d/I_d$$\nwith unit element written $1$ ([[thm-quotient-ring-laws]]).",
+            "locator": "Alphabeta Math Library, “The degenerate affine Hecke algebra”, Definition, presentation and quotient, lines 44–63 at 363e86f797eea4a7200d9ba311d75b4099d494e4.",
+            "url": "https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/def-degenerate-affine-hecke-algebra.md#L44-L63"
+          },
+          "deps": [
+            "SymmetricGroupCoxeterPresentation"
+          ],
+          "external": [
+            "MathlibFreeAlgebraLift",
+            "MathlibRingQuotRelations",
+            "MathlibMonoidAlgebraLift",
+            "MathlibCommutativeAdjoin",
+            "MathlibMultivariatePolynomialEvaluation"
+          ]
+        },
+        {
+          "id": "StandardYoungTableau",
+          "title": "Standard Young tableaux",
+          "kind": "definition",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "Let $\\lambda\\vdash n$ and let $[\\lambda]$ be its Young diagram\n([[def-partition-young-diagram-and-conjugate-partition]]). A **tableau of shape\n$\\lambda$**, or $\\lambda$-tableau, is a bijection\n$$t:[\\lambda]\\longrightarrow\\{1,2,\\dots,n\\}.$$\nWe write $t(i,j)$ for the entry of $t$ in the node $(i,j)$, and we display $t$\nas the diagram $[\\lambda]$ with each node carrying its entry. Thus a tableau\nplaces each of the numbers $1,\\dots,n$ in exactly one node of $[\\lambda]$. For\n$\\lambda=\\varnothing$ the diagram is empty and the empty map is the unique\ntableau of shape $\\varnothing$, the **empty tableau**. The **shape** of a\ntableau $t$ is the partition $\\lambda$ with $t:[\\lambda]\\to\\{1,\\dots,n\\}$,\nwhich is determined by $t$ because $[\\lambda]$ determines $\\lambda$.\n\n**Standard tableaux.** A tableau $t$ of shape $\\lambda$ is **standard** if its\nentries strictly increase along rows and down columns, that is, if\n$$t(i,j)<t(i,j+1)\\quad\\text{whenever }(i,j),(i,j+1)\\in[\\lambda],$$\n$$t(i,j)<t(i+1,j)\\quad\\text{whenever }(i,j),(i+1,j)\\in[\\lambda].$$\nThe empty tableau is standard, because both conditions are vacuous, and it is\nthe unique standard tableau of shape $\\varnothing$. Following the classical\nnotation we write $f^\\lambda$ for the number of standard $\\lambda$-tableaux.",
+            "locator": "Alphabeta Math Library, “Young tableau, standard tableau, and shape”, Definition, tableau and standardness clauses, lines 28–46 at 363e86f797eea4a7200d9ba311d75b4099d494e4.",
+            "url": "https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/def-young-tableau-standard-tableau-and-shape.md#L28-L46"
+          },
+          "deps": [],
+          "external": [
+            "MathlibYoungDiagramOfRowLens"
+          ]
+        },
+        {
+          "id": "DominanceOnPartitions",
+          "title": "Dominance order on partitions",
+          "kind": "definition",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "Let $\\lambda,\\mu\\vdash n$ be partitions of the same integer $n$\n([[def-partition-young-diagram-and-conjugate-partition]]). We say that\n$\\lambda$ **dominates** $\\mu$, and write $\\lambda\\unrhd\\mu$, exactly when\n$$\\sum_{i=1}^{r}\\lambda_i\\;\\ge\\;\\sum_{i=1}^{r}\\mu_i\\qquad\\text{for every }r\\ge1,$$\nwhere each sequence is padded with zeros beyond its number of parts; since both\npartitions have total $n$, both sides equal $n$ for all $r$ at least the number\nof parts of either, so the condition is a finite family of inequalities between\nintegers. We write $\\lambda\\rhd\\mu$ when $\\lambda\\unrhd\\mu$ and\n$\\lambda\\ne\\mu$. The relation $\\unrhd$ is the **dominance order** on the\npartitions of $n$; we call $\\lambda$ and $\\mu$ **incomparable** when neither\n$\\lambda\\unrhd\\mu$ nor $\\mu\\unrhd\\lambda$ holds.",
+            "locator": "Alphabeta Math Library, “Dominance order on partitions”, Definition, weak and strict dominance, lines 28–38 at 363e86f797eea4a7200d9ba311d75b4099d494e4.",
+            "url": "https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/def-dominance-order-on-partitions.md#L28-L38"
+          },
+          "deps": [],
+          "external": []
+        },
+        {
+          "id": "TableauRowColumnStabilizers",
+          "title": "Row and column stabilizers of a tableau",
+          "kind": "definition",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "Let $\\lambda\\vdash n$ and let $t$ be a $\\lambda$-tableau, with entries\n$t(i,j)$ in the nodes of $[\\lambda]$\n([[def-young-tableau-standard-tableau-and-shape]]). If $n=0$, there are no\nrows or columns; define $R_t=C_t=S_0=\\{1\\}$ for the unique empty tableau.\nFor the row and column formulas below assume $n\\ge1$, so $\\lambda_1$ exists.\nFor a row $i$ write\n$$A_i:=\\{t(i,j):1\\le j\\le\\lambda_i\\}$$\nfor the set of entries in that row, and for a column $j$ write\n$$B_j:=\\{t(i,j):1\\le i\\le\\lambda'_j\\}$$\nfor the set of entries in that column. The sets $A_1,\\dots,A_k$ are pairwise\ndisjoint and partition $\\{1,\\dots,n\\}$, and likewise the sets\n$B_1,\\dots,B_{\\lambda_1}$ are pairwise disjoint and partition\n$\\{1,\\dots,n\\}$, because $t$ is a bijection $[\\lambda]\\to\\{1,\\dots,n\\}$.\n\nThe **row stabilizer** of $t$ is\n$$R_t:=\\{\\sigma\\in S_n:\\sigma(A_i)=A_i\\text{ for every row }i\\},$$\nand the **column stabilizer** of $t$ is\n$$C_t:=\\{\\sigma\\in S_n:\\sigma(B_j)=B_j\\text{ for every column }j\\}.$$\nThus $R_t$ is the subgroup of $S_n$ consisting of the permutations that map\neach row set of $t$ onto itself, and $C_t$ is the subgroup of those that map\neach column set of $t$ onto itself. In terms of the left action\n$(\\sigma\\cdot t)(i,j)=\\sigma(t(i,j))$, a permutation lies in $R_t$ exactly when\n$\\sigma\\cdot t$ can be obtained from $t$ by permuting the entries within each\nrow, and in $C_t$ exactly when $\\sigma\\cdot t$ is obtained from $t$ by\npermuting the entries within each column.",
+            "locator": "Alphabeta Math Library, “Row and column stabilizers of a tableau”, Definition, row and column subgroups, lines 28–52 at 363e86f797eea4a7200d9ba311d75b4099d494e4.",
+            "url": "https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/def-row-and-column-stabilizers-of-a-tableau.md#L28-L52"
+          },
+          "deps": [
+            "StandardYoungTableau"
+          ],
+          "external": [
+            "MathlibPermutationSign"
+          ]
+        },
+        {
+          "id": "SeminormalTableauProjector",
+          "title": "The recursive Jucys–Murphy tableau projector",
+          "kind": "definition",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "Let $T$ be a standard tableau of size $n$, let $\\mu$ be the shape of the\nrestriction of $T$ to $[n-1]$, and let $A(\\mu)$ be the set of contents of the\naddable nodes of $\\mu$. Set $P_{[1]}:=1$ and define recursively, for $n\\ge2$,\n$$P_T:=P_{T\\downarrow[n-1]}\\prod_{\\substack{c\\in A(\\mu)\\\\ c\\ne c_T(n)}}\\frac{X_n-c}{c_T(n)-c}\\in\\mathbb C[S_n].$$",
+            "locator": "Alphabeta Math Library, “Primitive tableau idempotents by Jucys-Murphy interpolation”, Statement, recursive definition only, lines 39–42 at 363e86f797eea4a7200d9ba311d75b4099d494e4.",
+            "url": "https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/thm-primitive-tableau-idempotents-by-jucys-murphy-interpolation.md#L39-L42"
+          },
+          "deps": [
+            "StandardYoungTableau"
+          ],
+          "external": []
+        },
+        {
+          "id": "DegenerateAffineHeckePBW",
+          "title": "Ordered monomials form a basis of the degenerate affine Hecke algebra",
+          "kind": "theorem",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "Let $F$ be any field and let $H_d^{\\deg}$ be the algebra generated by commuting\n$x_1,\\dots,x_d$ and symmetric-group generators $s_1,\\dots,s_{d-1}$ with\n$$s_rx_r=x_{r+1}s_r-1,\\qquad s_rx_{r+1}=x_rs_r+1,\\qquad s_rx_j=x_js_r\\quad(j\\notin\\{r,r+1\\}),$$\ntogether with the symmetric-group quadratic, braid and distant commutation\nrelations, as in the degenerate clause of\n[[def-type-a-affine-presentations-and-charged-cyclotomic-quotients]]\n([[def-finite-symmetric-group-and-permutation-notation]],\n[[thm-the-symmetric-group-has-the-coxeter-presentation]]). Then\n$$\\{x_1^{a_1}\\cdots x_d^{a_d}w:a_j\\ge0,\\ w\\in S_d\\}$$\nis an $F$-basis of $H_d^{\\deg}$. No cyclotomic basis or Brundan–Kleshchev\nisomorphism is assumed. For $d=0$ the basis is the singleton empty monomial.",
+            "locator": "Alphabeta Math Library, “Degenerate affine Hecke ordered monomials form a basis”, Statement, lines 29–39 at 363e86f797eea4a7200d9ba311d75b4099d494e4.",
+            "url": "https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/lem-degenerate-affine-hecke-ordered-monomials-form-a-basis.md#L29-L39"
+          },
+          "deps": [
+            "DegenerateAffineHeckeAlgebra"
+          ],
+          "external": [
+            "MathlibFreeAlgebraLift",
+            "MathlibRingQuotLift",
+            "MathlibPolynomialRenameEquiv",
+            "MathlibFractionRingMap",
+            "MathlibSkewMonoidSingleMul"
+          ]
+        }
+      ],
+      "external": [
+        {
+          "id": "MathlibPresentedGroupToGroup",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "PresentedGroup.toGroup",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L156-L168",
+          "usage": "Import Mathlib.GroupTheory.PresentedGroup. For generator type α, target group G, f : α → G and rels : Set (FreeGroup α), takes ∀ r ∈ rels, FreeGroup.lift f r = 1 and returns PresentedGroup rels →* G with the prescribed generator images. Construct the Coxeter presentation map and the map from the one-smaller presented group into the prefix subgroup after checking all relators."
+        },
+        {
+          "id": "MathlibAdjacentSwapsGenerate",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "Equiv.Perm.mclosure_swap_castSucc_succ",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Perm/Sign.lean#L124-L128",
+          "usage": "Import Mathlib.GroupTheory.Perm.Sign. For each n : ℕ the submonoid closure of the adjacent swaps indexed by Fin n on Fin (n+1) is top. Use for surjectivity of the presentation map and, on Fin 4, for extending the checked generator-times-permutation matrix identities to a group homomorphism. The theorem supplies generation."
+        },
+        {
+          "id": "MathlibFreeAlgebraLift",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "FreeAlgebra.lift; FreeAlgebra.lift_ι_apply",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L365-L418",
+          "usage": "Import Mathlib.Algebra.FreeAlgebra. Over [CommSemiring R] and a target [Semiring A] [Algebra R A], any f : X → A extends to FreeAlgebra R X →ₐ[R] A and the lift sends the free generator ι R x to f x. Use this universal property for the presentation connection and for both candidate representation maps on all free generators before verifying the relations."
+        },
+        {
+          "id": "MathlibRingQuotRelations",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "RingQuot.mkAlgHom; RingQuot.mkAlgHom_rel",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/RingQuot.lean#L447-L464",
+          "usage": "Import Mathlib.Algebra.RingQuot. For [CommSemiring S], [Semiring A], [Algebra S A] and s : A → A → Prop, mkAlgHom is A →ₐ[S] RingQuot s and identifies x,y whenever s x y. Obtain actual Hecke dots, group symbols, and relations in the noncommutative presentation quotient."
+        },
+        {
+          "id": "MathlibRingQuotLift",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "RingQuot.liftAlgHom; RingQuot.liftAlgHom_mkAlgHom_apply",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/RingQuot.lean#L500-L517",
+          "usage": "Import Mathlib.Algebra.RingQuot. For [CommSemiring S], source and target S-algebras with semiring structures, takes f : A →ₐ[S] B and ∀ ⦃x y⦄, s x y → f x = f y; yields RingQuot s →ₐ[S] B and evaluates on each quotient generator through f. Use separately for the rational skew group algebra and the complex coinvariant representation."
+        },
+        {
+          "id": "MathlibMonoidAlgebraLift",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "MonoidAlgebra.lift; MonoidAlgebra.lift_single",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L226-L252",
+          "usage": "Import Mathlib.Algebra.MonoidAlgebra.Basic. For [CommSemiring R], [Monoid M] and [Semiring A] [Algebra R A], extends F : M →* A to MonoidAlgebra R M →ₐ[R] A; single a b maps to b • F a. Use it for the actual symmetric group algebra inclusion/map used in the two tableau projector formulas and the regular-strand transport."
+        },
+        {
+          "id": "MathlibCommutativeAdjoin",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "Algebra.isMulCommutative_adjoin",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L755-L771",
+          "usage": "Import Mathlib.Algebra.Algebra.Subalgebra.Lattice. For [CommSemiring R] [Semiring A] [Algebra R A] and s : Set A, requires s.Pairwise Commute and supplies IsMulCommutative on Algebra.adjoin R s. Construct the commutative target for MvPolynomial.aeval, then compose with the subalgebra inclusion into the Hecke algebra or matrices."
+        },
+        {
+          "id": "MathlibMultivariatePolynomialEvaluation",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "MvPolynomial.aeval",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L565-L580",
+          "usage": "Import Mathlib.Algebra.MvPolynomial.Eval. For [CommSemiring R], [CommSemiring S] and [Algebra R S], maps generators by f : σ → S as an R-algebra homomorphism MvPolynomial σ R →ₐ[R] S. Instantiate with the proved-commutative dot subalgebra and compose with its inclusion for the actual dot polynomial map."
+        },
+        {
+          "id": "MathlibYoungDiagramOfRowLens",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "YoungDiagram.ofRowLens",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L427-L435",
+          "usage": "Import Mathlib.Combinatorics.Young.YoungDiagram. Takes w : List ℕ and w.SortedGE and gives its YoungDiagram. Use the diagram cells for the tableau labeling and fixed partitions. Define same-size dominance by padded prefix sums because YoungDiagram order is cell inclusion."
+        },
+        {
+          "id": "MathlibPermutationSign",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "Equiv.Perm.sign",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Perm/Sign.lean#L353-L363",
+          "usage": "Import Mathlib.GroupTheory.Perm.Sign. With [DecidableEq α] [Fintype α], gives Equiv.Perm α →* ℤˣ. Restrict to each column group and cast the unit value to ℂ for the signed sum. The Fin n setting meets the hypotheses."
+        },
+        {
+          "id": "MathlibPolynomialRenameEquiv",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "MvPolynomial.renameEquiv",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Rename.lean#L209-L220",
+          "usage": "Import Mathlib.Algebra.MvPolynomial.Rename. With [CommSemiring R] and f : σ ≃ τ, yields MvPolynomial σ R ≃ₐ[R] MvPolynomial τ R by renaming variables. Use f in Equiv.Perm (Fin n) for the action on polynomials before extending to fractions."
+        },
+        {
+          "id": "MathlibFractionRingMap",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "IsFractionRing.map",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Localization/FractionRing.lean#L428-L450",
+          "usage": "Import Mathlib.RingTheory.Localization.FractionRing. For commutative rings A,B,K,L with [IsDomain B], Algebra A K, Algebra B L, the two corresponding IsFractionRing instances and an injective ring hom j : A →+* B, maps K →+* L. Apply to the injective polynomial renamings and prove the permutation action laws by localization uniqueness. Constants from the base field are fixed."
+        },
+        {
+          "id": "MathlibSkewMonoidSingleMul",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "SkewMonoidAlgebra.single_mul_single",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/SkewMonoidAlgebra/Basic.lean#L1035-L1044",
+          "usage": "Import Mathlib.Algebra.SkewMonoidAlgebra.Basic. For [Semiring k], [Monoid G], [MulSemiringAction G k], multiplies single a₁ b₁ and single a₂ b₂ to single (a₁ * a₂) (b₁ * a₁ • b₂). Use it to check the six coefficients of the braid, the mixed relations and the leading symbol multiplication for the PBW construction."
+        },
+        {
+          "id": "MathlibTotalDegreeMulNonzero",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "MvPolynomial.totalDegree_mul_of_isDomain",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/NoZeroDivisors.lean#L73-L86",
+          "usage": "Import Mathlib.Algebra.MvPolynomial.NoZeroDivisors. For [CommSemiring R] [NoZeroDivisors R] and nonzero f,g : MvPolynomial σ R, totalDegree (f*g) = totalDegree f + totalDegree g. Over ℂ, turn nonzero Vandermonde divisibility into the degree-three bound and justify leading-degree multiplication for the symmetric-ideal example."
+        },
+        {
+          "id": "MathlibElementarySymmetric",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "MvPolynomial.esymm",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Symmetric/Defs.lean#L195-L206",
+          "usage": "Import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs. For finite σ with [Fintype σ] and [CommSemiring R], esymm σ R j is the sum of the products of X i over j-element subsets. The four e_j over Fin 4 define the actual ideal in the article quotient."
+        },
+        {
+          "id": "MathlibIdealQuotientLiftAlg",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "Ideal.Quotient.liftₐ",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Ideal/Quotient/Operations.lean#L477-L488",
+          "usage": "Import Mathlib.RingTheory.Ideal.Quotient.Operations. For [CommSemiring R], [Ring A] [Algebra R A], [Semiring B] [Algebra R B], I : Ideal A with [I.IsTwoSided] and f : A →ₐ[R] B that kills every element of I, descends f to A ⧸ I →ₐ[R] B. Descend the matrix polynomial evaluation after checking all four ideal generators vanish."
+        },
+        {
+          "id": "MathlibMatrixScalarMap",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "RingHom.mapMatrix",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Matrix/Basic.lean#L608-L621",
+          "usage": "Import Mathlib.Data.Matrix.Basic. For square matrices indexed by a Fintype with DecidableEq, and [NonAssocSemiring α] [NonAssocSemiring β], maps entries by f : α →+* β as a ring hom. Transfer integral generator and projector-numerator calculations to the complex representation. Normalize the nonzero rational denominators over ℂ after transport."
+        },
+        {
+          "id": "MathlibMatrixToLinAlgEquiv",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "Matrix.toLinAlgEquiv",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Matrix/ToLin.lean#L805-L821",
+          "usage": "Import Mathlib.LinearAlgebra.Matrix.ToLin. For a finite decidable index and a basis of a module over a commutative semiring, identifies square matrices with module endomorphisms as algebras. Transport the proved matrix representation to the actual quotient via its lexicographic basis and compare against the descended multiplication and divided-difference operators."
+        },
+        {
+          "id": "MathlibPolynomialInduction",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "MvPolynomial.induction_on",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L382-L400",
+          "usage": "Import Mathlib.Algebra.MvPolynomial.Basic. For [CommSemiring R] and motive : MvPolynomial σ R → Prop, requires the C, addition, and right multiplication by X cases. Prove commutation of any polynomial operator with each M_a, with no degree restriction, and compatibility of the different polynomial evaluations where needed."
+        },
+        {
+          "id": "MathlibFiniteCoordinateExpansion",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "pi_eq_sum_univ'",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Pi.lean#L71-L76",
+          "usage": "Import Mathlib.Algebra.BigOperators.Pi. For [Fintype ι] [DecidableEq ι] and [NonAssocSemiring R], x : ι → R equals ∑ i, x i • Pi.single i 1. Use on the zeroth column in basis coordinates in the cyclic-commutant proof."
+        },
+        {
+          "id": "MathlibMatrixMulVecComposition",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "Matrix.mulVec_mulVec",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Matrix/Mul.lean#L912-L922",
+          "usage": "Import Mathlib.Data.Matrix.Mul. For [NonUnitalSemiring α] and Fintype hypotheses on both summation index types, M.mulVec (N.mulVec v) = (M*N).mulVec v. Compute the exact selected columns of products without changing the endomorphism composition order."
+        },
+        {
+          "id": "MathlibElementarySymmetricEquiv",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "MvPolynomial.esymmAlgEquiv",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Symmetric/FundamentalTheorem.lean#L335-L349",
+          "usage": "Import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem. For [Fintype σ] [CommRing R] and h : Fintype.card σ = n, identifies MvPolynomial (Fin n) R with the symmetric subalgebra on σ, with generators sent to the elementary symmetric polynomials. Supply the polynomial coefficient ring and the symmetric-generator step of the Artin tower. This equivalence concerns invariants themselves, so construct the free module over them separately."
+        },
+        {
+          "id": "MathlibMonicAdjoinRootPowerBasis",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "AdjoinRoot.powerBasis'",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/AdjoinRoot.lean#L732-L747",
+          "usage": "Import Mathlib.RingTheory.AdjoinRoot. For a commutative coefficient ring R and monic g : R[X], supplies the power basis of AdjoinRoot g. Use after identifying each Artin tower extension with the quotient by its monic root polynomial, with independence obtained by conjugate-root counting."
+        },
+        {
+          "id": "MathlibPolynomialDistinctRootBound",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "Polynomial.card_le_degree_of_subset_roots",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Roots.lean#L144-L152",
+          "usage": "Import Mathlib.Algebra.Polynomial.Roots. For [CommRing R] [IsDomain R], a polynomial p and finset Z whose underlying multiset lies in p.roots, bounds Z.card by p.natDegree. Apply in the fraction field after proving the relation polynomial nonzero and embedding the distinct permuted variables into its roots."
+        },
+        {
+          "id": "MathlibFiniteSpanCoefficients",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "Submodule.mem_span_range_iff_exists_fun",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean#L377-L388",
+          "usage": "Import Mathlib.LinearAlgebra.Finsupp.LinearCombination. For [Semiring R], [AddCommMonoid M], [Module R M], [Fintype ι], v : ι → M and x : M, gives x ∈ Submodule.span R (Set.range v) ↔ ∃ c, ∑ i, c i • v i = x. Use over Z_n to reconstruct the ordinary polynomial F from a successful column relation. The proof uses the algebra-map centrality established in the Hecke algebra."
+        },
+        {
+          "id": "MathlibFiniteProductDickson",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "license": "Apache-2.0",
+          "declaration": "Pi.wellQuasiOrderedLE",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Order/WellQuasiOrder.lean#L210-L214",
+          "usage": "Import Mathlib.Order.WellQuasiOrder. For finite ι and component preorders each with WellQuasiOrderedLE, supplies WellQuasiOrderedLE under the pointwise order of dependent functions. Instantiate at Fin n and ℕ and apply within each component to terminate the module leading-monomial ascent in the centre endpoint."
+        },
+        {
+          "id": "OwnerAlgebraUpDotEval",
+          "repository": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "license": "No public license declared at this revision; explicit owner-directed reuse authorized in the request.",
+          "declaration": "MackeyDiagrams.AlgebraUpDot.eval",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/AlgebraDot.lean#L52-L70",
+          "usage": "Import MackeyDiagrams.AlgebraDot from the verified vendored closure. For [Group U], H G : Subgroup U, [CommSemiring R], a b : ConjEmbedding H G and d : AlgebraUpDot R a b, it gives Biset.Hom R (Biset.induction a) (Biset.induction b). Construct the actual filled linear nodes labeled by the three row-column elements and parabolic sums as these evaluated intertwiners with R = ℂ, H = ⊥, G = ⊤ in S₄ and both embeddings from conjugator 1. Establish the label condition ∀ h : H, single (a.toHom h) 1 * d.label = d.label * single (b.toHom h) 1 since h and its images are identities."
+        },
+        {
+          "id": "OwnerAlgebraUpDotEvalApply",
+          "repository": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "license": "No public license declared at this revision; explicit owner-directed reuse authorized in the request.",
+          "declaration": "MackeyDiagrams.AlgebraUpDot.eval_apply",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/AlgebraDot.lean#L72-L73",
+          "usage": "Import MackeyDiagrams.AlgebraDot from the verified vendored closure. Under the same group, subgroup, coefficient and embedding hypotheses, for x : G →₀ R gives d.eval.toLinearMap x = (MonoidAlgebra.ofCoeff x * d.label).coeff. Apply this to the filled-node labels and transport via the actual complex group-algebra map to the regular Hecke module."
+        },
+        {
+          "id": "OwnerAlgebraUpDotEvalOfGroupDot",
+          "repository": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "license": "No public license declared at this revision; explicit owner-directed reuse authorized in the request.",
+          "declaration": "MackeyDiagrams.AlgebraUpDot.eval_ofGroupDot",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/AlgebraDot.lean#L75-L88",
+          "usage": "Import MackeyDiagrams.AlgebraDot from the verified vendored closure. Under the same ambient hypotheses and for d : Dot a b, gives (AlgebraUpDot.ofGroupDot (R := R) d).eval = (Diagram.upDot (R := R) d).eval. Construct each supported group term as an eligible Dot, using the equalities a.toHom h * d.element = d.element * b.toHom h for all h : H. This identifies each term with the original diagram up-dot; the polynomial nodes are right multiplication defined in the Hecke algebra."
+        }
+      ],
+      "investigation": "Source and repository inspection\n\nInspected the project identified by context.input.directory before selecting dependencies. At 1157c44b12d1020e2917fbaa57ba73f803c82633 the target's Proofs.lean is an empty generated-import marker and its state has no translated or proved native endpoints. Its relevant existing Lean is the vendored MackeyDiagrams closure. The supplied context is for the Young-idempotent project, so the separate Euler 1747 prerequisite approval rule does not apply. This is an initial prerequisite proposal for the TypeScript engine.\n\nRead the complete local TeX and all nine pages extracted directly from the PDF, and checked both against english-source-review/freeze-receipt.json. TeX SHA256 57c4404a10d1631dbe1f46732bb82618cc70f3aaebcfd55204700dac1dec0695, PDF SHA256 ff20ac33313c5c47acfde06da7984f4425cd15ed672a14842e7e997eb7fb0cba. The supplied PDF URL also returned those same bytes. Read the scoped English source review, the archived full MO469530 question, the target-selection scope verdict, the relevant coefficient records and the defect report. The source leaves its Young-idempotent convention open. The confirmed symmetric-ideal reduction error belongs to the MO argument. The three-strand examples do vanish, and the defect report does not call for a replacement article statement. Reviewed data/raw-generators.json, the API inventory and the formal route notes. The earlier route's suggestion to avoid the actual coinvariant quotient basis is superseded by the current manuscript and request. The Python calculations and their independent agreement are provenance for exact arithmetic and remain pending Lean proof.\n\nThe 13 main items preserve their inventory IDs, exact statement bytes, locators and URLs. The supplied article portal URL is the same project repository. Its frozen English source and the Alphabeta Math corpus were inspected, including the public Research Portal's category listing, the categorification directory and local portal/library text searches for the project, article title, MO ID and distinctive result names. No corresponding standalone portal endpoint was found for any of the 13 results. The request specifies no further standalone portal result. The seven shared intermediates are exact excerpts of the published Alphabeta Math Library items, read from pinned GitHub Markdown at 363e86f797eea4a7200d9ba311d75b4099d494e4 and compared with the matching local bytes. GitHub raw served the exact files when the public rendering returned 403. The Coxeter and PBW entries are theorem endpoints. The quotient, tableau, dominance, stabilizer and seminormal recursion entries are definitions selected from the cited clauses, with the latter carrying the recursive formula only. The broader page discussions of cyclotomic quotients, actions, and spectral classification supply no additional endpoints. Cross-references on the library pages establish mathematical provenance and are not imported as an entire dependency graph.\n\nLean coverage\n\nThe project's actual toolchain is leanprover/lean4:v4.36.0-rc2 (Lean commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a) and its existing Mathlib checkout and artifacts are at 65d730f7150f21fdfa32f3e73a3f549c1f96a0e9. Mathlib is the Lean community's maintained library, licensed Apache-2.0 at that revision. Checked the cited files and signatures using the pinned executable and the project package search path, without a package or upstream rebuild. The ledger lists the reusable declarations selected for particular proof routes. Instantiations such as Fin n, the commutativity proof before polynomial evaluation, action of the group on fractions, nonzero hypotheses and the two-sided quotient condition still have to be supplied. MvPolynomial.aeval requires a commutative target, so the source dot polynomial evaluation lands first in its proved-commutative generated subalgebra. The list excludes searched APIs that the routes do not call. Searched the pinned Mathlib source for the source-sign degenerate affine Hecke presentation/PBW, actual coinvariant Artin basis and polynomial action, Young projectors, type-A permutation Coxeter presentation, and module Gröbner algorithms. No directly reusable compiled endpoint was located for those. The abstract Coxeter API does not supply the type-A identification with Fin n permutations. Mathlib.RingTheory.MvPolynomial.Groebner supplies scalar polynomial division by a family with unit leading coefficients, with remainder control. That is not a module Buchberger theorem.\n\nSearched GitHub's recognized community physics library leanprover-community/physlib (formerly lean-phys-community/PhysLean) at fe7a41c44b9e461516eb1d1178870e192e9c1572. It is an Apache-2.0 community physics formalization, pinned to Lean and Mathlib v4.36.0 at that snapshot, and its source tree search supplied no relevant algebra declaration. The similarly named meta-r0ze/physicslib is a separate physics project, Apache-2.0, pinned at Lean v4.34.1 with Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612, with no selected supplier. Searched the university Coxeter development NUS-Math-Formalization/coxeter at 96af8aee7943ca8685ed1b00cc83a559ea389a97. Its Laurent-polynomial Hecke construction has a Coxeter group hypothesis and is for the ordinary Iwahori–Hecke algebra. Its Lean v4.7.0 and separate Mathlib branch are incompatible with direct import here, and no public license was identified. The maintained Google DeepMind Formal Conjectures repository at 339eb89fa3ccad70e71e864ec31b33ec5810345e is Apache-2.0 and uses Lean v4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Its inspected YoungDiagram module provides cells and a graph, with no applicable tableau projector or dominance theorem. Neither candidate enters the ledger. The v4.33.1 publication connection belongs to the later engine phase.\n\nThe dedicated author-verified diagram development mackey-bimodule-diagrams-lean at e365e037251b6961dd46aad7dd37066d28745dcf uses the same Lean and Mathlib pins. There is no public upstream license at this commit. The request authorizes reuse of the exact vendored modules. Verified the 14 source and paired artifact hashes in evidence/owner-reuse/manifest.json, with AlgebraDot source SHA256 4be5488dedff5b8fec0b4385b805f92476a0d533124e4b15210f01b8512cf596 and olean SHA256 54bf98c71aa4057d571b4ef84a366595557e4c79e6cbee81188c517c727efa2a. The remote pinned declaration source matches. The project replay log and successful audit receipt corroborate the connection at https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/1157c44b12d1020e2917fbaa57ba73f803c82633/evidence/owner-reuse/ReplayAudit.log. A fresh temporary direct Lean check imported MackeyDiagrams.AlgebraDot and elaborated its three selected public declarations, then constructed the bottom-to-top regular strand with conjugator 1, both kinds of labels, and proved their evaluation formulas after applying an arbitrary complex algebra map out of the group algebra. Recursive axiom output for all three declarations and the two temporary transport lemmas was exactly propext, Classical.choice and Quot.sound. This verifies the connection through the group-algebra map. It does not discharge the Hecke presentation, polynomial decorations or article inequations. No native endpoint credit is asserted.\n\nProof graph and source coverage\n\nUse shared all-size presentation and tableau vocabulary. The Coxeter supplier proves the actual isomorphism with Equiv.Perm (Fin n) by the adjacent-generator normal forms for cosets of the prefix subgroup and the order bound n!, together with surjectivity; handle sizes 0 and 1 directly. In the quotient construction one may use all permutations as group generators with identity and multiplication relations, with the Coxeter isomorphism establishing equivalence to the cited adjacent-generator presentation. Prove both mixed cross relations, either directly or using the adjacent square and the positive cross relation. Retain the complex quotient as the named article algebra. Use a field-parameterized presentation constructor in its supporting code so the PBW prerequisite proves the portal's full arbitrary-field statement and specializes to the same complex algebra. Keep the source polynomial map and the symmetric-group algebra map available to consumers. Use the source's padded row-prefix dominance and its cover relation, with exact standard tableaux and the five partitions of 4. Work with the normalized row-times-signed-column hook product and the seminormal spectral product as distinct group-algebra formulas. The all-size formulas, positive assertion, and shared source vocabulary can be expressed in the engine's Lean support declarations, with the primary endpoint type remaining faithful to the inventoried statement. Define separately the two closed positive Prop statements of equation (5) before their negations. They quantify over n ≥ 1, all standard tableau triples in a saturated length-two chain, P,Q in the complex polynomial ring and the existence of F in that ring satisfying equality in the presented algebra. Neither assertion quantifies over supplied matrix data or arbitrary choices of primitive idempotents.\n\nProve CoinvariantModel as Lemma 2, with the actual quotient by (e₁,e₂,e₃,e₄), its 24 ordered monomial classes, and exactly xᵢ ↦ −Zᵢ and sᵢ ↦ σᵢ+∂ᵢ. Verify the four triangular complete-homogeneous identities of the manuscript by expansion, use the triangular relations and induction on the lex tuple at a fixed total degree to prove spanning, and use the checked commuting Zᵢ and vanishing of e₁ through e₄ to descend polynomial evaluation to the quotient. Applying to the constant basis vector makes the 24 candidate monomial images independent once the cyclic columns are proved. This emulates the manuscript's Gröbner-basis argument. Define ∂ᵢ via the polynomial divisibility identity, prove the twisted Leibniz identity and show σᵢ and ∂ᵢ preserve the ideal because its generators are invariant. Establish the identification with τᵢ on all 24 basis columns using (19)–(20) and hence on the quotient by linearity. For the source algebra representation, check the signed mixed relations and all group requirements. The finite route can prove the adjacent-times-permutation identities on the 24 chosen group words and use adjacent generation to get a genuine S₄ homomorphism, then lift every relation through RingQuot and transport from matrices to the quotient. The actual quotient identification and operator formulas must survive the transport.\n\nProve CyclicCommutantSpanning independently for a vector space with the specified finite basis, pairwise commuting Zᵢ and Mₐv₀=vₐ. Expand Mv₀ in basis coordinates, then evaluate on v_b=M_bv₀ and use commutation. Polynomial induction proves that every actual polynomial evaluation centralizes every Mₐ. Over ℂ this covers all polynomials and transports through xᵢ↦−Zᵢ. No assumption of spanning or degree cutoff is introduced.\n\nFor RowColumnSeparatingCertificate and SeminormalSeparatingCertificate, derive (7) and (16) from the actual all-size formulas, tableaux and group-algebra map. For the chosen tableaux, prove idempotence and the seminormal orthogonality identities by finite group-algebra coefficients and transport them along the group-algebra map. If the proof needs primitivity for these projectors, check nonzeroness and the one-dimensional corners in ℂ[S₄] by the products e·w·e for its 24 group basis elements. The all-size collapse predicates use the prescribed formulas directly. Retain all five selected entries in the 24 basis rows, including the 20 zero rows, and the two target rows, as stated in (13)–(18). Exact signed numerators in integer matrices can be verified with kernel arithmetic and then cast to ℂ. The cleared target scalar is 2496 over 8·12·8 for the row-column certificate and 4608 over 24³ for the seminormal one, giving 13/4 and 1/3. Prove the denominator normalizations and the annihilation on each row, then apply CyclicCommutantSpanning and linearity for an arbitrary complex polynomial. The two principal failures now specialize the two corresponding all-size positive assertions to the actual saturated chain (2,1,1) ⋖ (2,2) ⋖ (3,1), tableaux T=(14;2;3), S=(12;34), R=(123;4), and P=Q=x₁. A full-algebra equality would be preserved by the established representation and violate its separating certificate. This proves both fixed universal inequations and both closed negations without using faithfulness. It leaves global PBW out of these two counterexample arguments.\n\nProve the shared DegenerateAffineHeckePBW prerequisite for the other inventoried endpoints that need PBW. Use the portal's explicit rational skew-group construction with Aᵢ = (1+1/dᵢ)σᵢ−1/dᵢ and dᵢ=xᵢ−xᵢ₊₁; equivalently use the manuscript's z-coordinates with x=−z. Check the quadratic, braid, distant and mixed relations by skew-basis multiplication, using the verified Coxeter presentation to send every group label. Normal-order inside the presentation using the derived polynomial straightening rule and adjacent generation to get spanning. To prove independence, lift directly to SkewMonoidAlgebra over the rational function field. In a reduced word expansion, the full subword is the given permutation with a nonzero product of factors 1+1/d, and all proper subwords have shorter length. At maximal length in a purported relation, the distinct permutation coordinates force the polynomial coefficients to vanish. The crossed-product coefficient argument allows bypassing an additional faithful action theorem for the rational function field. Derive the associated-graded polynomial crossed-product multiplication from the degree drop in mixed straightening. This is a real PBW proof, separate from the finite specialization.\n\nParabolicSandwichFactorization uses (7), PBW support in J under straightening, and right invariance of B to identify all J coefficients and prove AFB=D_F B. ParabolicSandwichDegreeGap applies the alternating leading symbol argument and Vandermonde divisibility (reflection hyperplanes, product of three distinct prime linear factors). The identity coefficient (h−t(h))/64 survives by the order-three relation for tr, giving the exact degree and bound. RowColumnTripleProductDegree checks the three contributing triples in the leading crossed product to get the exact coefficient 1/256 at x₁²(34), hence exact degree two and the gap comparison. EvaluatedRegularModuleNoncollapse uses the actual owner AlgebraUpDot nodes, their termwise eligibility and evaluations, followed by the actual map from the group algebra into the Hecke algebra. Extend filled labels as right multiplications on the regular Hecke module and define the polynomial decorations as right multiplications there. Compose bottom to top, so r_b ∘ r_a(u)=uab, and use the row-column inequation at 1 to separate the evaluated maps. The owner lemmas establish the filled-label interpretation and do not supply an affine-Hecke dot calculus.\n\nFailureOfSymmetricIdealReduction checks the rank-three degree-one identity coefficient (x₁−2x₂+x₃)/18 using the actual normalized column and hook labels. Straightening gives centrality of x₁+x₂+x₃ and PBW shows that its product with the nonzero corner is nonzero, while its product with x₁ lies in the indicated polynomial ideal. ThreeStrandExamplesVanish applies full S₃ sign and trivial covariance and the alternating degree-three bound to any element of that corner. Substitute the three source examples, e_T x₁ e_S x₁ e_R, e_T x₁ e_S x₂ e_R, their displayed right sides and e_T x₁ e_R. All have degrees at most two. This argument allows the middle projector from either declared convention at once.\n\nPolynomialCollapseOverTheCentre uses the actual central symmetric subring over ℂ. Prove centrality by the divided-difference straightening rule. The converse follows by comparing leading PBW coefficients in the commutator with the dots for a nonidentity supported permutation, then straightening with the simple transpositions for the polynomial part. For Artin freeness, use subrings A_j of polynomials symmetric in the first j variables with remaining variables as coefficients. The elementary symmetric identities give A_{j−1}=A_j[x_j]. The root polynomial ∏_{i≤j}(t−x_i) is monic, and any nonzero polynomial over A_j of degree below j vanishing at x_j would have the j distinct conjugate variables as roots in the fraction field. This supplies the monic extension and its power basis, and the tower gives rank n! and the Artin monomials. Combine with the PBW permutation components for rank (n!)². The Z_n-linear map F ↦ e_T F e_R has image exactly the span of the finitely many Artin columns by centrality. Prove the membership criterion and reconstruct F with the coefficients from the finite span identity. For the stated Gröbner method, work over the polynomial coefficient ring identified with Z_n and use a finite free-module term order. Reduce same-component S-pairs and retain their expressions in the original columns. Prove termination by the finite-product well-quasi-order lemma on exponent vectors in each of the finitely many components, and prove the leading-term criterion by cancelling maximal terms in a representation of a column combination. Division then certifies membership by a zero remainder and returns the coefficients. The classical field calculation allows exact coefficient equality for a symbolic field implementation. There is no claim of decidable equality on arbitrary computable complex approximations or a fraction-field solution of the polynomial problem.\n\nThe graph reuses exact intermediate IDs instead of expanding internal calculation steps into extra endpoints. The two certificate statements, the actual coinvariant quotient and the generic cyclic span remain separate inventoried main theorems. The three-strand, degree and centre results retain their original-algebra content. The task here records a source-bound plan, with no changes to the proof repository, branch, translations or proof-credit state.\n\nUnique intermediate counts, stopping at another main theorem. FailureForNormalizedRowColumnIdempotents 5, ParabolicSandwichFactorization 5, ParabolicSandwichDegreeGap 3, RowColumnTripleProductDegree 3, EvaluatedRegularModuleNoncollapse 0, CoinvariantModel 2, CyclicCommutantSpanning 0, RowColumnSeparatingCertificate 2, FailureForSeminormalIdempotents 5, SeminormalSeparatingCertificate 2, FailureOfSymmetricIdealReduction 5, ThreeStrandExamplesVanish 3, PolynomialCollapseOverTheCentre 3."
+    },
+    "translations": {
+      "SymmetricGroupCoxeterPresentation": {
+        "type": "∀ n : Nat,\n  let s : Fin (n - 1) → FreeGroup (Fin (n - 1)) := FreeGroup.of\n  let rels : Set (FreeGroup (Fin (n - 1))) :=\n    {r |\n      (∃ i : Fin (n - 1), r = s i ^ 2) ∨\n      (∃ i j : Fin (n - 1), j.val = i.val + 1 ∧\n        r = (s i * s j * s i) * (s j * s i * s j)⁻¹) ∨\n      (∃ i j : Fin (n - 1), (i.val + 1 < j.val ∨ j.val + 1 < i.val) ∧\n        r = (s i * s j) * (s j * s i)⁻¹)}\n  ∃ e : MulEquiv (PresentedGroup rels) (Equiv.Perm (Fin n)),\n    ∀ i : Fin (n - 1),\n      e (PresentedGroup.of (rels := rels) i) =\n        Equiv.swap\n          (⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n 1)⟩ : Fin n)\n          (⟨i.val + 1, Nat.add_lt_of_lt_sub i.isLt⟩ : Fin n)",
+        "value": null,
+        "source": "portal",
+        "sourceReason": "The plan supplies this endpoint only from the portal. The Lean generator indexed by zero-based i swaps i and i+1, corresponding to the portal generator indexed by i+1. At n=0 and n=1 the generator type and relator set are empty. The project defect report records a symmetric-polynomial inference error in a separate MathOverflow argument. The owner specifies the cross relation s_i*x_(i+1)-x_i*s_i=1 for the downstream Hecke presentation. [Alphabeta Math Library, “The symmetric group has the Coxeter presentation”, Statement, lines 24–31 at 363e86f797eea4a7200d9ba311d75b4099d494e4.](https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/thm-the-symmetric-group-has-the-coxeter-presentation.md#L24-L31)",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/evidence/agent-work/translator-78ebce2c-6cb9-473c-a19d-687bd8ca9fdc/Check.lean",
+          "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/evidence/agent-work/translator-78ebce2c-6cb9-473c-a19d-687bd8ca9fdc/proposal.json"
+        ]
+      },
+      "CyclicCommutantSpanning": {
+        "type": "∀ {V : Type*} [AddCommGroup V] [Module Complex V]\n    (v : Module.Basis (Fin 2 × Fin 3 × Fin 4) Complex V)\n    (Z : Fin 4 → Module.End Complex V),\n  (∀ i j, Commute (Z i) (Z j)) →\n  let M : Fin 2 × Fin 3 × Fin 4 → Module.End Complex V := fun a =>\n    Z 1 ^ a.1.val * Z 2 ^ a.2.1.val * Z 3 ^ a.2.2.val\n  (∀ a, M a (v (0, 0, 0)) = v a) →\n  ∀ P ∈ Algebra.adjoin Complex (Set.range Z),\n    ∃ c : Fin 2 × Fin 3 × Fin 4 → Complex,\n      P = Finset.sum Finset.univ (fun a => c a • M a)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Lemma 3 on page 6, with exponent triples from equation (11). The supplied defect-report page returned HTTP 503. Its raw copy matched the local report byte for byte, and the report's corrections concern other results. The translation follows the owner's complex-scalar convention and represents all polynomial operators by the complex subalgebra generated by the four commuting operators. The type elaborated in the pinned Lean environment.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/evidence/agent-work/translator-ebbcac09-c482-4cc3-9024-e8751a620315/Endpoint.lean"
+        ]
+      }
+    },
+    "translation": {
+      "type": "let Shape := fun n : Nat => { μ : YoungDiagram // YoungDiagram.card μ = n }\nlet emptyShape : Shape 0 := ⟨YoungDiagram.ofRowLens [] List.sortedGE_nil, rfl⟩\nΣ tableau : ((n : Nat) → Shape n → Type),\nΣ isStandard : ((n : Nat) → (shape : Shape n) → tableau n shape → Prop),\nlet Std := fun (n : Nat) (shape : Shape n) => { t : tableau n shape // isStandard n shape t }\nΣ empty : Std 0 emptyShape,\nΣ count : ((n : Nat) → Shape n → Nat),\n  PLift (\n    (∀ t : tableau 0 emptyShape, t = Subtype.val empty) ∧\n    (∀ t : Std 0 emptyShape, t = empty) ∧\n    (∀ μ ν : YoungDiagram, YoungDiagram.cells μ = YoungDiagram.cells ν → μ = ν) ∧\n    (∀ (n : Nat) (shape : Shape n), count n shape = Nat.card (Std n shape)))",
+      "value": "let Shape := fun n : Nat => { μ : YoungDiagram // YoungDiagram.card μ = n }\nlet emptyShape : Shape 0 := ⟨YoungDiagram.ofRowLens [] List.sortedGE_nil, rfl⟩\nlet Tableau := fun (n : Nat) (shape : Shape n) =>\n  { cell : Nat × Nat // cell ∈ YoungDiagram.cells (Subtype.val shape) } ≃ Fin n\nlet IsStandard := fun (n : Nat) (shape : Shape n) (t : Tableau n shape) =>\n  (∀ (i j : Nat) (h : (i, j) ∈ YoungDiagram.cells (Subtype.val shape))\n      (hr : (i, Nat.succ j) ∈ YoungDiagram.cells (Subtype.val shape)),\n    t ⟨(i, j), h⟩ < t ⟨(i, Nat.succ j), hr⟩) ∧\n  (∀ (i j : Nat) (h : (i, j) ∈ YoungDiagram.cells (Subtype.val shape))\n      (hc : (Nat.succ i, j) ∈ YoungDiagram.cells (Subtype.val shape)),\n    t ⟨(i, j), h⟩ < t ⟨(Nat.succ i, j), hc⟩)\nlet Std := fun (n : Nat) (shape : Shape n) => { t : Tableau n shape // IsStandard n shape t }\nlet noCell : ∀ cell : Nat × Nat, cell ∈ YoungDiagram.cells (Subtype.val emptyShape) → False :=\n  fun cell h => Finset.notMem_empty cell h\nlet emptyMap : Tableau 0 emptyShape :=\n  { toFun := fun cell => False.elim (noCell (Subtype.val cell) (Subtype.property cell))\n    invFun := Fin.elim0\n    left_inv := fun cell => False.elim (noCell (Subtype.val cell) (Subtype.property cell))\n    right_inv := fun label => Fin.elim0 label }\nlet empty : Std 0 emptyShape :=\n  ⟨emptyMap, show IsStandard 0 emptyShape emptyMap from\n    ⟨fun i j h _ => False.elim (noCell (i, j) h),\n      fun i j h _ => False.elim (noCell (i, j) h)⟩⟩\nlet uniqueEmpty : ∀ t : Tableau 0 emptyShape, t = Subtype.val empty :=\n  fun _ => Equiv.ext fun cell => False.elim (noCell (Subtype.val cell) (Subtype.property cell))\nlet count := fun (n : Nat) (shape : Shape n) => Nat.card (Std n shape)\n⟨Tableau, IsStandard, empty, count,\n  PLift.up ⟨\n    (show ∀ t : Tableau 0 emptyShape, t = Subtype.val empty from uniqueEmpty),\n    (show ∀ t : Std 0 emptyShape, t = empty from\n      fun t => Subtype.ext (uniqueEmpty (Subtype.val t))),\n    (show ∀ μ ν : YoungDiagram, YoungDiagram.cells μ = YoungDiagram.cells ν → μ = ν from\n      fun _ _ h => YoungDiagram.ext h),\n    (show ∀ (n : Nat) (shape : Shape n), count n shape = Nat.card (Std n shape) from\n      fun _ _ => rfl)⟩⟩",
+      "source": "portal",
+      "sourceReason": "The selected plan item has no article statement. It uses the tableau and standardness clauses of the Alphabeta Math Library item “Young tableau, standard tableau, and shape,” def-young-tableau-standard-tableau-and-shape, lines 28–46 at 363e86f797eea4a7200d9ba311d75b4099d494e4. A shape is its Young diagram together with the required size. Mathlib coordinates start at zero, and the source entry k is represented by the element of Fin n with value k−1. The owner request keeps the normalized row-column and seminormal conventions separate. Both use this same definition of a standard tableau. The defect report, checked against its local copy, records the invalid symmetric-ideal inference in MathOverflow 469530, confirms the vanishing of the three-strand examples, and identifies a Vandermonde display typo in a consulted reference. The portal definition is used as stated.",
+      "artifacts": [
+        "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/evidence/agent-work/translator-3fc2c051-e86a-48b8-99e5-3e1fa6359ba2/CheckTableau.lean",
+        "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/evidence/agent-work/translator-3fc2c051-e86a-48b8-99e5-3e1fa6359ba2/proposal.json"
+      ]
+    }
+  },
+  "answer": {
+    "accept": false,
+    "reasons": "Correct the title in sourceReason to “Tableaux and standard tableaux,” the title at the pinned portal revision. The cited item ID, revision, and lines 28–46 are correct, and those lines exactly match item.portal. The Lean endpoint compiled through the shared slot. The diagram size, cell-to-label bijection, adjacent row and column inequalities, and standard-tableau count match the portal under zero-based indexing. The proof fields establish standardness and uniqueness for the constructed empty tableau, shape determination by the cells, and the count formula, with no added hypotheses. The defect report matches the local copy. It records an invalid symmetric-ideal inference, confirms the three-strand examples vanish, and identifies a Vandermonde typo in a consulted reference. None affects this endpoint. The owner explicitly treats normalized row-column and seminormal idempotents as separate conventions sharing this tableau definition. The original question leaves the convention unspecified.",
+    "artifacts": [
+      "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/evidence/agent-work/reviewer-1-6b428fd5-820e-4efa-9f9a-fae718490e78/ReviewEndpoint.lean"
+    ]
+  }
+}

@@ -82,8 +82,74 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. The selected endpoint is Ian Xiao’s Theorem 1 (thm:rc), p. 2, with the Hecke presentation (1), normalized row-column formula (3), closed positive assertion (5), and four-strand tableaux (6). [English manuscript](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf)
+
+The published PDF and defect report match the local copies byte for byte. The report corrects a separate inference about the symmetric ideal in MathOverflow 469530 and leaves Theorem 1’s statement intact. [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md)
+
+The owner request specifies normalized row-column symmetrizers for this endpoint, the cross relation s_i*x_(i+1) − x_i*s_i = 1, and ordinary polynomials over Complex. It treats the seminormal convention separately because the motivating question leaves the choice of Young idempotent open. Lean uses zero-based labels and identifies the permutation and polynomial maps by their values on the generators of the presented algebra. The type includes both the negation of the closed all-size assertion and the explicit four-strand inequality for every F with P = Q = x₁. [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem FailureForNormalizedRowColumnIdempotents : let presentation := fun n : Nat => _root_.DegenerateAffineHeckeAlgebra.{0} n
+let H := fun n : Nat => RingCon.Quotient (TwoSidedIdeal.ringCon (presentation n).1)
+let Pol := fun n : Nat => MvPolynomial (Fin n) Complex
+let W := fun n : Nat => Equiv.Perm (Fin n)
+let x := fun (n : Nat) (j : Fin n) =>
+  (presentation n).2.1 (FreeAlgebra.ι Complex (Sum.inl j : Sum (Fin n) (Fin (n - 1))))
+let s := fun (n : Nat) (i : Fin (n - 1)) =>
+  (presentation n).2.1 (FreeAlgebra.ι Complex (Sum.inr i : Sum (Fin n) (Fin (n - 1))))
+let adjacent := fun (n : Nat) (i : Fin (n - 1)) =>
+  Equiv.swap
+    (⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n 1)⟩ : Fin n)
+    (⟨i.val + 1, Nat.add_lt_of_lt_sub i.isLt⟩ : Fin n)
+let onGenerators := fun (n : Nat) (perm : MonoidHom (W n) (H n))
+    (dot : AlgHom Complex (Pol n) (H n)) =>
+  (∀ i : Fin (n - 1), perm (adjacent n i) = s n i) ∧
+  (∀ j : Fin n, dot (MvPolynomial.X j) = x n j)
+let Shape := fun n : Nat => { d : YoungDiagram // YoungDiagram.card d = n }
+let Std := fun (n : Nat) (d : Shape n) =>
+  { U : _root_.StandardYoungTableau.1 n d // _root_.StandardYoungTableau.2.1 n d U }
+let cover := fun (n : Nat) (d e : Shape n) =>
+  let order := (_root_.DominanceOnPartitions n).1
+  let strict := @LT.lt (Shape n) order.toLT
+  strict d e ∧ ¬ ∃ f : Shape n, strict d f ∧ strict f e
+let rowColumn := fun (n : Nat) (perm : MonoidHom (W n) (H n))
+    (d : Shape n) (U : Std n d) =>
+  let stabilizers := _root_.TableauRowColumnStabilizers n d U.val
+  let rows := stabilizers.2.2.1
+  let cols := stabilizers.2.2.2.1
+  let sumOver := fun (p : W n → Prop) (f : W n → H n) =>
+    Finset.sum (@Finset.filter (W n) p (Classical.decPred p) Finset.univ) f
+  let hooks := Finset.prod (YoungDiagram.cells d.val) (fun c =>
+    (YoungDiagram.rowLen d.val c.1 - c.2) + (YoungDiagram.colLen d.val c.2 - c.1) - 1)
+  ((hooks : Complex)⁻¹) •
+    (sumOver (fun w => w ∈ rows) (fun w => perm w) *
+      sumOver (fun w => w ∈ cols) (fun w =>
+        ((Units.val (Equiv.Perm.sign w) : Int) : Complex) • perm w))
+let Crc : Prop :=
+  ∀ n : Nat, 0 < n →
+    ∃ (perm : MonoidHom (W n) (H n)) (dot : AlgHom Complex (Pol n) (H n)),
+      onGenerators n perm dot ∧
+      ∀ (dT dS dR : Shape n), cover n dT dS → cover n dS dR →
+        ∀ (T : Std n dT) (S : Std n dS) (R : Std n dR) (P Q : Pol n),
+          let eT := rowColumn n perm dT T
+          let eS := rowColumn n perm dS S
+          let eR := rowColumn n perm dR R
+          ∃ F : Pol n, eT * dot P * eS * dot Q * eR = eT * dot F * eR
+let layout := fun (d : Shape 4) (U : Std 4 d) (pos : Fin 4 → Nat × Nat) =>
+  let labeling : { c : Nat × Nat // c ∈ YoungDiagram.cells d.val } ≃ Fin 4 := U.val
+  ∀ k : Fin 4, (Equiv.symm labeling k).val = pos k
+(¬ Crc) ∧
+  ∃ (perm : MonoidHom (W 4) (H 4)) (dot : AlgHom Complex (Pol 4) (H 4))
+    (dT dS dR : Shape 4) (T : Std 4 dT) (S : Std 4 dS) (R : Std 4 dR),
+    onGenerators 4 perm dot ∧
+    cover 4 dT dS ∧ cover 4 dS dR ∧
+    layout dT T ![(0, 0), (1, 0), (2, 0), (0, 1)] ∧
+    layout dS S ![(0, 0), (0, 1), (1, 0), (1, 1)] ∧
+    layout dR R ![(0, 0), (0, 1), (0, 2), (1, 0)] ∧
+    let eT := rowColumn 4 perm dT T
+    let eS := rowColumn 4 perm dS S
+    let eR := rowColumn 4 perm dR R
+    ∀ F : Pol 4, eT * x 4 0 * eS * x 4 0 * eR ≠ eT * dot F * eR
 ```
 
 Immediate internal dependencies: RowColumnSeparatingCertificate, DegenerateAffineHeckeAlgebra, DominanceOnPartitions, TableauRowColumnStabilizers.
@@ -92,7 +158,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/FailureForNormalizedRowColumnIdempotents.lean), [compilation evidence](evidence/FailureForNormalizedRowColumnIdempotents-compile.json).
+Files: [reviewed translation](translations/FailureForNormalizedRowColumnIdempotents.json), [proof](Proofs/FailureForNormalizedRowColumnIdempotents.lean), [compilation evidence](evidence/FailureForNormalizedRowColumnIdempotents-compile.json).
 
 ## ParabolicSandwichFactorization: Exact parabolic sandwich factorization
 
@@ -144,8 +210,59 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. The selected endpoint is the three projector formulas in (7) and the exact factorization AFB = D_F(x)B in (8), for every complex dot polynomial F in the presented four-strand algebra. The owner specifies the relation s_i*x_(i+1) − x_i*s_i = 1 in input.request and distinguishes the normalized row-column and seminormal conventions. This endpoint uses the article's normalized row-column convention. Fin 4 uses zero-based labels, so J consists of the permutations fixing index 3. Permutation multiplication acts by the right factor first. Dot monomials are evaluated in increasing index order. The defect report's correction to the symmetric-ideal inference in MO469530 leaves (7)–(8) intact. [Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, pp. 2–3, §2, Theorem 1 proof, step 1 “The shared parabolic projectors,” (7)–(8). PBW conventions on p. 1, (2).](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf) [Project defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem ParabolicSandwichFactorization : let D := DegenerateAffineHeckeAlgebra.{0} 4
+let H := RingCon.Quotient (TwoSidedIdeal.ringCon D.1)
+let x : Fin 4 → H :=
+  fun i => D.2.1 (FreeAlgebra.ι Complex (Sum.inl i : Sum (Fin 4) (Fin 3)))
+let s : Fin 3 → H :=
+  fun i => D.2.1 (FreeAlgebra.ι Complex (Sum.inr i : Sum (Fin 4) (Fin 3)))
+let eval : MvPolynomial (Fin 4) Complex → H := fun f =>
+  Finset.sum (MvPolynomial.support f) fun a =>
+    AddMonoidAlgebra.coeff f a • List.prod (List.ofFn (fun i : Fin 4 => x i ^ a i))
+let Shape := { μ : YoungDiagram // YoungDiagram.card μ = 4 }
+let shapeT : Shape := ⟨YoungDiagram.ofRowLens [2, 1, 1] (by decide), by decide⟩
+let shapeS : Shape := ⟨YoungDiagram.ofRowLens [2, 2] (by decide), by decide⟩
+let shapeR : Shape := ⟨YoungDiagram.ofRowLens [3, 1] (by decide), by decide⟩
+let cell := fun (shape : Shape) (U : StandardYoungTableau.1 4 shape) (i : Fin 4) =>
+  Subtype.val (Equiv.symm U i)
+let hookProduct := fun (shape : Shape) =>
+  Finset.prod (YoungDiagram.cells (Subtype.val shape)) fun c =>
+    1 + (YoungDiagram.rowLen (Subtype.val shape) c.1 - (c.2 + 1)) +
+        (YoungDiagram.colLen (Subtype.val shape) c.2 - (c.1 + 1))
+let W := Equiv.Perm (Fin 4)
+∃ g : MonoidHom W H,
+  (∀ i : Fin 3, g (Equiv.swap (Fin.castSucc i) (Fin.succ i)) = s i) ∧
+  let sign := fun w : W => ((Equiv.Perm.sign w : Int) : Complex)
+  let J : Finset W := Finset.filter (fun w : W => w 3 = 3) Finset.univ
+  let t := g (Equiv.swap (0 : Fin 4) 3)
+  let A : H := Finset.sum J fun w => sign w • g w
+  let B : H := Finset.sum J fun w => g w
+  let rc := fun (shape : Shape) (U : StandardYoungTableau.1 4 shape) =>
+    let stabilizers := TableauRowColumnStabilizers 4 shape U
+    let rows := stabilizers.2.2.1
+    let cols := stabilizers.2.2.2.1
+    let rowPerms : Finset W := @Finset.filter W (fun w => w ∈ rows) (Classical.decPred _) Finset.univ
+    let colPerms : Finset W := @Finset.filter W (fun w => w ∈ cols) (Classical.decPred _) Finset.univ
+    ((hookProduct shape : Complex)⁻¹) •
+      (Finset.sum rowPerms (fun w => g w) * Finset.sum colPerms (fun w => sign w • g w))
+  (∃ (T : StandardYoungTableau.1 4 shapeT) (S : StandardYoungTableau.1 4 shapeS)
+      (R : StandardYoungTableau.1 4 shapeR),
+    StandardYoungTableau.2.1 4 shapeT T ∧ StandardYoungTableau.2.1 4 shapeS S ∧
+    StandardYoungTableau.2.1 4 shapeR R ∧
+    cell shapeT T = ![(0, 0), (1, 0), (2, 0), (0, 1)] ∧
+    cell shapeS S = ![(0, 0), (0, 1), (1, 0), (1, 1)] ∧
+    cell shapeR R = ![(0, 0), (0, 1), (0, 2), (1, 0)] ∧
+    hookProduct shapeT = 8 ∧ hookProduct shapeS = 12 ∧ hookProduct shapeR = 8 ∧
+    rc shapeT T = ((8 : Complex)⁻¹) • ((1 + t) * A) ∧
+    rc shapeS S = ((12 : Complex)⁻¹) •
+      ((1 + g (Equiv.swap (0 : Fin 4) 1)) * (1 + g (Equiv.swap (2 : Fin 4) 3)) *
+       (1 - g (Equiv.swap (0 : Fin 4) 2)) * (1 - g (Equiv.swap (1 : Fin 4) 3))) ∧
+    rc shapeR R = ((8 : Complex)⁻¹) • (B * (1 - t))) ∧
+  ∀ F : MvPolynomial (Fin 4) Complex, ∃ DF : MvPolynomial (Fin 4) Complex,
+    A * eval F * B = eval DF * B
 ```
 
 Immediate internal dependencies: DegenerateAffineHeckePBW, TableauRowColumnStabilizers.
@@ -154,7 +271,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/ParabolicSandwichFactorization.lean), [compilation evidence](evidence/ParabolicSandwichFactorization-compile.json).
+Files: [reviewed translation](translations/ParabolicSandwichFactorization.json), [proof](Proofs/ParabolicSandwichFactorization.lean), [compilation evidence](evidence/ParabolicSandwichFactorization-compile.json).
 
 ## ParabolicSandwichDegreeGap: PBW degree gap for row-column polynomial sandwiches
 
@@ -250,8 +367,41 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. The article gives the exact PBW degree of each nonzero collapsed sandwich and the lower bound of three. The translation uses the normalized row-column formulas (7) for the two outer tableaux and the witness specified by (8). Equation (9) gives the same sandwich and covers the zero case when D_F is zero. The PBW degree is the maximum total dot exponent on the support of the ordered basis coordinates. The owner’s input.request specifies the cross relation s_i*x_(i+1) − x_i*s_i = 1 and distinguishes normalized row-column and seminormal projectors. The article uses the prescribed relation, and this endpoint uses its normalized row-column convention. The defect report identifies a separate inference error in MO469530 about the symmetric ideal and gives no correction to this degree-gap statement. The GitHub HTML report returned HTTP 503. Its raw Markdown matched the local report. Lean checked the statement and the PBW signature specialized to the complex four-strand quotient. [Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, pp. 2–3, §2, Theorem 1 proof, step 2 “A degree gap for all collapsed sandwiches,” (6)–(9). Algebra and filtration on p. 1, (1)–(2).](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf) [Project defect report](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem ParabolicSandwichDegreeGap : let D := DegenerateAffineHeckeAlgebra.{0} 4
+let H := RingCon.Quotient (TwoSidedIdeal.ringCon D.1)
+let x : Fin 4 → H :=
+  fun i => D.2.1 (FreeAlgebra.ι Complex (Sum.inl i : Sum (Fin 4) (Fin 3)))
+let s : Fin 3 → H :=
+  fun i => D.2.1 (FreeAlgebra.ι Complex (Sum.inr i : Sum (Fin 4) (Fin 3)))
+let dotMonomial := fun (a : Fin 4 → Nat) =>
+  List.prod (List.ofFn (fun i : Fin 4 => x i ^ a i))
+let eval : MvPolynomial (Fin 4) Complex → H := fun f =>
+  Finset.sum (MvPolynomial.support f) fun a =>
+    AddMonoidAlgebra.coeff f a • dotMonomial a
+let W := Equiv.Perm (Fin 4)
+∃ g : MonoidHom W H,
+  (∀ i : Fin 3, g (Equiv.swap (Fin.castSucc i) (Fin.succ i)) = s i) ∧
+  ∃ b : Module.Basis ((Fin 4 → Nat) × W) Complex H,
+    (∀ (a : Fin 4 → Nat) (w : W), b (a, w) = dotMonomial a * g w) ∧
+    let degree := fun (u : H) =>
+      Finset.sup (Finsupp.support (Module.Basis.repr b u))
+        (fun aw => Finset.sum Finset.univ aw.1)
+    let J : Finset W := Finset.filter (fun w : W => w 3 = 3) Finset.univ
+    let t := g (Equiv.swap (0 : Fin 4) 3)
+    let A : H := Finset.sum J fun w => ((Equiv.Perm.sign w : Int) : Complex) • g w
+    let B : H := Finset.sum J fun w => g w
+    let eT : H := (8 : Complex)⁻¹ • ((1 + t) * A)
+    let eR : H := (8 : Complex)⁻¹ • (B * (1 - t))
+    ∀ F : MvPolynomial (Fin 4) Complex,
+      ∃ DF : MvPolynomial (Fin 4) Complex,
+        A * eval F * B = eval DF * B ∧
+        let sandwich := eT * eval F * eR
+        sandwich = (64 : Complex)⁻¹ • ((1 + t) * eval DF * B * (1 - t)) ∧
+        (sandwich ≠ 0 →
+          degree sandwich = MvPolynomial.totalDegree DF ∧ 3 ≤ degree sandwich)
 ```
 
 Immediate internal dependencies: ParabolicSandwichFactorization, DegenerateAffineHeckePBW.
@@ -260,7 +410,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibTotalDegreeMulNonzero (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/ParabolicSandwichDegreeGap.lean), [compilation evidence](evidence/ParabolicSandwichDegreeGap-compile.json).
+Files: [reviewed translation](translations/ParabolicSandwichDegreeGap.json), [proof](Proofs/ParabolicSandwichDegreeGap.lean), [compilation evidence](evidence/ParabolicSandwichDegreeGap-compile.json).
 
 ## RowColumnTripleProductDegree: Exact PBW degree and leading coefficient of the row-column triple product
 
@@ -326,8 +476,80 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. The selected article endpoint is equation (10) and the concluding degree comparison in §2, step 3 of Theorem 1, with the ordered PBW basis from (2) and the fixed tableaux and normalized row-column formulas from (6)–(7). Lean uses zero-based labels, so the degree-two symbol coefficient of x₁²(34) is read at the exponent 2 on index 0 and the permutation swapping indices 2 and 3. The degree is the maximum total exponent on the PBW support. With the exact degree equal to two, that coordinate is the corresponding coefficient of the degree-two symbol. Permutation products act by the right factor first. The owner's input.request fixes the cross relation sᵢxᵢ₊₁ − xᵢsᵢ = 1 and distinguishes normalized row-column and seminormal projectors because MO469530 leaves the idempotent formula open. Equation (10) uses the row-column convention. The defect report identifies the separate symmetric-ideal inference error in MO469530 and gives no correction to this endpoint. The published PDF and raw defect report match the local copies. Lean checked the proposition with the registered algebra and tableau definitions. [Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, pp. 1–3](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf) [Project defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem RowColumnTripleProductDegree : let D := DegenerateAffineHeckeAlgebra.{0} 4
+let H := RingCon.Quotient (TwoSidedIdeal.ringCon D.1)
+let x : Fin 4 → H :=
+  fun i => D.2.1 (FreeAlgebra.ι Complex (Sum.inl i : Sum (Fin 4) (Fin 3)))
+let s : Fin 3 → H :=
+  fun i => D.2.1 (FreeAlgebra.ι Complex (Sum.inr i : Sum (Fin 4) (Fin 3)))
+let dotMonomial := fun (a : Fin 4 → Nat) =>
+  List.prod (List.ofFn (fun i : Fin 4 => x i ^ a i))
+let eval : MvPolynomial (Fin 4) Complex → H := fun f =>
+  Finset.sum (MvPolynomial.support f) fun a =>
+    AddMonoidAlgebra.coeff f a • dotMonomial a
+let Shape := { μ : YoungDiagram // YoungDiagram.card μ = 4 }
+let shapeT : Shape := ⟨YoungDiagram.ofRowLens [2, 1, 1] (by decide), by decide⟩
+let shapeS : Shape := ⟨YoungDiagram.ofRowLens [2, 2] (by decide), by decide⟩
+let shapeR : Shape := ⟨YoungDiagram.ofRowLens [3, 1] (by decide), by decide⟩
+let strictDom := fun (d e : Shape) =>
+  d ≠ e ∧ ∀ k : Nat,
+    Finset.sum (Finset.range k) (YoungDiagram.rowLen d.val) ≤
+      Finset.sum (Finset.range k) (YoungDiagram.rowLen e.val)
+let cover := fun (d e : Shape) =>
+  strictDom d e ∧ ¬ ∃ f : Shape, strictDom d f ∧ strictDom f e
+let cell := fun (shape : Shape) (U : StandardYoungTableau.1 4 shape) (i : Fin 4) =>
+  Subtype.val (Equiv.symm U i)
+let hookProduct := fun (shape : Shape) =>
+  Finset.prod (YoungDiagram.cells (Subtype.val shape)) fun c =>
+    1 + (YoungDiagram.rowLen (Subtype.val shape) c.1 - (c.2 + 1)) +
+        (YoungDiagram.colLen (Subtype.val shape) c.2 - (c.1 + 1))
+let G := Equiv.Perm (Fin 4)
+∃ (g : MonoidHom G H) (b : Module.Basis ((Fin 4 → Nat) × G) Complex H)
+    (T : StandardYoungTableau.1 4 shapeT) (S : StandardYoungTableau.1 4 shapeS)
+    (R : StandardYoungTableau.1 4 shapeR),
+  let sign := fun w : G => ((Equiv.Perm.sign w : Int) : Complex)
+  let J : Finset G := Finset.filter (fun w : G => w 3 = 3) Finset.univ
+  let t := g (Equiv.swap (0 : Fin 4) 3)
+  let A : H := Finset.sum J fun w => sign w • g w
+  let B : H := Finset.sum J fun w => g w
+  let rc := fun (shape : Shape) (U : StandardYoungTableau.1 4 shape) =>
+    let stabilizers := TableauRowColumnStabilizers 4 shape U
+    let rows := stabilizers.2.2.1
+    let cols := stabilizers.2.2.2.1
+    let rowPerms : Finset G := @Finset.filter G (fun w => w ∈ rows) (Classical.decPred _) Finset.univ
+    let colPerms : Finset G := @Finset.filter G (fun w => w ∈ cols) (Classical.decPred _) Finset.univ
+    ((hookProduct shape : Complex)⁻¹) •
+      (Finset.sum rowPerms (fun w => g w) * Finset.sum colPerms (fun w => sign w • g w))
+  let eT := rc shapeT T
+  let eS := rc shapeS S
+  let eR := rc shapeR R
+  let triple := eT * x 0 * eS * x 0 * eR
+  let degree := fun (u : H) =>
+    Finset.sup (Finsupp.support (Module.Basis.repr b u))
+      (fun aw => Finset.sum Finset.univ aw.1)
+  let squareExponent : Fin 4 → Nat := fun i => if i = 0 then 2 else 0
+  let coeff := Module.Basis.repr b triple (squareExponent, Equiv.swap (2 : Fin 4) 3)
+  (∀ i : Fin 3, g (Equiv.swap (Fin.castSucc i) (Fin.succ i)) = s i) ∧
+  (∀ (a : Fin 4 → Nat) (w : G), b (a, w) = dotMonomial a * g w) ∧
+  StandardYoungTableau.2.1 4 shapeT T ∧ StandardYoungTableau.2.1 4 shapeS S ∧
+  StandardYoungTableau.2.1 4 shapeR R ∧
+  cell shapeT T = ![(0, 0), (1, 0), (2, 0), (0, 1)] ∧
+  cell shapeS S = ![(0, 0), (0, 1), (1, 0), (1, 1)] ∧
+  cell shapeR R = ![(0, 0), (0, 1), (0, 2), (1, 0)] ∧
+  cover shapeT shapeS ∧ cover shapeS shapeR ∧
+  hookProduct shapeT = 8 ∧ hookProduct shapeS = 12 ∧ hookProduct shapeR = 8 ∧
+  eT = ((8 : Complex)⁻¹) • ((1 + t) * A) ∧
+  eS = ((12 : Complex)⁻¹) •
+    ((1 + g (Equiv.swap (0 : Fin 4) 1)) * (1 + g (Equiv.swap (2 : Fin 4) 3)) *
+     (1 - g (Equiv.swap (0 : Fin 4) 2)) * (1 - g (Equiv.swap (1 : Fin 4) 3))) ∧
+  eR = ((8 : Complex)⁻¹) • (B * (1 - t)) ∧
+  degree triple = 2 ∧ coeff = (1 : Complex) / 256 ∧ coeff ≠ 0 ∧
+  (∀ F : MvPolynomial (Fin 4) Complex,
+    let sandwich := eT * eval F * eR
+    sandwich ≠ 0 → 3 ≤ degree sandwich)
 ```
 
 Immediate internal dependencies: ParabolicSandwichFactorization, ParabolicSandwichDegreeGap, DegenerateAffineHeckePBW.
@@ -336,7 +558,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/RowColumnTripleProductDegree.lean), [compilation evidence](evidence/RowColumnTripleProductDegree-compile.json).
+Files: [reviewed translation](translations/RowColumnTripleProductDegree.json), [proof](Proofs/RowColumnTripleProductDegree.lean), [compilation evidence](evidence/RowColumnTripleProductDegree-compile.json).
 
 ## EvaluatedRegularModuleNoncollapse: Noncollapse of the evaluated regular-module maps
 
@@ -412,8 +634,98 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. The selected endpoint is the inequality of evaluated regular-module maps for every complex polynomial F in Ian Xiao’s A parabolic obstruction to polynomial collapse between Young idempotents, p. 4, §2, ‘Evaluated dot and projector diagrams’. The tight-chain tableaux and normalized labels are given in (6)–(7), with the normalization from (3) and the presented Hecke algebra from (1). [English manuscript](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf)
+
+The published PDF and defect report match their local copies byte for byte. The report corrects a separate symmetric-ideal inference in MathOverflow 469530 and leaves the evaluated-map statement intact. [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md)
+
+The owner’s input.request specifies the source relation s_i*x_(i+1) − x_i*s_i = 1 over Complex and treats normalized row-column and seminormal idempotents separately. This endpoint uses the normalized row-column convention and ordinary polynomials of unrestricted degree. Lean uses zero-based labels and dot indices.
+
+The compiled owner calculus represents the filled labels on the strand from the full permutation group to the trivial subgroup. Their Hecke evaluations are right multiplications by the images of those labels under the group-algebra map. The open nodes are separately represented by polynomial right multiplications. Composition places the bottom node first and gives the two maps in the article. The type elaborated through the shared slot with the pinned toolchain, the supplied prerequisite declarations, and the compiled owner module. [Owner evaluation declaration](https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/AlgebraDot.lean#L52-L70) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem EvaluatedRegularModuleNoncollapse : let presentation := _root_.DegenerateAffineHeckeAlgebra.{0} 4
+let H := RingCon.Quotient (TwoSidedIdeal.ringCon presentation.1)
+let Pol := MvPolynomial (Fin 4) Complex
+let x := fun i : Fin 4 =>
+  presentation.2.1 (FreeAlgebra.ι Complex (Sum.inl i : Sum (Fin 4) (Fin 3)))
+let s := fun i : Fin 3 =>
+  presentation.2.1 (FreeAlgebra.ι Complex (Sum.inr i : Sum (Fin 4) (Fin 3)))
+let Shape := { d : YoungDiagram // YoungDiagram.card d = 4 }
+let Std := fun d : Shape =>
+  { U : _root_.StandardYoungTableau.1 4 d // _root_.StandardYoungTableau.2.1 4 d U }
+let layout := fun (d : Shape) (U : Std d) (positions : Fin 4 → Nat × Nat) =>
+  let labeling : { c : Nat × Nat // c ∈ YoungDiagram.cells d.val } ≃ Fin 4 := U.val
+  ∀ k : Fin 4, (Equiv.symm labeling k).val = positions k
+let strict := @LT.lt Shape (_root_.DominanceOnPartitions 4).1.toLT
+let cover := fun d e : Shape => strict d e ∧ ¬ ∃ f : Shape, strict d f ∧ strict f e
+let hookProduct := fun d : Shape =>
+  Finset.prod (YoungDiagram.cells d.val) (fun c =>
+    (YoungDiagram.rowLen d.val c.1 - c.2) + (YoungDiagram.colLen d.val c.2 - c.1) - 1)
+let W := Equiv.Perm (Fin 4)
+let G : Subgroup W := ⊤
+let strand : MackeyDiagrams.ConjEmbedding (⊥ : Subgroup W) G :=
+  MackeyDiagrams.ConjEmbedding.ofConjugator (1 : W) (fun _ => Subgroup.mem_top _)
+let GroupAlg := MonoidAlgebra Complex G
+let basisElement := fun w : W => (MonoidAlgebra.single ⟨w, Subgroup.mem_top w⟩ 1 : GroupAlg)
+let sign := fun w : W => ((Units.val (Equiv.Perm.sign w) : Int) : Complex)
+let transposition := fun i j : Fin 4 => basisElement (Equiv.swap i j)
+let J := Finset.filter (fun w : W => w 3 = 3) Finset.univ
+let t := transposition 0 3
+let A := Finset.sum J (fun w => sign w • basisElement w)
+let B := Finset.sum J basisElement
+let labelT := ((8 : Complex)⁻¹) • ((1 + t) * A)
+let labelS := ((12 : Complex)⁻¹) •
+  ((1 + transposition 0 1) * (1 + transposition 2 3) *
+    (1 - transposition 0 2) * (1 - transposition 1 3))
+let labelR := ((8 : Complex)⁻¹) • (B * (1 - t))
+let evalGroup := fun
+    (e : MackeyDiagrams.Biset.Hom Complex
+      (MackeyDiagrams.Biset.induction strand) (MackeyDiagrams.Biset.induction strand))
+    (u : GroupAlg) =>
+  MonoidAlgebra.ofCoeff (e.toLinearMap (MonoidAlgebra.coeff u))
+(∀ w : G, ∃ d : MackeyDiagrams.Dot strand strand, d.element = w ∧
+  ∀ u : GroupAlg,
+    evalGroup (MackeyDiagrams.Diagram.eval
+      (MackeyDiagrams.Diagram.upDot (R := Complex) d)) u =
+      u * MonoidAlgebra.single w 1) ∧
+∃ (perm : MonoidHom W H) (dot : AlgHom Complex Pol H)
+    (dT dS dR : Shape) (T : Std dT) (S : Std dS) (R : Std dR),
+  (∀ i : Fin 3,
+    perm (Equiv.swap (Fin.castSucc i) (Fin.succ i)) = s i) ∧
+  (∀ i : Fin 4, dot (MvPolynomial.X i) = x i) ∧
+  cover dT dS ∧ cover dS dR ∧
+  layout dT T ![(0, 0), (1, 0), (2, 0), (0, 1)] ∧
+  layout dS S ![(0, 0), (0, 1), (1, 0), (1, 1)] ∧
+  layout dR R ![(0, 0), (0, 1), (0, 2), (1, 0)] ∧
+  hookProduct dT = 8 ∧ hookProduct dS = 12 ∧ hookProduct dR = 8 ∧
+  let includeGroup := MonoidAlgebra.lift Complex H G (MonoidHom.comp perm (Subgroup.subtype G))
+  let rowColumn := fun (d : Shape) (U : Std d) =>
+    let stabilizers := _root_.TableauRowColumnStabilizers 4 d U.val
+    let rows := stabilizers.2.2.1
+    let cols := stabilizers.2.2.2.1
+    let sumOver := fun (p : W → Prop) (f : W → H) =>
+      Finset.sum (@Finset.filter W p (Classical.decPred p) Finset.univ) f
+    ((hookProduct d : Complex)⁻¹) •
+      (sumOver (fun w => w ∈ rows) (fun w => perm w) *
+        sumOver (fun w => w ∈ cols) (fun w => sign w • perm w))
+  let r := fun a : H => LinearMap.mulRight H a
+  let filled := fun d : MackeyDiagrams.AlgebraUpDot Complex strand strand =>
+    r (includeGroup d.label)
+  let extendsEvaluation := fun d : MackeyDiagrams.AlgebraUpDot Complex strand strand =>
+    ∀ u : GroupAlg,
+      includeGroup (evalGroup (MackeyDiagrams.AlgebraUpDot.eval d) u) =
+        filled d (includeGroup u)
+  ∃ eT eS eR : MackeyDiagrams.AlgebraUpDot Complex strand strand,
+    eT.label = labelT ∧ eS.label = labelS ∧ eR.label = labelR ∧
+    includeGroup eT.label = rowColumn dT T ∧
+    includeGroup eS.label = rowColumn dS S ∧
+    includeGroup eR.label = rowColumn dR R ∧
+    extendsEvaluation eT ∧ extendsEvaluation eS ∧ extendsEvaluation eR ∧
+    let openDot := fun F : Pol => r (dot F)
+    let x₁ := r (x 0)
+    ∀ F : Pol,
+      (filled eR).comp (x₁.comp ((filled eS).comp (x₁.comp (filled eT)))) ≠
+      (filled eR).comp ((openDot F).comp (filled eT))
 ```
 
 Immediate internal dependencies: FailureForNormalizedRowColumnIdempotents, ParabolicSandwichFactorization.
@@ -422,7 +734,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: OwnerAlgebraUpDotEval, OwnerAlgebraUpDotEvalApply, OwnerAlgebraUpDotEvalOfGroupDot (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/EvaluatedRegularModuleNoncollapse.lean), [compilation evidence](evidence/EvaluatedRegularModuleNoncollapse-compile.json).
+Files: [reviewed translation](translations/EvaluatedRegularModuleNoncollapse.json), [proof](Proofs/EvaluatedRegularModuleNoncollapse.lean), [compilation evidence](evidence/EvaluatedRegularModuleNoncollapse-compile.json).
 
 ## CoinvariantModel: The coinvariant model
 
@@ -470,8 +782,35 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Lemma 2 gives the lexicographically ordered monomial basis of the complex coinvariant quotient and the action of the source Hecke algebra. The owner clarifies in input.request that the endpoint must use this quotient over Complex and the source cross relation s_i*x_(i+1) - x_i*s_i = 1. Both agree with the article. Fin 24 indexes the exponent triples with c varying fastest, so the first four basis vectors are the classes of 1, z_4, z_4^2, and z_4^3. The divided difference is specified by clearing its denominator on the polynomial ring before passing to the quotient. The defect report addresses the separate inference about the ideal of symmetric polynomials in MO469530. [Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, pp. 4–5, §3, Lemma 2 (lem:model), (11)–(12); source algebra (1) on p. 1.](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf) [Project defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem CoinvariantModel : let P := MvPolynomial (Fin 4) Complex
+let z : Fin 4 → P := MvPolynomial.X
+let I : Ideal P :=
+  Ideal.span (Set.range (fun j : Fin 4 => MvPolynomial.esymm (Fin 4) Complex (j.val + 1)))
+let V := HasQuotient.Quotient P I
+let q : AlgHom Complex P V := Ideal.Quotient.mkₐ Complex I
+let exponents : Fin 24 ≃ (Fin 2 × Fin 3 × Fin 4) :=
+  Equiv.trans (Equiv.symm (finProdFinEquiv : (Fin 2 × Fin 12) ≃ Fin 24))
+    (Equiv.prodCongr (Equiv.refl (Fin 2))
+      (Equiv.symm (finProdFinEquiv : (Fin 3 × Fin 4) ≃ Fin 12)))
+let D := DegenerateAffineHeckeAlgebra.{0} 4
+let H := RingCon.Quotient (TwoSidedIdeal.ringCon D.1)
+let x : Fin 4 → H :=
+  fun j => D.2.1 (FreeAlgebra.ι Complex (Sum.inl j : Sum (Fin 4) (Fin 3)))
+let s : Fin 3 → H :=
+  fun i => D.2.1 (FreeAlgebra.ι Complex (Sum.inr i : Sum (Fin 4) (Fin 3)))
+let σ : Fin 3 → AlgHom Complex P P :=
+  fun i => MvPolynomial.rename (Equiv.swap (Fin.castSucc i) (Fin.succ i))
+(∃ B : Module.Basis (Fin 24) Complex V, ∀ k : Fin 24,
+  let (a, b, c) := exponents k
+  B k = q (z 1 ^ a.val * z 2 ^ b.val * z 3 ^ c.val)) ∧
+  ∃ (dd : Fin 3 → Module.End Complex P) (ρ : AlgHom Complex H (Module.End Complex V)),
+    (∀ (i : Fin 3) (f : P),
+      (z (Fin.castSucc i) - z (Fin.succ i)) * dd i f = f - σ i f) ∧
+    (∀ j : Fin 4, ρ (x j) = -LinearMap.mulLeft Complex (q (z j))) ∧
+    (∀ (i : Fin 3) (f : P), ρ (s i) (q f) = q (σ i f + dd i f))
 ```
 
 Immediate internal dependencies: DegenerateAffineHeckeAlgebra.
@@ -480,7 +819,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibFreeAlgebraLift, MathlibRingQuotLift, MathlibElementarySymmetric, MathlibIdealQuotientLiftAlg, MathlibMatrixScalarMap, MathlibMatrixToLinAlgEquiv, MathlibAdjacentSwapsGenerate (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/CoinvariantModel.lean), [compilation evidence](evidence/CoinvariantModel-compile.json).
+Files: [reviewed translation](translations/CoinvariantModel.json), [proof](Proofs/CoinvariantModel.lean), [compilation evidence](evidence/CoinvariantModel-compile.json).
 
 ## CyclicCommutantSpanning: Cyclic commutant spanning
 
@@ -509,8 +848,19 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Lemma 3 on page 6, with exponent triples from equation (11). The supplied defect-report page returned HTTP 503. Its raw copy matched the local report byte for byte, and the report's corrections concern other results. The translation follows the owner's complex-scalar convention and represents all polynomial operators by the complex subalgebra generated by the four commuting operators. The type elaborated in the pinned Lean environment. [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem CyclicCommutantSpanning : ∀ {V : Type*} [AddCommGroup V] [Module Complex V]
+    (v : Module.Basis (Fin 2 × Fin 3 × Fin 4) Complex V)
+    (Z : Fin 4 → Module.End Complex V),
+  (∀ i j, Commute (Z i) (Z j)) →
+  let M : Fin 2 × Fin 3 × Fin 4 → Module.End Complex V := fun a =>
+    Z 1 ^ a.1.val * Z 2 ^ a.2.1.val * Z 3 ^ a.2.2.val
+  (∀ a, M a (v (0, 0, 0)) = v a) →
+  ∀ P ∈ Algebra.adjoin Complex (Set.range Z),
+    ∃ c : Fin 2 × Fin 3 × Fin 4 → Complex,
+      P = Finset.sum Finset.univ (fun a => c a • M a)
 ```
 
 Immediate internal dependencies: none.
@@ -519,7 +869,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibPolynomialInduction, MathlibFiniteCoordinateExpansion (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/CyclicCommutantSpanning.lean), [compilation evidence](evidence/CyclicCommutantSpanning-compile.json).
+Files: [reviewed translation](translations/CyclicCommutantSpanning.json), [proof](Proofs/CyclicCommutantSpanning.lean), [compilation evidence](evidence/CyclicCommutantSpanning-compile.json).
 
 ## RowColumnSeparatingCertificate: The row-column certificate
 
@@ -602,8 +952,116 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. [Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 6, §3 and §3.1 “The row-column certificate,” unnumbered result, (13)–(15). Projectors (7) on p. 2 and the model (11)–(12) on pp. 4–5.](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf)
+
+The remote PDF and the raw defect report match the local copies byte for byte. The report corrects a separate symmetric-ideal inference in MathOverflow 469530 and records no correction to this endpoint. [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md)
+
+The owner request specifies the normalized row-column convention for this certificate, the source cross relation s_i*x_(i+1) - x_i*s_i = 1, and ordinary polynomials with arbitrary complex coefficients. Lean uses zero-based indices for tableau labels, variables and coordinates. The five selected entries are coordinates in the ordered basis of the actual coinvariant quotient, and the group and polynomial maps take values in the presented Hecke algebra. [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem RowColumnSeparatingCertificate : let P := MvPolynomial (Fin 4) Complex
+let z : Fin 4 → P := MvPolynomial.X
+let I : Ideal P :=
+  Ideal.span (Set.range (fun j : Fin 4 => MvPolynomial.esymm (Fin 4) Complex (j.val + 1)))
+let V := HasQuotient.Quotient P I
+let q : AlgHom Complex P V := Ideal.Quotient.mkₐ Complex I
+let exponents : Fin 24 ≃ (Fin 2 × Fin 3 × Fin 4) :=
+  Equiv.trans (Equiv.symm (finProdFinEquiv : (Fin 2 × Fin 12) ≃ Fin 24))
+    (Equiv.prodCongr (Equiv.refl (Fin 2))
+      (Equiv.symm (finProdFinEquiv : (Fin 3 × Fin 4) ≃ Fin 12)))
+let monomial := fun k : Fin 24 =>
+  let (a, b, c) := exponents k
+  z 1 ^ a.val * z 2 ^ b.val * z 3 ^ c.val
+let D := DegenerateAffineHeckeAlgebra.{0} 4
+let H := RingCon.Quotient (TwoSidedIdeal.ringCon D.1)
+let x : Fin 4 → H :=
+  fun j => D.2.1 (FreeAlgebra.ι Complex (Sum.inl j : Sum (Fin 4) (Fin 3)))
+let s : Fin 3 → H :=
+  fun i => D.2.1 (FreeAlgebra.ι Complex (Sum.inr i : Sum (Fin 4) (Fin 3)))
+let σ : Fin 3 → AlgHom Complex P P :=
+  fun i => MvPolynomial.rename (Equiv.swap (Fin.castSucc i) (Fin.succ i))
+let Shape := { d : YoungDiagram // YoungDiagram.card d = 4 }
+let Tab := fun d : Shape =>
+  { U : StandardYoungTableau.1 4 d // StandardYoungTableau.2.1 4 d U }
+let layout := fun {d : Shape} (U : Tab d) (pos : Fin 4 → Nat × Nat) =>
+  let e : { c : Nat × Nat // c ∈ YoungDiagram.cells d.val } ≃ Fin 4 := U.val
+  ∀ k : Fin 4, (Equiv.symm e k).val = pos k
+let strictDom := fun d e : Shape =>
+  d ≠ e ∧ ∀ k : Nat,
+    Finset.sum (Finset.range k) (YoungDiagram.rowLen d.val) ≤
+      Finset.sum (Finset.range k) (YoungDiagram.rowLen e.val)
+let cover := fun d e : Shape =>
+  strictDom d e ∧ ¬ ∃ f : Shape, strictDom d f ∧ strictDom f e
+let hook := fun d : Shape =>
+  Finset.prod (YoungDiagram.cells d.val) (fun c =>
+    (YoungDiagram.rowLen d.val c.1 - c.2) + (YoungDiagram.colLen d.val c.2 - c.1) - 1)
+let G := Equiv.Perm (Fin 4)
+let sumOver := fun (p : G → Prop) (f : G → H) => by
+  classical
+  exact Finset.sum (Finset.filter p Finset.univ) f
+let signed := fun (g : MonoidHom G H) (w : G) =>
+  ((Units.val (Equiv.Perm.sign w) : Int) : Complex) • g w
+let rc := fun (g : MonoidHom G H) {d : Shape} (U : Tab d) =>
+  let stabilizers := TableauRowColumnStabilizers 4 d U.val
+  let rows := stabilizers.2.2.1
+  let cols := stabilizers.2.2.2.1
+  ((hook d : Complex)⁻¹) •
+    (sumOver (fun w => w ∈ rows) (fun w => g w) *
+      sumOver (fun w => w ∈ cols) (signed g))
+∃ (dT dS dR : Shape) (T : Tab dT) (S : Tab dS) (R : Tab dR)
+  (g : MonoidHom G H) (eval : AlgHom Complex P H)
+  (basis : Module.Basis (Fin 24) Complex V)
+  (dd : Fin 3 → Module.End Complex P) (ρ : AlgHom Complex H (Module.End Complex V)),
+  let J := fun w : G => w 3 = 3
+  let t := g (Equiv.swap 0 3)
+  let A := sumOver J (signed g)
+  let B := sumOver J (fun w => g w)
+  let eT := rc g T
+  let eS := rc g S
+  let eR := rc g R
+  let outIndex : Fin 5 → Fin 24 := ![0, 0, 0, 1, 1]
+  let inIndex : Fin 5 → Fin 24 := ![1, 2, 3, 1, 2]
+  let entry := fun j : Fin 5 =>
+    LinearMap.comp (Module.Basis.coord basis (outIndex j))
+      (LinearMap.applyₗ (R := Complex) (basis (inIndex j)))
+  let v : LinearMap (RingHom.id Complex) (Module.End Complex V) (Fin 5 → Complex) :=
+    LinearMap.pi entry
+  let weights : Fin 5 → Complex := ![-169, -209, -2, 32, 39]
+  let ell : LinearMap (RingHom.id Complex) (Module.End Complex V) Complex :=
+    Finset.sum Finset.univ (fun j => weights j • entry j)
+  let L := fun k : Fin 24 =>
+    ρ eT * LinearMap.mulLeft Complex (q (monomial k)) * ρ eR
+  let target := eT * x 0 * eS * x 0 * eR
+  let W := ρ target
+  let table : Fin 4 → Fin 5 → Complex :=
+    ![![1/4, -1/8, -1/16, 1/2, 0],
+      ![-1/16, 0, -1/32, 1/8, -3/8],
+      ![1/16, -1/8, 1/32, 1/8, -1/2],
+      ![-3/16, 1/8, -1/32, -15/16, 5/8]]
+  layout T ![(0, 0), (1, 0), (2, 0), (0, 1)] ∧
+  layout S ![(0, 0), (0, 1), (1, 0), (1, 1)] ∧
+  layout R ![(0, 0), (0, 1), (0, 2), (1, 0)] ∧
+  cover dT dS ∧ cover dS dR ∧
+  hook dT = 8 ∧ hook dS = 12 ∧ hook dR = 8 ∧
+  (∀ i : Fin 3, g (Equiv.swap (Fin.castSucc i) (Fin.succ i)) = s i) ∧
+  (∀ j : Fin 4, eval (z j) = x j) ∧
+  eT = (8 : Complex)⁻¹ • ((1 + t) * A) ∧
+  eS = (12 : Complex)⁻¹ •
+    ((1 + g (Equiv.swap 0 1)) * (1 + g (Equiv.swap 2 3)) *
+      (1 - g (Equiv.swap 0 2)) * (1 - g (Equiv.swap 1 3))) ∧
+  eR = (8 : Complex)⁻¹ • (B * (1 - t)) ∧
+  (∀ k : Fin 24, basis k = q (monomial k)) ∧
+  (∀ (i : Fin 3) (f : P),
+    (z (Fin.castSucc i) - z (Fin.succ i)) * dd i f = f - σ i f) ∧
+  (∀ j : Fin 4, ρ (x j) = -LinearMap.mulLeft Complex (q (z j))) ∧
+  (∀ (i : Fin 3) (f : P), ρ (s i) (q f) = q (σ i f + dd i f)) ∧
+  (∀ k : Fin 24,
+    let (a, b, c) := exponents k
+    v (L k) = if a = 1 ∧ b = 2 then table c else 0) ∧
+  (∀ k : Fin 24, ell (L k) = 0) ∧
+  v W = ![1/8, -1/8, 0, 1/4, -1/4] ∧
+  ell W = 13/4 ∧ ell W ≠ 0 ∧
+  (∀ F : P, ell (ρ (eT * eval F * eR)) = 0 ∧ target ≠ eT * eval F * eR)
 ```
 
 Immediate internal dependencies: CoinvariantModel, CyclicCommutantSpanning, TableauRowColumnStabilizers.
@@ -612,7 +1070,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibMatrixScalarMap, MathlibMatrixMulVecComposition (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/RowColumnSeparatingCertificate.lean), [compilation evidence](evidence/RowColumnSeparatingCertificate-compile.json).
+Files: [reviewed translation](translations/RowColumnSeparatingCertificate.json), [proof](Proofs/RowColumnSeparatingCertificate.lean), [compilation evidence](evidence/RowColumnSeparatingCertificate-compile.json).
 
 ## FailureForSeminormalIdempotents: Failure for seminormal idempotents
 
@@ -702,8 +1160,57 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 6, §3.2, Theorem 4 (thm:sn), with the conventions in (1) and (4), the all-size assertion in (5), and the tableaux in (6). The defect report identifies a symmetric-ideal inference error in MathOverflow 469530 and gives no correction to the statement of Theorem 4. The owner clarifies in input.request that MathOverflow 469530 leaves the projector convention open and asks for separate normalized row-column and seminormal statements with the source cross relation s_i*x_(i+1) − x_i*s_i = 1 over Complex. This endpoint uses the article’s seminormal convention. Lean represents every positive size as k + 1 and uses zero-based tableau labels and dot indices. Permutation words in adjacent generators and sums of dot monomials are evaluated in the presented Hecke algebra. The published PDF and defect report matched their local copies. The Lean type elaborated through the shared compilation slot with the pinned toolchain and the supplied prerequisite definitions. [Article](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem FailureForSeminormalIdempotents : let Shape := fun n : Nat => {d : YoungDiagram // YoungDiagram.card d = n}
+let Std := fun (n : Nat) (d : Shape n) =>
+  {t : StandardYoungTableau.1 n d // StandardYoungTableau.2.1 n d t}
+let Covers := fun (n : Nat) (a b : Shape n) =>
+  let lt := @LT.lt (Shape n) (DominanceOnPartitions n).1.toLT
+  lt a b ∧ ¬ ∃ c : Shape n, lt a c ∧ lt c b
+let H := fun k : Nat =>
+  RingCon.Quotient (TwoSidedIdeal.ringCon (DegenerateAffineHeckeAlgebra.{0} (k + 1)).1)
+let dot (k : Nat) (i : Fin (k + 1)) : H k :=
+  (DegenerateAffineHeckeAlgebra.{0} (k + 1)).2.1
+    (FreeAlgebra.ι Complex (Sum.inl i : Sum (Fin (k + 1)) (Fin k)))
+let reflection (k : Nat) (i : Fin k) : H k :=
+  (DegenerateAffineHeckeAlgebra.{0} (k + 1)).2.1
+    (FreeAlgebra.ι Complex (Sum.inr i : Sum (Fin (k + 1)) (Fin k)))
+let adjacent := fun (k : Nat) (i : Fin k) => Equiv.swap (Fin.castSucc i) (Fin.succ i)
+let word := fun (k : Nat) (w : Equiv.Perm (Fin (k + 1))) =>
+  Classical.choose (show ∃ u : FreeMonoid (Fin k), FreeMonoid.lift (adjacent k) u = w from by
+    have hw : w ∈ MonoidHom.mrange (FreeMonoid.lift (adjacent k)) := by
+      rw [FreeMonoid.mrange_lift, Equiv.Perm.mclosure_swap_castSucc_succ]
+      exact Submonoid.mem_top _
+    exact hw)
+let e (k : Nat) (d : Shape (k + 1)) (t : Std (k + 1) d) : H k :=
+  Finsupp.sum (MonoidAlgebra.coeff
+    (SeminormalTableauProjector (k + 1) (Nat.succ_pos k) d t))
+    (fun w (c : Complex) => c • FreeMonoid.lift (reflection k) (word k w))
+let eval (k : Nat) (P : MvPolynomial (Fin (k + 1)) Complex) : H k :=
+  Finsupp.sum (AddMonoidAlgebra.coeff P)
+    (fun a (c : Complex) => c • List.prod (List.ofFn (fun i => dot k i ^ a i)))
+let Csn : Prop :=
+  ∀ (k : Nat) (lam μ ν : Shape (k + 1)),
+    Covers (k + 1) lam μ → Covers (k + 1) μ ν →
+    ∀ (T : Std (k + 1) lam) (S : Std (k + 1) μ) (R : Std (k + 1) ν)
+      (P Q : MvPolynomial (Fin (k + 1)) Complex),
+      ∃ F : MvPolynomial (Fin (k + 1)) Complex,
+        e k lam T * eval k P * e k μ S * eval k Q * e k ν R =
+          e k lam T * eval k F * e k ν R
+let tShape : Shape 4 := ⟨YoungDiagram.ofRowLens [2, 1, 1] (by decide), rfl⟩
+let sShape : Shape 4 := ⟨YoungDiagram.ofRowLens [2, 2] (by decide), rfl⟩
+let rShape : Shape 4 := ⟨YoungDiagram.ofRowLens [3, 1] (by decide), rfl⟩
+(¬ Csn) ∧
+  ∃ (T : Std 4 tShape) (S : Std 4 sShape) (R : Std 4 rShape),
+    (∀ i : Fin 4, (Equiv.symm (Subtype.val T) i).val = ![(0, 0), (1, 0), (2, 0), (0, 1)] i) ∧
+    (∀ i : Fin 4, (Equiv.symm (Subtype.val S) i).val = ![(0, 0), (0, 1), (1, 0), (1, 1)] i) ∧
+    (∀ i : Fin 4, (Equiv.symm (Subtype.val R) i).val = ![(0, 0), (0, 1), (0, 2), (1, 0)] i) ∧
+    Covers 4 tShape sShape ∧ Covers 4 sShape rShape ∧
+    ∀ F : MvPolynomial (Fin 4) Complex,
+      e 3 tShape T * dot 3 0 * e 3 sShape S * dot 3 0 * e 3 rShape R ≠
+        e 3 tShape T * eval 3 F * e 3 rShape R
 ```
 
 Immediate internal dependencies: SeminormalSeparatingCertificate, DegenerateAffineHeckeAlgebra, DominanceOnPartitions, SeminormalTableauProjector.
@@ -712,7 +1219,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/FailureForSeminormalIdempotents.lean), [compilation evidence](evidence/FailureForSeminormalIdempotents-compile.json).
+Files: [reviewed translation](translations/FailureForSeminormalIdempotents.json), [proof](Proofs/FailureForSeminormalIdempotents.lean), [compilation evidence](evidence/FailureForSeminormalIdempotents-compile.json).
 
 ## SeminormalSeparatingCertificate: The seminormal separating certificate
 
@@ -795,8 +1302,92 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, §3.2, p. 7, (16)–(18), with the tableaux (6), basis and representation (11)–(12), and selected entries (13). The certificate includes the projector specializations, all 24 selected rows, the exact value 1/3 on the target, and annihilation of the sandwich for every complex polynomial operator. The owner conventions in input.request fix the seminormal projectors, complex scalars, and the source relation s_i*x_(i+1) − x_i*s_i = 1. The permutation map is specified by its values on the adjacent generators, and the basis and action hypotheses are those of CoinvariantModel. The defect report records a separate symmetric-ideal inference error in MO469530 and gives no correction to this certificate. The Lean type elaborated with the pinned toolchain and the supplied prerequisite definitions. [Article](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md). [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem SeminormalSeparatingCertificate : let P := MvPolynomial (Fin 4) Complex
+let z : Fin 4 → P := MvPolynomial.X
+let I : Ideal P :=
+  Ideal.span (Set.range (fun j : Fin 4 => MvPolynomial.esymm (Fin 4) Complex (j.val + 1)))
+let V := HasQuotient.Quotient P I
+let q : AlgHom Complex P V := Ideal.Quotient.mkₐ Complex I
+let Z : Fin 4 → Module.End Complex V := fun j => LinearMap.mulLeft Complex (q (z j))
+let exponents : Fin 24 ≃ (Fin 2 × Fin 3 × Fin 4) :=
+  Equiv.trans (Equiv.symm (finProdFinEquiv : (Fin 2 × Fin 12) ≃ Fin 24))
+    (Equiv.prodCongr (Equiv.refl (Fin 2))
+      (Equiv.symm (finProdFinEquiv : (Fin 3 × Fin 4) ≃ Fin 12)))
+let D := DegenerateAffineHeckeAlgebra.{0} 4
+let H := RingCon.Quotient (TwoSidedIdeal.ringCon D.1)
+let x : Fin 4 → H :=
+  fun j => D.2.1 (FreeAlgebra.ι Complex (Sum.inl j : Sum (Fin 4) (Fin 3)))
+let s : Fin 3 → H :=
+  fun i => D.2.1 (FreeAlgebra.ι Complex (Sum.inr i : Sum (Fin 4) (Fin 3)))
+let σ : Fin 3 → AlgHom Complex P P :=
+  fun i => MvPolynomial.rename (Equiv.swap (Fin.castSucc i) (Fin.succ i))
+let G := Equiv.Perm (Fin 4)
+let K := MonoidAlgebra Complex G
+let Shape := {d : YoungDiagram // YoungDiagram.card d = 4}
+let Std := fun d : Shape =>
+  {t : StandardYoungTableau.1 4 d // StandardYoungTableau.2.1 4 d t}
+let tShape : Shape := ⟨YoungDiagram.ofRowLens [2, 1, 1] (by decide), rfl⟩
+let sShape : Shape := ⟨YoungDiagram.ofRowLens [2, 2] (by decide), rfl⟩
+let rShape : Shape := ⟨YoungDiagram.ofRowLens [3, 1] (by decide), rfl⟩
+∀ (T : Std tShape) (S : Std sShape) (R : Std rShape),
+  (∀ i : Fin 4, (Equiv.symm (Subtype.val T) i).val = ![(0, 0), (1, 0), (2, 0), (0, 1)] i) →
+  (∀ i : Fin 4, (Equiv.symm (Subtype.val S) i).val = ![(0, 0), (0, 1), (1, 0), (1, 1)] i) →
+  (∀ i : Fin 4, (Equiv.symm (Subtype.val R) i).val = ![(0, 0), (0, 1), (0, 2), (1, 0)] i) →
+  ∀ g : MonoidHom G H,
+    (∀ i : Fin 3, g (Equiv.swap (Fin.castSucc i) (Fin.succ i)) = s i) →
+    ∀ (basis : Module.Basis (Fin 24) Complex V)
+        (dd : Fin 3 → Module.End Complex P) (ρ : AlgHom Complex H (Module.End Complex V)),
+      (∀ k : Fin 24,
+        let (a, b, c) := exponents k
+        basis k = q (z 1 ^ a.val * z 2 ^ b.val * z 3 ^ c.val)) →
+      (∀ (i : Fin 3) (f : P),
+        (z (Fin.castSucc i) - z (Fin.succ i)) * dd i f = f - σ i f) →
+      (∀ j : Fin 4, ρ (x j) = -Z j) →
+      (∀ (i : Fin 3) (f : P), ρ (s i) (q f) = q (σ i f + dd i f)) →
+      let ι : AlgHom Complex K H := MonoidAlgebra.lift Complex H G g
+      let groupTerm : G → K := fun w => MonoidAlgebra.single w 1
+      let swapTerm : Fin 4 → Fin 4 → K := fun i j => groupTerm (Equiv.swap i j)
+      let embed := Equiv.Perm.viaEmbeddingHom (Fin.castSuccEmb (n := 3))
+      let A : K := Finset.sum (Finset.univ : Finset (Equiv.Perm (Fin 3))) (fun w =>
+        (Int.cast (Equiv.Perm.sign w).val : Complex) • groupTerm (embed w))
+      let B : K := Finset.sum (Finset.univ : Finset (Equiv.Perm (Fin 3))) (fun w =>
+        groupTerm (embed w))
+      let J₃ := swapTerm 0 2 + swapTerm 1 2
+      let J₄ := swapTerm 0 3 + swapTerm 1 3 + swapTerm 2 3
+      let eT := SeminormalTableauProjector 4 (by decide) tShape T
+      let eS := SeminormalTableauProjector 4 (by decide) sShape S
+      let eR := SeminormalTableauProjector 4 (by decide) rShape R
+      let v : Module.End Complex V → Fin 5 → Complex := fun L =>
+        ![basis.repr (L (q (z 3))) 0,
+          basis.repr (L (q (z 3 ^ 2))) 0,
+          basis.repr (L (q (z 3 ^ 3))) 0,
+          basis.repr (L (q (z 3))) 1,
+          basis.repr (L (q (z 3 ^ 2))) 1]
+      let weights : Fin 5 → Complex := ![-48, -62, 16, 8, 11]
+      let ell : Module.End Complex V → Complex := fun L =>
+        Finset.sum Finset.univ (fun j : Fin 5 => weights j * v L j)
+      let L : Module.End Complex V → Module.End Complex V :=
+        fun M => ρ (ι eT) * M * ρ (ι eR)
+      let M : Fin 2 × Fin 3 × Fin 4 → Module.End Complex V :=
+        fun a => Z 1 ^ a.1.val * Z 2 ^ a.2.1.val * Z 3 ^ a.2.2.val
+      let W := ρ (ι eT * x 0 * ι eS * x 0 * ι eR)
+      let rows : Fin 4 → Fin 5 → Complex :=
+        ![![1 / 4, -1 / 6, 0, 2 / 3, -1 / 3],
+          ![0, -1 / 24, 0, 1 / 4, -5 / 12],
+          ![-1 / 24, 0, 0, -1 / 4, 0],
+          ![-1 / 16, 1 / 24, -1 / 96, -3 / 8, 1 / 4]]
+      eT = ((1 / 6 : Complex) • A) * ((1 / 4 : Complex) • (J₄ + 3)) ∧
+      eR = ((1 / 6 : Complex) • B) * ((1 / 4 : Complex) • (3 - J₄)) ∧
+      eS = (1 / 24 : Complex) • ((1 + swapTerm 0 1) * (2 - J₃) * (4 - J₄ ^ 2)) ∧
+      (∀ a : Fin 2 × Fin 3 × Fin 4,
+        v (L (M a)) = (if a.1 = 1 ∧ a.2.1 = 2 then rows a.2.2 else 0) ∧
+        ell (L (M a)) = 0) ∧
+      v W = ![1 / 24, -1 / 24, 0, 1 / 12, -1 / 12] ∧
+      ell W = 1 / 3 ∧ ell W ≠ 0 ∧
+      (∀ F ∈ Algebra.adjoin Complex (Set.range Z), ell (L F) = 0)
 ```
 
 Immediate internal dependencies: CoinvariantModel, CyclicCommutantSpanning, SeminormalTableauProjector.
@@ -805,7 +1396,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibMatrixScalarMap, MathlibMatrixMulVecComposition (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/SeminormalSeparatingCertificate.lean), [compilation evidence](evidence/SeminormalSeparatingCertificate-compile.json).
+Files: [reviewed translation](translations/SeminormalSeparatingCertificate.json), [proof](Proofs/SeminormalSeparatingCertificate.lean), [compilation evidence](evidence/SeminormalSeparatingCertificate-compile.json).
 
 ## FailureOfSymmetricIdealReduction: Failure of reduction modulo the positive-degree symmetric ideal
 
@@ -863,8 +1454,93 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. The defect report confirms the invalid inference in MathOverflow 469530 from vanishing for symmetric polynomials to vanishing for their polynomial multiples. The selected article endpoint is the correction in §4, with the three-strand column–hook–row counterexample in the original algebra. The PDF and defect report match their local copies. The owner’s clarification in input.request for MathOverflow 469530 prescribes the cross relation sᵢ xᵢ₊₁ − xᵢ sᵢ = 1 and distinguishes normalized row-column and seminormal projectors. This article endpoint explicitly uses the normalized row-column formula. The type uses zero-based indices, records the degree-one identity coefficient in the ordered PBW basis, and takes the ideal generated by symmetric polynomials with zero constant term. Lean elaborated the type through the shared compilation slot using the existing StandardYoungTableau olean and local copies of the exact accepted definitions of DegenerateAffineHeckeAlgebra and TableauRowColumnStabilizers because their oleans were unavailable. [Article, p. 8, §4, with conventions (1)–(3) on p. 1](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf) [Project defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [MathOverflow 469530](https://mathoverflow.net/questions/469530) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem FailureOfSymmetricIdealReduction : let G := fun n : Nat => Sum (Fin n) (Fin (n - 1))
+let presentation := _root_.DegenerateAffineHeckeAlgebra.{0}
+let H := fun n : Nat => RingCon.Quotient (TwoSidedIdeal.ringCon (presentation n).1)
+let x := fun (n : Nat) (i : Fin n) =>
+  (presentation n).2.1 (FreeAlgebra.ι Complex (Sum.inl i : G n))
+let s := fun (n : Nat) (i : Fin (n - 1)) =>
+  (presentation n).2.1 (FreeAlgebra.ι Complex (Sum.inr i : G n))
+let lo := fun (n : Nat) (i : Fin (n - 1)) =>
+  (⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n 1)⟩ : Fin n)
+let hi := fun (n : Nat) (i : Fin (n - 1)) =>
+  (⟨i.val + 1, Nat.add_lt_of_lt_sub i.isLt⟩ : Fin n)
+let P := fun n : Nat => MvPolynomial (Fin n) Complex
+let W := fun n : Nat => Equiv.Perm (Fin n)
+let Shape := fun n : Nat => { μ : YoungDiagram // YoungDiagram.card μ = n }
+let Tab := fun (n : Nat) (shape : Shape n) => _root_.StandardYoungTableau.1 n shape
+let cellAt := fun (n : Nat) (shape : Shape n) (U : Tab n shape) (i : Fin n) =>
+  Subtype.val (Equiv.symm U i)
+let hookProduct := fun (n : Nat) (shape : Shape n) =>
+  Finset.prod (YoungDiagram.cells shape.val) fun c =>
+    1 + (YoungDiagram.rowLen shape.val c.1 - (c.2 + 1)) +
+      (YoungDiagram.colLen shape.val c.2 - (c.1 + 1))
+∃ (dot : (n : Nat) → AlgHom Complex (P n) (H n))
+    (groupImage : (n : Nat) → MonoidHom (W n) (H n)),
+  (∀ (n : Nat) (i : Fin n), dot n (MvPolynomial.X i) = x n i) ∧
+  (∀ (n : Nat) (i : Fin (n - 1)), groupImage n (Equiv.swap (lo n i) (hi n i)) = s n i) ∧
+  let rc := fun (n : Nat) (shape : Shape n) (U : Tab n shape) =>
+    let stabilizers := _root_.TableauRowColumnStabilizers n shape U
+    let rows := stabilizers.2.2.1
+    let cols := stabilizers.2.2.2.1
+    let rowPerms := @Finset.filter (W n) (fun w => w ∈ rows) (Classical.decPred _) Finset.univ
+    let colPerms := @Finset.filter (W n) (fun w => w ∈ cols) (Classical.decPred _) Finset.univ
+    ((hookProduct n shape : Complex)⁻¹) •
+      (Finset.sum rowPerms (fun w => groupImage n w) *
+        Finset.sum colPerms (fun w => ((Equiv.Perm.sign w : Int) : Complex) • groupImage n w))
+  (∀ (n : Nat) (shapeT shapeS : Shape n) (T : Tab n shapeT) (S : Tab n shapeS),
+    _root_.StandardYoungTableau.2.1 n shapeT T →
+    _root_.StandardYoungTableau.2.1 n shapeS S →
+    shapeT ≠ shapeS →
+    ∀ f : P n, MvPolynomial.IsSymmetric f →
+      let eT := rc n shapeT T
+      let eS := rc n shapeS S
+      eT * dot n f * eS = dot n f * eT * eS ∧
+      dot n f * eT * eS = 0 ∧
+      ∀ g : P n, eT * dot n (f * g) * eS = dot n f * (eT * dot n g * eS)) ∧
+  let column : Shape 3 := ⟨YoungDiagram.ofRowLens [1, 1, 1] (by decide), by decide⟩
+  let hook : Shape 3 := ⟨YoungDiagram.ofRowLens [2, 1] (by decide), by decide⟩
+  let row : Shape 3 := ⟨YoungDiagram.ofRowLens [3] (by decide), by decide⟩
+  let prefixSum := fun (shape : Shape 3) (k : Nat) =>
+    Finset.sum (Finset.range k) (YoungDiagram.rowLen shape.val)
+  let strict := fun a b : Shape 3 => a ≠ b ∧ ∀ k : Nat, prefixSum a k ≤ prefixSum b k
+  let cover := fun a b : Shape 3 => strict a b ∧ ¬ ∃ c : Shape 3, strict a c ∧ strict c b
+  cover column hook ∧ cover hook row ∧
+  ∃ (T : Tab 3 column) (S : Tab 3 hook) (R : Tab 3 row)
+    (b : Module.Basis ((Fin 3 → Nat) × W 3) Complex (H 3)),
+    _root_.StandardYoungTableau.2.1 3 column T ∧
+    _root_.StandardYoungTableau.2.1 3 hook S ∧
+    _root_.StandardYoungTableau.2.1 3 row R ∧
+    cellAt 3 column T = ![(0, 0), (1, 0), (2, 0)] ∧
+    cellAt 3 hook S = ![(0, 0), (0, 1), (1, 0)] ∧
+    cellAt 3 row R = ![(0, 0), (0, 1), (0, 2)] ∧
+    (∀ (a : Fin 3 → Nat) (w : W 3),
+      b (a, w) =
+        List.prod (List.ofFn (fun i : Fin 3 => x 3 i ^ a i)) * groupImage 3 w) ∧
+    let eT := rc 3 column T
+    let eS := rc 3 hook S
+    let g : P 3 := MvPolynomial.X 0
+    let f : P 3 := MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.X 2
+    let corner := eT * dot 3 g * eS
+    let leadCoeff : P 3 :=
+      (18 : Complex)⁻¹ • (MvPolynomial.X 0 - 2 * MvPolynomial.X 1 + MvPolynomial.X 2)
+    let positiveSymmetricIdeal : Ideal (P 3) :=
+      Ideal.span {p | MvPolynomial.IsSymmetric p ∧ MvPolynomial.constantCoeff p = 0}
+    (∀ (a : Fin 3 →₀ Nat) (w : W 3), 1 < Finsupp.degree a →
+      Module.Basis.repr b corner (Finsupp.equivFunOnFinite a, w) = 0) ∧
+    (∀ a : Fin 3 →₀ Nat, Finsupp.degree a = 1 →
+      Module.Basis.repr b corner (Finsupp.equivFunOnFinite a, 1) =
+        AddMonoidAlgebra.coeff leadCoeff a) ∧
+    leadCoeff ≠ 0 ∧
+    MvPolynomial.IsSymmetric f ∧
+    dot 3 f ≠ 0 ∧
+    (∀ h : H 3, dot 3 f * h = h * dot 3 f) ∧
+    f * g ∈ positiveSymmetricIdeal ∧
+    eT * dot 3 (f * g) * eS = dot 3 f * corner ∧
+    dot 3 f * corner ≠ 0
 ```
 
 Immediate internal dependencies: DegenerateAffineHeckePBW, TableauRowColumnStabilizers.
@@ -873,7 +1549,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibTotalDegreeMulNonzero (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/FailureOfSymmetricIdealReduction.lean), [compilation evidence](evidence/FailureOfSymmetricIdealReduction-compile.json).
+Files: [reviewed translation](translations/FailureOfSymmetricIdealReduction.json), [proof](Proofs/FailureOfSymmetricIdealReduction.lean), [compilation evidence](evidence/FailureOfSymmetricIdealReduction-compile.json).
 
 ## ThreeStrandExamplesVanish: Vanishing of the three-strand examples
 
@@ -921,8 +1597,48 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Section 4 gives the PBW normal form and degree bound for the full sign–trivial corner. The common coefficient of every permutation in PBW coordinates expresses the normal form D(x) times the sum of all permutations. The statement includes the vanishing of each side of both displayed sandwich identities and the separate one-dot example in MathOverflow 469530. The owner’s input.request specifies the source cross relation s_i*x_(i+1) − x_i*s_i = 1 and calls for both normalized row-column and seminormal conventions. They give the same full sign and trivial projectors and specify the middle hook by their respective formulas for the tableau (12,3). The project defect report confirms the displayed equalities and treats the symmetric-ideal inference separately. The local PDF and defect report match the remote copies. Lean checked the proposition and the specialization of the reviewed PBW signature to the quotient for three strands. [Ian Xiao, A parabolic obstruction to polynomial collapse between Young idempotents, p. 8, §4, “The three-strand examples,” unnumbered PBW corner and vanishing result. Algebra and PBW conventions (1)–(2) on p. 1.](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf) [MathOverflow 469530](https://mathoverflow.net/questions/469530) [Project defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem ThreeStrandExamplesVanish : let presentation := DegenerateAffineHeckeAlgebra.{0} 3
+let H := RingCon.Quotient (TwoSidedIdeal.ringCon presentation.1)
+let q := presentation.2.1
+let x : Fin 3 → H := fun i => q (FreeAlgebra.ι Complex (Sum.inl i))
+let s : Fin (3 - 1) → H := fun i => q (FreeAlgebra.ι Complex (Sum.inr i))
+let lo : Fin (3 - 1) → Fin 3 :=
+  fun i => ⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le 3 1)⟩
+let hi : Fin (3 - 1) → Fin 3 :=
+  fun i => ⟨i.val + 1, Nat.add_lt_of_lt_sub i.isLt⟩
+∃ groupImage : MonoidHom (Equiv.Perm (Fin 3)) H,
+  (∀ i : Fin (3 - 1), groupImage (Equiv.swap (lo i) (hi i)) = s i) ∧
+  ∃ b : Module.Basis ((Fin 3 → Nat) × Equiv.Perm (Fin 3)) Complex H,
+    (∀ (a : Fin 3 → Nat) (w : Equiv.Perm (Fin 3)),
+      b (a, w) = List.prod (List.ofFn (fun i => x i ^ a i)) * groupImage w) ∧
+    let sign : Equiv.Perm (Fin 3) → Complex :=
+      fun w => ((Equiv.Perm.sign w : Int) : Complex)
+    let eSign : H := (6 : Complex)⁻¹ •
+      Finset.univ.sum (fun w => sign w • groupImage w)
+    let eTriv : H := (6 : Complex)⁻¹ • Finset.univ.sum (fun w => groupImage w)
+    let t12 := groupImage (Equiv.swap (0 : Fin 3) 1)
+    let t13 := groupImage (Equiv.swap (0 : Fin 3) 2)
+    let t23 := groupImage (Equiv.swap (1 : Fin 3) 2)
+    let hookRC : H := (3 : Complex)⁻¹ • ((1 + t12) * (1 - t13))
+    let hookSN : H := (6 : Complex)⁻¹ • ((1 + t12) * (2 - (t13 + t23)))
+    (∀ u : H,
+      ∃ D : MvPolynomial (Fin 3) Complex,
+        (∀ (a : Fin 3 → Nat) (w : Equiv.Perm (Fin 3)),
+          b.repr (eSign * u * eTriv) (a, w) =
+            AddMonoidAlgebra.coeff D (Finsupp.equivFunOnFinite.symm a)) ∧
+        (D ≠ 0 →
+          3 ≤ MvPolynomial.totalDegree D ∧
+          let leading := MvPolynomial.homogeneousComponent (MvPolynomial.totalDegree D) D
+          ∀ w : Equiv.Perm (Fin 3), MvPolynomial.rename (fun i => w i) leading = sign w • leading)) ∧
+    (∀ eHook : H, eHook = hookRC ∨ eHook = hookSN →
+      eSign * x 0 * eHook * x 0 * eTriv = 0 ∧
+      -(eSign * (x 0 * x 1) * eTriv) = 0 ∧
+      eSign * x 0 * eHook * x 1 * eTriv = 0 ∧
+      eSign * (x 0 ^ 2 + x 0 * x 1) * eTriv = 0 ∧
+      eSign * x 0 * eTriv = 0)
 ```
 
 Immediate internal dependencies: DegenerateAffineHeckePBW.
@@ -931,7 +1647,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibTotalDegreeMulNonzero (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/ThreeStrandExamplesVanish.lean), [compilation evidence](evidence/ThreeStrandExamplesVanish-compile.json).
+Files: [reviewed translation](translations/ThreeStrandExamplesVanish.json), [proof](Proofs/ThreeStrandExamplesVanish.lean), [compilation evidence](evidence/ThreeStrandExamplesVanish-compile.json).
 
 ## PolynomialCollapseOverTheCentre: A finite method over the centre
 
@@ -975,8 +1691,129 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Article §4, “A finite method over the centre” (p. 8), with the collapse equation (5) and its hypotheses on p. 2. The PDF and defect report at the supplied URLs match the local copies. The report identifies the MathOverflow symmetric-ideal inference error, and §4 gives this centre-module criterion as a replacement. The report records no statement defect for this endpoint. The owner’s input.request fixes the complex Hecke presentation with s_i x_(i+1) − x_i s_i = 1 and distinguishes the two projector conventions. The Boolean chooses the normalized row–column formula when true and the seminormal formula when false. The bases use Artin monomials and their PBW products with permutations. The statement asserts centrality of the symmetric coefficients and tests ordinary polynomial collapse by their column span. Gröbner reduction uses elementary symmetric coordinates and a position-first degree-lexicographic module order, with lifts of the finite basis columns giving the recovered F. The type was checked in the shared Lean slot against the exact accepted Hecke-presentation definition from context, instantiated locally because the project prerequisite olean was unavailable. [Article](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem PolynomialCollapseOverTheCentre : ∀ (n : Nat), 0 < n →
+  let G := Sum (Fin n) (Fin (n - 1))
+  let presentation := _root_.DegenerateAffineHeckeAlgebra.{0} n
+  let H := RingCon.Quotient (TwoSidedIdeal.ringCon presentation.1)
+  let x : Fin n → H := fun i => presentation.2.1 (FreeAlgebra.ι Complex (Sum.inl i : G))
+  let s : Fin (n - 1) → H := fun i => presentation.2.1 (FreeAlgebra.ι Complex (Sum.inr i : G))
+  let lo : Fin (n - 1) → Fin n :=
+    fun i => ⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n 1)⟩
+  let hi : Fin (n - 1) → Fin n := fun i => ⟨i.val + 1, Nat.add_lt_of_lt_sub i.isLt⟩
+  let Pn := MvPolynomial (Fin n) Complex
+  let symmetry := MvPolynomial.symmetricSubalgebra (Fin n) Complex
+  let Z := ↥symmetry
+  let Artin := (i : Fin n) → Fin (i.val + 1)
+  let W := Equiv.Perm (Fin n)
+  let I := Artin × W
+  let artinMonomial : Artin → Pn := fun a =>
+    Finset.prod Finset.univ (fun i : Fin n => MvPolynomial.X i ^ (a i).val)
+  ∃ (dot : AlgHom Complex Pn H) (perm : MonoidHom W H),
+    (∀ i : Fin n, dot (MvPolynomial.X i) = x i) ∧
+    Function.Injective dot ∧
+    (∀ i : Fin (n - 1), perm (Equiv.swap (lo i) (hi i)) = s i) ∧
+    ∃ central : ∀ (c : Z) (y : H), dot c.val * y = y * dot c.val,
+      letI : Algebra Z Pn := RingHom.toAlgebra (Subalgebra.val symmetry).toRingHom
+      letI : Algebra Z H :=
+        RingHom.toAlgebra' (AlgHom.comp dot (Subalgebra.val symmetry)).toRingHom central
+      ∃ (artin : Module.Basis Artin Z Pn) (pbw : Module.Basis I Z H),
+        Fintype.card Artin = Nat.factorial n ∧
+        Fintype.card I = (Nat.factorial n)^2 ∧
+        (∀ a : Artin, artin a = artinMonomial a) ∧
+        (∀ (a : Artin) (w : W), pbw (a, w) = dot (artin a) * perm w) ∧
+        ∃ parameter : AlgEquiv Complex Z Pn,
+          let Partition := {d : YoungDiagram // YoungDiagram.card d = n}
+          let Cell := Nat × Nat
+          let Cells := fun d : Partition => YoungDiagram.cells d.val
+          let Std := fun d : Partition =>
+            {t : {c : Cell // c ∈ Cells d} ≃ Fin n //
+              (∀ (i j : Nat) (h : (i, j) ∈ Cells d) (hr : (i, j + 1) ∈ Cells d),
+                t ⟨(i, j), h⟩ < t ⟨(i, j + 1), hr⟩) ∧
+              (∀ (i j : Nat) (h : (i, j) ∈ Cells d) (hc : (i + 1, j) ∈ Cells d),
+                t ⟨(i, j), h⟩ < t ⟨(i + 1, j), hc⟩)}
+          let prefixSum := fun (d : Partition) (k : Nat) =>
+            Finset.sum (Finset.range k) (YoungDiagram.rowLen d.val)
+          let strictDom := fun a b : Partition =>
+            a ≠ b ∧ ∀ k : Nat, prefixSum a k ≤ prefixSum b k
+          let cover := fun a b : Partition =>
+            strictDom a b ∧ ¬ ∃ d : Partition, strictDom a d ∧ strictDom d b
+          let content : Cell → Int := fun c => Int.ofNat c.2 - Int.ofNat c.1
+          let addableContents := fun cells : Finset Cell =>
+            let candidates :=
+              insert (0, 0) (Finset.image (fun c : Cell => (c.1, c.2 + 1)) cells ∪
+                Finset.image (fun c : Cell => (c.1 + 1, c.2)) cells)
+            Finset.image content (Finset.filter (fun c : Cell =>
+              c ∉ cells ∧ (c.1 = 0 ∨ (c.1 - 1, c.2) ∈ cells) ∧
+                (c.2 = 0 ∨ (c.1, c.2 - 1) ∈ cells)) candidates)
+          let projector := fun (rowColumn : Bool) (d : Partition) (U : Std d) =>
+            let cellAt : Fin n → Cell := fun i => (Equiv.symm U.val i).val
+            if rowColumn = true then
+              let rows := Finset.filter
+                (fun w : W => ∀ k : Fin n, (cellAt (w k)).1 = (cellAt k).1) Finset.univ
+              let cols := Finset.filter
+                (fun w : W => ∀ k : Fin n, (cellAt (w k)).2 = (cellAt k).2) Finset.univ
+              let hooks := Finset.prod (Cells d) (fun c =>
+                YoungDiagram.rowLen d.val c.1 + YoungDiagram.colLen d.val c.2 -
+                  (c.1 + c.2 + 1))
+              ((Nat.cast hooks : Complex)⁻¹) •
+                (Finset.sum rows (fun w => perm w) *
+                  Finset.sum cols (fun w =>
+                    (Int.cast (↑(Equiv.Perm.sign w) : Int) : Complex) • perm w))
+            else
+              List.prod (List.ofFn (fun k : Fin n =>
+                let earlier := Finset.filter (fun i : Fin n => i < k) Finset.univ
+                let previous := Finset.image cellAt earlier
+                let others := Finset.erase (addableContents previous) (content (cellAt k))
+                let J := Finset.sum earlier (fun i => perm (Equiv.swap i k))
+                List.prod (List.map (fun a : Int =>
+                  ((Int.cast (content (cellAt k) - a) : Complex)⁻¹) •
+                    (J - (Int.cast a : H))) (Finset.sort others (fun a b => a ≤ b)))))
+          let Coordinate := I → Pn
+          let centralCoord : H → I → Z := fun y i => Module.Basis.repr pbw y i
+          let coord : H → Coordinate := fun y i => parameter (centralCoord y i)
+          let coordOrder := Fintype.equivFin I
+          let order : MonomialOrder (Fin n) := MonomialOrder.degLex
+          let supported := fun (v : Coordinate) (i : I) (a : Fin n →₀ Nat) =>
+            AddMonoidAlgebra.coeff (v i) a ≠ 0
+          let leading := fun (v : Coordinate) (i : I) (a : Fin n →₀ Nat) =>
+            supported v i a ∧ ∀ (j : I) (b : Fin n →₀ Nat), supported v j b →
+              coordOrder j < coordOrder i ∨ j = i ∧ order.toSyn b ≤ order.toSyn a
+          (∀ i : Fin n, parameter.symm (MvPolynomial.X i) =
+              ⟨MvPolynomial.esymm (Fin n) Complex (i.val + 1),
+                MvPolynomial.esymm_isSymmetric (Fin n) Complex (i.val + 1)⟩) ∧
+          ∀ (rowColumn : Bool) (lam mu nu : Partition), cover lam mu → cover mu nu →
+            ∀ (T : Std lam) (S : Std mu) (R : Std nu),
+              let eT := projector rowColumn lam T
+              let eS := projector rowColumn mu S
+              let eR := projector rowColumn nu R
+              let sandwich := fun a : Artin => eT * dot (artin a) * eR
+              let centralColumn := fun a : Artin => centralCoord (sandwich a)
+              let centralSpan := Submodule.span Z (Set.range centralColumn)
+              let column := fun a : Artin => coord (sandwich a)
+              let M := Submodule.span Pn (Set.range column)
+              ∃ (m : Nat) (g : Fin m → Coordinate) (lift : Fin m → Artin → Z),
+                (∀ k : Fin m,
+                  g k = Finset.sum Finset.univ (fun a : Artin => parameter (lift k a) • column a)) ∧
+                (∀ v ∈ M, ∀ (i : I) (a : Fin n →₀ Nat), leading v i a →
+                  ∃ (k : Fin m) (b : Fin n →₀ Nat), leading (g k) i b ∧ b ≤ a) ∧
+                ∀ P Q : Pn,
+                  let target := eT * dot P * eS * dot Q * eR
+                  let v := coord target
+                  let collapse := ∃ F : Pn, target = eT * dot F * eR
+                  (collapse ↔ centralCoord target ∈ centralSpan) ∧
+                  ∃ (q : Fin m → Pn) (r : Coordinate),
+                    v = (Finset.sum Finset.univ (fun k : Fin m => q k • g k)) + r ∧
+                    (∀ (i : I) (a : Fin n →₀ Nat), supported r i a →
+                      ¬ ∃ (k : Fin m) (b : Fin n →₀ Nat), leading (g k) i b ∧ b ≤ a) ∧
+                    (r = 0 ↔ collapse) ∧
+                    (r = 0 →
+                      let c := fun a : Artin => Finset.sum Finset.univ
+                        (fun k : Fin m => parameter.symm (q k) * lift k a)
+                      let F := Finset.sum Finset.univ (fun a : Artin => c a • artin a)
+                      target = eT * dot F * eR)
 ```
 
 Immediate internal dependencies: DegenerateAffineHeckePBW.
@@ -985,7 +1822,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibElementarySymmetricEquiv, MathlibMonicAdjoinRootPowerBasis, MathlibPolynomialDistinctRootBound, MathlibFiniteSpanCoefficients, MathlibFiniteProductDickson (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/PolynomialCollapseOverTheCentre.lean), [compilation evidence](evidence/PolynomialCollapseOverTheCentre-compile.json).
+Files: [reviewed translation](translations/PolynomialCollapseOverTheCentre.json), [proof](Proofs/PolynomialCollapseOverTheCentre.lean), [compilation evidence](evidence/PolynomialCollapseOverTheCentre-compile.json).
 
 ## SymmetricGroupCoxeterPresentation: The symmetric group has the adjacent-transposition Coxeter presentation
 
@@ -1010,8 +1847,24 @@ $n=0,1$, the trivial group has the empty presentation.
 
 ### Lean statement
 
+Translation source: portal. The plan supplies this endpoint only from the portal. The Lean generator indexed by zero-based i swaps i and i+1, corresponding to the portal generator indexed by i+1. At n=0 and n=1 the generator type and relator set are empty. The project defect report records a symmetric-polynomial inference error in a separate MathOverflow argument. The owner specifies the cross relation s_i*x_(i+1)-x_i*s_i=1 for the downstream Hecke presentation. [Alphabeta Math Library, “The symmetric group has the Coxeter presentation”, Statement, lines 24–31 at 363e86f797eea4a7200d9ba311d75b4099d494e4.](https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/thm-the-symmetric-group-has-the-coxeter-presentation.md#L24-L31) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem SymmetricGroupCoxeterPresentation : ∀ n : Nat,
+  let s : Fin (n - 1) → FreeGroup (Fin (n - 1)) := FreeGroup.of
+  let rels : Set (FreeGroup (Fin (n - 1))) :=
+    {r |
+      (∃ i : Fin (n - 1), r = s i ^ 2) ∨
+      (∃ i j : Fin (n - 1), j.val = i.val + 1 ∧
+        r = (s i * s j * s i) * (s j * s i * s j)⁻¹) ∨
+      (∃ i j : Fin (n - 1), (i.val + 1 < j.val ∨ j.val + 1 < i.val) ∧
+        r = (s i * s j) * (s j * s i)⁻¹)}
+  ∃ e : MulEquiv (PresentedGroup rels) (Equiv.Perm (Fin n)),
+    ∀ i : Fin (n - 1),
+      e (PresentedGroup.of (rels := rels) i) =
+        Equiv.swap
+          (⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n 1)⟩ : Fin n)
+          (⟨i.val + 1, Nat.add_lt_of_lt_sub i.isLt⟩ : Fin n)
 ```
 
 Immediate internal dependencies: none.
@@ -1020,7 +1873,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibPresentedGroupToGroup, MathlibAdjacentSwapsGenerate (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/SymmetricGroupCoxeterPresentation.lean), [compilation evidence](evidence/SymmetricGroupCoxeterPresentation-compile.json).
+Files: [reviewed translation](translations/SymmetricGroupCoxeterPresentation.json), [proof](Proofs/SymmetricGroupCoxeterPresentation.lean), [compilation evidence](evidence/SymmetricGroupCoxeterPresentation-compile.json).
 
 ## DegenerateAffineHeckeAlgebra: The presentation of the complex degenerate affine Hecke algebra
 
@@ -1057,8 +1910,45 @@ with unit element written $1$ ([[thm-quotient-ring-laws]]).
 
 ### Lean statement
 
+Translation source: portal. The plan supplies this definition only from the portal. The zero-based generator types have sizes d and max(d−1, 0). The definition supplies the generated two-sided ideal and the canonical map to its ring-congruence quotient, along with the word basis and the existence and uniqueness of free-algebra lifts on the same free algebra. The owner explicitly prescribes s_i*x_(i+1) − x_i*s_i = 1, which agrees with the portal. The project defect report records a separate error in the inference from symmetric-polynomial vanishing to vanishing of all its polynomial multiples. [Alphabeta Math Library, “The degenerate affine Hecke algebra”, Definition, presentation and quotient, lines 44–63 at 363e86f797eea4a7200d9ba311d75b4099d494e4.](https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/def-degenerate-affine-hecke-algebra.md#L44-L63) [Project defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+def DegenerateAffineHeckeAlgebra : ∀ d : Nat,
+  let G := Sum (Fin d) (Fin (d - 1))
+  let F := FreeAlgebra Complex G
+  Sigma fun I : TwoSidedIdeal F =>
+    Prod (AlgHom Complex F (RingCon.Quotient (TwoSidedIdeal.ringCon I)))
+      (Prod (Module.Basis (FreeMonoid G) Complex F)
+        (∀ (A : Type*) [Semiring A] [Algebra Complex A] (f : G → A),
+          Unique { φ : AlgHom Complex F A //
+            ∀ g : G, φ (FreeAlgebra.ι Complex g) = f g })) := fun d =>
+  let G := Sum (Fin d) (Fin (d - 1))
+  let F := FreeAlgebra Complex G
+  let x : Fin d → F := fun i => FreeAlgebra.ι Complex (Sum.inl i : G)
+  let s : Fin (d - 1) → F := fun i => FreeAlgebra.ι Complex (Sum.inr i : G)
+  let lo : Fin (d - 1) → Fin d :=
+    fun i => ⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le d 1)⟩
+  let hi : Fin (d - 1) → Fin d :=
+    fun i => ⟨i.val + 1, Nat.add_lt_of_lt_sub i.isLt⟩
+  let relators : Set F :=
+    {r |
+      (∃ i j : Fin d, r = x i * x j - x j * x i) ∨
+      (∃ i : Fin (d - 1), r = s i ^ 2 - 1) ∨
+      (∃ i j : Fin (d - 1), j.val = i.val + 1 ∧
+        r = s i * s j * s i - s j * s i * s j) ∨
+      (∃ i j : Fin (d - 1), (i.val + 1 < j.val ∨ j.val + 1 < i.val) ∧
+        r = s i * s j - s j * s i) ∨
+      (∃ (i : Fin (d - 1)) (j : Fin d), j ≠ lo i ∧ j ≠ hi i ∧
+        r = s i * x j - x j * s i) ∨
+      (∃ i : Fin (d - 1), r = s i * x (hi i) - x (lo i) * s i - 1) ∨
+      (∃ i : Fin (d - 1), r = x (hi i) * s i - s i * x (lo i) - 1)}
+  let I := TwoSidedIdeal.span relators
+  ⟨I, RingCon.mkₐ Complex (TwoSidedIdeal.ringCon I),
+    FreeAlgebra.basisFreeMonoid Complex G,
+    fun _ _ _ f =>
+      { default := ⟨FreeAlgebra.lift Complex f, FreeAlgebra.lift_ι_apply f⟩
+        uniq := fun φ => Subtype.ext
+          ((FreeAlgebra.lift_unique f φ.val).mp (funext φ.property)) }⟩
 ```
 
 Immediate internal dependencies: SymmetricGroupCoxeterPresentation.
@@ -1067,7 +1957,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibFreeAlgebraLift, MathlibRingQuotRelations, MathlibMonoidAlgebraLift, MathlibCommutativeAdjoin, MathlibMultivariatePolynomialEvaluation (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/DegenerateAffineHeckeAlgebra.lean), [compilation evidence](evidence/DegenerateAffineHeckeAlgebra-compile.json).
+Files: [reviewed translation](translations/DegenerateAffineHeckeAlgebra.json), [proof](Proofs/DegenerateAffineHeckeAlgebra.lean), [compilation evidence](evidence/DegenerateAffineHeckeAlgebra-compile.json).
 
 ## StandardYoungTableau: Standard Young tableaux
 
@@ -1103,8 +1993,55 @@ notation we write $f^\lambda$ for the number of standard $\lambda$-tableaux.
 
 ### Lean statement
 
+Translation source: portal. The plan selects the portal definition because this item has no article statement. Mathlib uses zero-based cell coordinates, and the source label k is represented in Fin n by k−1. The owner clarifies that the original MathOverflow question leaves the idempotent formula unspecified and requires separate normalized row-column and seminormal conventions. Both conventions use this tableau definition. The defect report matches its local copy. It records an invalid symmetric-ideal inference in MathOverflow 469530, confirms that both sides of the three-strand examples vanish, and identifies a Vandermonde display typo in a consulted reference. These findings concern other results. [Alphabeta Math Library, “Tableaux and standard tableaux”, def-young-tableau-standard-tableau-and-shape, Definition, lines 28–46 at 363e86f797eea4a7200d9ba311d75b4099d494e4.](https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/def-young-tableau-standard-tableau-and-shape.md#L28-L46) [Defect report.](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+def StandardYoungTableau : let Shape := fun n : Nat => { μ : YoungDiagram // YoungDiagram.card μ = n }
+let emptyShape : Shape 0 := ⟨YoungDiagram.ofRowLens [] List.sortedGE_nil, rfl⟩
+Σ tableau : ((n : Nat) → Shape n → Type),
+Σ isStandard : ((n : Nat) → (shape : Shape n) → tableau n shape → Prop),
+let Std := fun (n : Nat) (shape : Shape n) => { t : tableau n shape // isStandard n shape t }
+Σ empty : Std 0 emptyShape,
+Σ count : ((n : Nat) → Shape n → Nat),
+  PLift (
+    (∀ t : tableau 0 emptyShape, t = Subtype.val empty) ∧
+    (∀ t : Std 0 emptyShape, t = empty) ∧
+    (∀ μ ν : YoungDiagram, YoungDiagram.cells μ = YoungDiagram.cells ν → μ = ν) ∧
+    (∀ (n : Nat) (shape : Shape n), count n shape = Nat.card (Std n shape))) := let Shape := fun n : Nat => { μ : YoungDiagram // YoungDiagram.card μ = n }
+let emptyShape : Shape 0 := ⟨YoungDiagram.ofRowLens [] List.sortedGE_nil, rfl⟩
+let Tableau := fun (n : Nat) (shape : Shape n) =>
+  { cell : Nat × Nat // cell ∈ YoungDiagram.cells (Subtype.val shape) } ≃ Fin n
+let IsStandard := fun (n : Nat) (shape : Shape n) (t : Tableau n shape) =>
+  (∀ (i j : Nat) (h : (i, j) ∈ YoungDiagram.cells (Subtype.val shape))
+      (hr : (i, Nat.succ j) ∈ YoungDiagram.cells (Subtype.val shape)),
+    t ⟨(i, j), h⟩ < t ⟨(i, Nat.succ j), hr⟩) ∧
+  (∀ (i j : Nat) (h : (i, j) ∈ YoungDiagram.cells (Subtype.val shape))
+      (hc : (Nat.succ i, j) ∈ YoungDiagram.cells (Subtype.val shape)),
+    t ⟨(i, j), h⟩ < t ⟨(Nat.succ i, j), hc⟩)
+let Std := fun (n : Nat) (shape : Shape n) => { t : Tableau n shape // IsStandard n shape t }
+let noCell : ∀ cell : Nat × Nat, cell ∈ YoungDiagram.cells (Subtype.val emptyShape) → False :=
+  fun cell h => Finset.notMem_empty cell h
+let emptyMap : Tableau 0 emptyShape :=
+  { toFun := fun cell => False.elim (noCell (Subtype.val cell) (Subtype.property cell))
+    invFun := Fin.elim0
+    left_inv := fun cell => False.elim (noCell (Subtype.val cell) (Subtype.property cell))
+    right_inv := fun label => Fin.elim0 label }
+let empty : Std 0 emptyShape :=
+  ⟨emptyMap, show IsStandard 0 emptyShape emptyMap from
+    ⟨fun i j h _ => False.elim (noCell (i, j) h),
+      fun i j h _ => False.elim (noCell (i, j) h)⟩⟩
+let uniqueEmpty : ∀ t : Tableau 0 emptyShape, t = Subtype.val empty :=
+  fun _ => Equiv.ext fun cell => False.elim (noCell (Subtype.val cell) (Subtype.property cell))
+let count := fun (n : Nat) (shape : Shape n) => Nat.card (Std n shape)
+⟨Tableau, IsStandard, empty, count,
+  PLift.up ⟨
+    (show ∀ t : Tableau 0 emptyShape, t = Subtype.val empty from uniqueEmpty),
+    (show ∀ t : Std 0 emptyShape, t = empty from
+      fun t => Subtype.ext (uniqueEmpty (Subtype.val t))),
+    (show ∀ μ ν : YoungDiagram, YoungDiagram.cells μ = YoungDiagram.cells ν → μ = ν from
+      fun _ _ h => YoungDiagram.ext h),
+    (show ∀ (n : Nat) (shape : Shape n), count n shape = Nat.card (Std n shape) from
+      fun _ _ => rfl)⟩⟩
 ```
 
 Immediate internal dependencies: none.
@@ -1113,7 +2050,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibYoungDiagramOfRowLens (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/StandardYoungTableau.lean), [compilation evidence](evidence/StandardYoungTableau-compile.json).
+Files: [reviewed translation](translations/StandardYoungTableau.json), [proof](Proofs/StandardYoungTableau.lean), [compilation evidence](evidence/StandardYoungTableau-compile.json).
 
 ## DominanceOnPartitions: Dominance order on partitions
 
@@ -1141,8 +2078,109 @@ $\lambda\unrhd\mu$ nor $\mu\unrhd\lambda$ holds.
 
 ### Lean statement
 
+Translation source: portal. The plan selects the Alphabeta Math Library item “Dominance order on partitions”, lines 28–38 at 363e86f797eea4a7200d9ba311d75b4099d494e4. Lean uses zero-based Young diagram rows, so row indices below r give the first r parts. In the returned order, μ ≤ λ means that λ dominates μ. The owner’s all-size collapse statements use two actual covers in this fixed-size order. The local defect report documents the separate symmetric-ideal inference error in MO469530, the vanishing of its three-strand examples, and a Vandermonde display typo in a consulted reference. The report gives no correction to the dominance definition. https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/def-dominance-order-on-partitions.md#L28-L38 [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+def DominanceOnPartitions : ∀ n : Nat,
+    let Partition := {d : YoungDiagram // YoungDiagram.card d = n}
+    let prefixSum := fun (d : Partition) (r : Nat) =>
+      Finset.sum (Finset.range r) (YoungDiagram.rowLen d.val)
+    Sigma fun (order : PartialOrder Partition) =>
+      {incomparable : Partition → Partition → Prop //
+        (∀ lam mu : Partition,
+          @LE.le Partition order.toLE mu lam ↔
+            ∀ r : Nat, 1 ≤ r → prefixSum mu r ≤ prefixSum lam r) ∧
+        (∀ lam mu : Partition,
+          @LT.lt Partition order.toLT mu lam ↔
+            @LE.le Partition order.toLE mu lam ∧ lam ≠ mu) ∧
+        (∀ lam mu : Partition,
+          incomparable lam mu ↔
+            (¬ @LE.le Partition order.toLE mu lam) ∧
+            (¬ @LE.le Partition order.toLE lam mu)) ∧
+        (∀ d : Partition, ∀ i : Nat,
+          (YoungDiagram.rowLens d.val).length ≤ i → YoungDiagram.rowLen d.val i = 0) ∧
+        (∀ d : Partition, ∀ r : Nat,
+          (YoungDiagram.rowLens d.val).length ≤ r → prefixSum d r = n) } := by
+  intro n
+  let Partition := {d : YoungDiagram // YoungDiagram.card d = n}
+  let prefixSum := fun (d : Partition) (r : Nat) =>
+    Finset.sum (Finset.range r) (YoungDiagram.rowLen d.val)
+  have row_index_lt (d : Partition) (c : Nat × Nat) (hc : c ∈ d.val.cells) :
+      c.1 < (YoungDiagram.rowLens d.val).length := by
+    rw [YoungDiagram.length_rowLens, ← YoungDiagram.mem_iff_lt_colLen]
+    exact YoungDiagram.up_left_mem d.val (Nat.le_refl _) (Nat.zero_le _) hc
+  have padded (d : Partition) (i : Nat) (hi : (YoungDiagram.rowLens d.val).length ≤ i) :
+      YoungDiagram.rowLen d.val i = 0 := by
+    apply Nat.eq_zero_of_not_pos
+    intro h
+    have hc : (i, 0) ∈ d.val.cells := YoungDiagram.mem_iff_lt_rowLen.mpr h
+    exact Nat.not_lt_of_ge hi (row_index_lt d (i, 0) hc)
+  have full (d : Partition) (r : Nat) (hr : (YoungDiagram.rowLens d.val).length ≤ r) :
+      prefixSum d r = n := by
+    have rows : ∀ c ∈ d.val.cells, c.1 ∈ Finset.range r :=
+      fun c hc => Finset.mem_range.mpr (Nat.lt_of_lt_of_le (row_index_lt d c hc) hr)
+    have total := Finset.card_eq_sum_card_fiberwise rows
+    change d.val.cells.card =
+      Finset.sum (Finset.range r) (fun i => (YoungDiagram.row d.val i).card)
+      at total
+    simp only [← YoungDiagram.rowLen_eq_card] at total
+    exact total.symm.trans d.property
+  let precedes := fun (mu lam : Partition) =>
+    ∀ r : Fin (max (YoungDiagram.rowLens mu.val).length (YoungDiagram.rowLens lam.val).length + 1),
+      prefixSum mu r.val ≤ prefixSum lam r.val
+  have precedes_iff (mu lam : Partition) :
+      precedes mu lam ↔ ∀ r : Nat, 1 ≤ r → prefixSum mu r ≤ prefixSum lam r := by
+    constructor
+    · intro h r _
+      let stop := max (YoungDiagram.rowLens mu.val).length (YoungDiagram.rowLens lam.val).length
+      by_cases hr : r ≤ stop
+      · exact h ⟨r, Nat.lt_succ_of_le hr⟩
+      · have hs : stop ≤ r := Nat.le_of_lt (Nat.lt_of_not_ge hr)
+        rw [full mu r (Nat.le_trans (Nat.le_max_left _ _) hs),
+          full lam r (Nat.le_trans (Nat.le_max_right _ _) hs)]
+    · intro h r
+      by_cases hr : 1 ≤ r.val
+      · exact h r.val hr
+      · have hz : r.val = 0 := Nat.eq_zero_of_not_pos hr
+        simp [prefixSum, hz]
+  have antisymm (mu lam : Partition) (h₁ : precedes mu lam) (h₂ : precedes lam mu) :
+      mu = lam := by
+    have eq_prefix (r : Nat) : prefixSum mu r = prefixSum lam r := by
+      cases r with
+      | zero => simp [prefixSum]
+      | succ r =>
+        exact Nat.le_antisymm ((precedes_iff mu lam).mp h₁ _ (Nat.succ_pos _))
+          ((precedes_iff lam mu).mp h₂ _ (Nat.succ_pos _))
+    have eq_row (i : Nat) : YoungDiagram.rowLen mu.val i = YoungDiagram.rowLen lam.val i := by
+      have hs := eq_prefix (i + 1)
+      change Finset.sum (Finset.range (i + 1)) (YoungDiagram.rowLen mu.val) =
+        Finset.sum (Finset.range (i + 1)) (YoungDiagram.rowLen lam.val) at hs
+      rw [Finset.sum_range_succ, Finset.sum_range_succ] at hs
+      change prefixSum mu i + YoungDiagram.rowLen mu.val i =
+        prefixSum lam i + YoungDiagram.rowLen lam.val i at hs
+      rw [eq_prefix i] at hs
+      exact Nat.add_left_cancel hs
+    apply Subtype.ext
+    apply YoungDiagram.ext
+    apply Finset.ext
+    intro ⟨i, j⟩
+    rw [YoungDiagram.mem_cells, YoungDiagram.mem_cells,
+      YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_rowLen, eq_row i]
+  let order : PartialOrder Partition :=
+    { le := precedes
+      lt := fun mu lam => precedes mu lam ∧ lam ≠ mu
+      le_refl := fun d r => Nat.le_refl (prefixSum d r.val)
+      le_trans := fun a b c hab hbc => (precedes_iff a c).mpr fun r hr =>
+        Nat.le_trans ((precedes_iff a b).mp hab r hr) ((precedes_iff b c).mp hbc r hr)
+      lt_iff_le_not_ge := by
+        intro mu lam
+        constructor
+        · exact fun ⟨h, hne⟩ => ⟨h, fun h' => hne (antisymm lam mu h' h)⟩
+        · rintro ⟨h, hnot⟩
+          exact ⟨h, fun e => hnot (e ▸ h)⟩
+      le_antisymm := antisymm }
+  exact ⟨order, ⟨fun lam mu => (¬ precedes mu lam) ∧ (¬ precedes lam mu),
+    fun lam mu => precedes_iff mu lam, fun _ _ => Iff.rfl, fun _ _ => Iff.rfl, padded, full⟩⟩
 ```
 
 Immediate internal dependencies: none.
@@ -1151,7 +2189,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/DominanceOnPartitions.lean), [compilation evidence](evidence/DominanceOnPartitions-compile.json).
+Files: [reviewed translation](translations/DominanceOnPartitions.json), [proof](Proofs/DominanceOnPartitions.lean), [compilation evidence](evidence/DominanceOnPartitions-compile.json).
 
 ## TableauRowColumnStabilizers: Row and column stabilizers of a tableau
 
@@ -1193,8 +2231,222 @@ permuting the entries within each column.
 
 ### Lean statement
 
+Translation source: portal. The plan selects the portal definition because the item has no article statement. The source is the Alphabeta Math Library item def-row-and-column-stabilizers-of-a-tableau, lines 28–52 at 363e86f797eea4a7200d9ba311d75b4099d494e4. [Alphabeta item](https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/def-row-and-column-stabilizers-of-a-tableau.md#L28-L52)
+
+Portal row, column, and label number k are represented by k−1 in Lean. The row and column families are indexed individually, including when two rows or two columns have the same length. Subgroups of Equiv.Perm (Fin n) and the left permutation action use composition with the right factor acting first.
+
+The owner clarifies in input.request that MathOverflow 469530 leaves the idempotent formula unspecified and requires two separate conventions. These stabilizers supply the row sum and signed column sum in the normalized row-column convention. The seminormal convention uses the separate Jucys–Murphy construction.
+
+The defect report at input.defectReport matches the local copy. It identifies the symmetric-ideal inference error in MathOverflow 469530, confirms the vanishing of both sides of its three-strand examples, and records a Vandermonde display typo in a consulted reference. The selected stabilizer definition is unaffected. [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+def TableauRowColumnStabilizers : ∀ (n : Nat) (shape : { μ : YoungDiagram // YoungDiagram.card μ = n })
+  (t : StandardYoungTableau.1 n shape),
+  let d := Subtype.val shape
+  let Cell := { c : Nat × Nat // c ∈ YoungDiagram.cells d }
+  let e : Cell ≃ Fin n := t
+  let rowCell := fun (i : Fin (YoungDiagram.colLen d 0)) (j : Fin (YoungDiagram.rowLen d (Fin.val i))) =>
+    (⟨(Fin.val i, Fin.val j), (YoungDiagram.mem_cells _).2
+      (YoungDiagram.mem_iff_lt_rowLen.2 (Fin.isLt j))⟩ : Cell)
+  let colCell := fun (j : Fin (YoungDiagram.rowLen d 0)) (i : Fin (YoungDiagram.colLen d (Fin.val j))) =>
+    (⟨(Fin.val i, Fin.val j), (YoungDiagram.mem_cells _).2
+      (YoungDiagram.mem_iff_lt_colLen.2 (Fin.isLt i))⟩ : Cell)
+  let rowIndex := fun (c : Cell) =>
+    (⟨Prod.fst (Subtype.val c), YoungDiagram.mem_iff_lt_colLen.1
+      (YoungDiagram.up_left_mem d (Nat.le_refl _) (Nat.zero_le _)
+        ((YoungDiagram.mem_cells _).1 (Subtype.property c)))⟩ : Fin (YoungDiagram.colLen d 0))
+  let colIndex := fun (c : Cell) =>
+    (⟨Prod.snd (Subtype.val c), YoungDiagram.mem_iff_lt_rowLen.1
+      (YoungDiagram.up_left_mem d (Nat.zero_le _) (Nat.le_refl _)
+        ((YoungDiagram.mem_cells _).1 (Subtype.property c)))⟩ : Fin (YoungDiagram.rowLen d 0))
+  Σ A : Fin (YoungDiagram.colLen d 0) → Set (Fin n),
+  Σ B : Fin (YoungDiagram.rowLen d 0) → Set (Fin n),
+  Σ R : Subgroup (Equiv.Perm (Fin n)),
+  Σ C : Subgroup (Equiv.Perm (Fin n)),
+  Σ action : MulAction (Equiv.Perm (Fin n)) (Cell ≃ Fin n),
+  let relabel : Equiv.Perm (Fin n) → (Cell ≃ Fin n) :=
+    fun σ =>
+      letI : MulAction (Equiv.Perm (Fin n)) (Cell ≃ Fin n) := action
+      SMul.smul σ e
+  PLift (
+    (n = 0 →
+      YoungDiagram.colLen d 0 = 0 ∧ YoungDiagram.rowLen d 0 = 0 ∧
+      (∀ t' : StandardYoungTableau.1 n shape, t' = t) ∧
+      R = ⊤ ∧ C = ⊤ ∧ (∀ σ : Equiv.Perm (Fin n), σ = 1)) ∧
+    (1 ≤ n →
+      0 < YoungDiagram.colLen d 0 ∧ 0 < YoungDiagram.rowLen d 0 ∧
+      (∀ i, A i = Set.range (fun j => e (rowCell i j))) ∧
+      (∀ j, B j = Set.range (fun i => e (colCell j i))) ∧
+      (∀ i i', i ≠ i' → Disjoint (A i) (A i')) ∧
+      (∀ j j', j ≠ j' → Disjoint (B j) (B j')) ∧
+      (∀ a, ∃ i, a ∈ A i) ∧ (∀ a, ∃ j, a ∈ B j) ∧
+      (∀ i, Set.Nonempty (A i)) ∧ (∀ j, Set.Nonempty (B j))) ∧
+    (∀ σ : Equiv.Perm (Fin n),
+      σ ∈ R ↔ ∀ i, Set.image (fun a => σ a) (A i) = A i) ∧
+    (∀ σ : Equiv.Perm (Fin n),
+      σ ∈ C ↔ ∀ j, Set.image (fun a => σ a) (B j) = B j) ∧
+    (∀ (σ : Equiv.Perm (Fin n)) (c : Cell), (relabel σ) c = σ (e c)) ∧
+    (∀ σ : Equiv.Perm (Fin n),
+      σ ∈ R ↔ ∀ c : Cell, rowIndex (Equiv.symm e ((relabel σ) c)) = rowIndex c) ∧
+    (∀ σ : Equiv.Perm (Fin n),
+      σ ∈ C ↔ ∀ c : Cell, colIndex (Equiv.symm e ((relabel σ) c)) = colIndex c)) := fun n shape t =>
+  let d := Subtype.val shape
+  let Cell := { c : Nat × Nat // c ∈ YoungDiagram.cells d }
+  let e : Cell ≃ Fin n := t
+  let rowCell := fun (i : Fin (YoungDiagram.colLen d 0)) (j : Fin (YoungDiagram.rowLen d (Fin.val i))) =>
+    (⟨(Fin.val i, Fin.val j), (YoungDiagram.mem_cells _).2
+      (YoungDiagram.mem_iff_lt_rowLen.2 (Fin.isLt j))⟩ : Cell)
+  let colCell := fun (j : Fin (YoungDiagram.rowLen d 0)) (i : Fin (YoungDiagram.colLen d (Fin.val j))) =>
+    (⟨(Fin.val i, Fin.val j), (YoungDiagram.mem_cells _).2
+      (YoungDiagram.mem_iff_lt_colLen.2 (Fin.isLt i))⟩ : Cell)
+  let rowIndex := fun (c : Cell) =>
+    (⟨Prod.fst (Subtype.val c), YoungDiagram.mem_iff_lt_colLen.1
+      (YoungDiagram.up_left_mem d (Nat.le_refl _) (Nat.zero_le _)
+        ((YoungDiagram.mem_cells _).1 (Subtype.property c)))⟩ : Fin (YoungDiagram.colLen d 0))
+  let colIndex := fun (c : Cell) =>
+    (⟨Prod.snd (Subtype.val c), YoungDiagram.mem_iff_lt_rowLen.1
+      (YoungDiagram.up_left_mem d (Nat.zero_le _) (Nat.le_refl _)
+        ((YoungDiagram.mem_cells _).1 (Subtype.property c)))⟩ : Fin (YoungDiagram.rowLen d 0))
+  let fiber := fun {ι : Type} (f : Fin n → ι) (i : ι) => ({ a | f a = i } : Set (Fin n))
+  let stabilizer := fun {ι : Type} (f : Fin n → ι) =>
+    ({ carrier := { σ | ∀ a, f (σ a) = f a }
+       one_mem' := fun _ => rfl
+       mul_mem' := fun {σ τ} hσ hτ a => Eq.trans (hσ (τ a)) (hτ a)
+       inv_mem' := fun {σ} hσ a =>
+         Eq.trans (Eq.symm (hσ (Equiv.symm σ a))) (congrArg f (Equiv.apply_symm_apply σ a)) } :
+      Subgroup (Equiv.Perm (Fin n)))
+  let rowOf := fun a : Fin n => rowIndex (Equiv.symm e a)
+  let colOf := fun a : Fin n => colIndex (Equiv.symm e a)
+  let A := fiber rowOf
+  let B := fiber colOf
+  let R := stabilizer rowOf
+  let C := stabilizer colOf
+  let action : MulAction (Equiv.Perm (Fin n)) (Cell ≃ Fin n) :=
+    { smul := fun σ u => Equiv.trans u σ
+      one_smul := fun u => Equiv.ext fun _ => rfl
+      mul_smul := fun σ τ u => Equiv.ext fun _ => rfl }
+  let relabel : Equiv.Perm (Fin n) → (Cell ≃ Fin n) :=
+    fun σ =>
+      letI : MulAction (Equiv.Perm (Fin n)) (Cell ≃ Fin n) := action
+      SMul.smul σ e
+  have fiberDisjoint {ι : Type} (f : Fin n → ι) (i j : ι) (h : i ≠ j) :
+      Disjoint (fiber f i) (fiber f j) :=
+    Set.disjoint_left.2 (fun _ hi hj => h (Eq.trans (Eq.symm hi) hj))
+  have preservesImages {ι : Type} (f : Fin n → ι) (σ : Equiv.Perm (Fin n)) :
+      σ ∈ stabilizer f ↔ ∀ i, Set.image (fun a => σ a) (fiber f i) = fiber f i := by
+    change (∀ a, f (σ a) = f a) ↔ _
+    constructor
+    · intro h i
+      apply Set.Subset.antisymm
+      · rintro _ ⟨a, ha, rfl⟩
+        exact Eq.trans (h a) ha
+      · intro a ha
+        refine ⟨Equiv.symm σ a, ?_, Equiv.apply_symm_apply σ a⟩
+        exact Eq.trans (Eq.symm (h (Equiv.symm σ a)))
+          (Eq.trans (congrArg f (Equiv.apply_symm_apply σ a)) ha)
+    · intro h a
+      have ha : σ a ∈ Set.image (fun b => σ b) (fiber f (f a)) :=
+        Set.mem_image_of_mem _ rfl
+      rw [h (f a)] at ha
+      exact ha
+  have stabilizerRelabel {ι : Type} (coord : Cell → ι) (σ : Equiv.Perm (Fin n)) :
+      σ ∈ stabilizer (fun a => coord (Equiv.symm e a)) ↔
+        ∀ c : Cell, coord (Equiv.symm e ((relabel σ) c)) = coord c := by
+    change (∀ a, coord (Equiv.symm e (σ a)) = coord (Equiv.symm e a)) ↔
+      (∀ c : Cell, coord (Equiv.symm e (σ (e c))) = coord c)
+    constructor
+    · intro h c
+      simpa only [Equiv.symm_apply_apply] using h (e c)
+    · intro h a
+      simpa only [Equiv.apply_symm_apply] using h (Equiv.symm e a)
+  have rowFormula (i : Fin (YoungDiagram.colLen d 0)) :
+      A i = Set.range (fun j => e (rowCell i j)) := by
+    apply Set.ext
+    intro a
+    change rowIndex (Equiv.symm e a) = i ↔ ∃ j, e (rowCell i j) = a
+    constructor
+    · intro ha
+      let c := Equiv.symm e a
+      have hi : Prod.fst (Subtype.val c) = Fin.val i := congrArg Fin.val ha
+      have hj : Prod.snd (Subtype.val c) < YoungDiagram.rowLen d (Fin.val i) := by
+        rw [← hi]
+        exact YoungDiagram.mem_iff_lt_rowLen.1 ((YoungDiagram.mem_cells _).1 (Subtype.property c))
+      let j : Fin (YoungDiagram.rowLen d (Fin.val i)) := ⟨Prod.snd (Subtype.val c), hj⟩
+      have hc : rowCell i j = c := Subtype.ext (Prod.ext (Eq.symm hi) rfl)
+      exact ⟨j, Eq.trans (congrArg (fun x => e x) hc) (Equiv.apply_symm_apply e a)⟩
+    · rintro ⟨j, rfl⟩
+      rw [Equiv.symm_apply_apply]
+  have colFormula (j : Fin (YoungDiagram.rowLen d 0)) :
+      B j = Set.range (fun i => e (colCell j i)) := by
+    apply Set.ext
+    intro a
+    change colIndex (Equiv.symm e a) = j ↔ ∃ i, e (colCell j i) = a
+    constructor
+    · intro ha
+      let c := Equiv.symm e a
+      have hj : Prod.snd (Subtype.val c) = Fin.val j := congrArg Fin.val ha
+      have hi : Prod.fst (Subtype.val c) < YoungDiagram.colLen d (Fin.val j) := by
+        rw [← hj]
+        exact YoungDiagram.mem_iff_lt_colLen.1 ((YoungDiagram.mem_cells _).1 (Subtype.property c))
+      let i : Fin (YoungDiagram.colLen d (Fin.val j)) := ⟨Prod.fst (Subtype.val c), hi⟩
+      have hc : colCell j i = c := Subtype.ext (Prod.ext rfl (Eq.symm hj))
+      exact ⟨i, Eq.trans (congrArg (fun x => e x) hc) (Equiv.apply_symm_apply e a)⟩
+    · rintro ⟨i, rfl⟩
+      rw [Equiv.symm_apply_apply]
+  have rowNonempty (i : Fin (YoungDiagram.colLen d 0)) : Set.Nonempty (A i) := by
+    let c : Cell := ⟨(Fin.val i, 0), (YoungDiagram.mem_cells _).2
+      (YoungDiagram.mem_iff_lt_colLen.2 (Fin.isLt i))⟩
+    refine ⟨e c, ?_⟩
+    change rowIndex (Equiv.symm e (e c)) = i
+    rw [Equiv.symm_apply_apply]
+  have colNonempty (j : Fin (YoungDiagram.rowLen d 0)) : Set.Nonempty (B j) := by
+    let c : Cell := ⟨(0, Fin.val j), (YoungDiagram.mem_cells _).2
+      (YoungDiagram.mem_iff_lt_rowLen.2 (Fin.isLt j))⟩
+    refine ⟨e c, ?_⟩
+    change colIndex (Equiv.symm e (e c)) = j
+    rw [Equiv.symm_apply_apply]
+  ⟨A, B, R, C, action, PLift.up ⟨
+    (show n = 0 →
+      YoungDiagram.colLen d 0 = 0 ∧ YoungDiagram.rowLen d 0 = 0 ∧
+      (∀ t' : StandardYoungTableau.1 n shape, t' = t) ∧
+      R = ⊤ ∧ C = ⊤ ∧ (∀ σ : Equiv.Perm (Fin n), σ = 1) from by
+      intro hn
+      have noLabel (a : Fin n) : False := Fin.elim0 (Fin.cast hn a)
+      have noCell (c : Cell) : False := noLabel (e c)
+      have noRows : YoungDiagram.colLen d 0 = 0 :=
+        Nat.eq_zero_of_not_pos fun h => noCell
+          ⟨(0, 0), (YoungDiagram.mem_cells _).2 (YoungDiagram.mem_iff_lt_colLen.2 h)⟩
+      have noCols : YoungDiagram.rowLen d 0 = 0 :=
+        Nat.eq_zero_of_not_pos fun h => noCell
+          ⟨(0, 0), (YoungDiagram.mem_cells _).2 (YoungDiagram.mem_iff_lt_rowLen.2 h)⟩
+      exact ⟨noRows, noCols,
+        fun _ => Equiv.ext fun c => False.elim (noCell c),
+        (Subgroup.eq_top_iff' R).2 (fun _ a => False.elim (noLabel a)),
+        (Subgroup.eq_top_iff' C).2 (fun _ a => False.elim (noLabel a)),
+        fun _ => Equiv.ext fun a => False.elim (noLabel a)⟩),
+    (show 1 ≤ n →
+      0 < YoungDiagram.colLen d 0 ∧ 0 < YoungDiagram.rowLen d 0 ∧
+      (∀ i, A i = Set.range (fun j => e (rowCell i j))) ∧
+      (∀ j, B j = Set.range (fun i => e (colCell j i))) ∧
+      (∀ i i', i ≠ i' → Disjoint (A i) (A i')) ∧
+      (∀ j j', j ≠ j' → Disjoint (B j) (B j')) ∧
+      (∀ a, ∃ i, a ∈ A i) ∧ (∀ a, ∃ j, a ∈ B j) ∧
+      (∀ i, Set.Nonempty (A i)) ∧ (∀ j, Set.Nonempty (B j)) from by
+      intro hn
+      let c := Equiv.symm e ⟨0, hn⟩
+      exact ⟨Nat.lt_of_le_of_lt (Nat.zero_le _) (Fin.isLt (rowIndex c)),
+        Nat.lt_of_le_of_lt (Nat.zero_le _) (Fin.isLt (colIndex c)),
+        rowFormula, colFormula, fiberDisjoint rowOf, fiberDisjoint colOf,
+        fun a => ⟨rowOf a, rfl⟩, fun a => ⟨colOf a, rfl⟩, rowNonempty, colNonempty⟩),
+    (show ∀ σ : Equiv.Perm (Fin n),
+      σ ∈ R ↔ ∀ i, Set.image (fun a => σ a) (A i) = A i from preservesImages rowOf),
+    (show ∀ σ : Equiv.Perm (Fin n),
+      σ ∈ C ↔ ∀ j, Set.image (fun a => σ a) (B j) = B j from preservesImages colOf),
+    (show ∀ (σ : Equiv.Perm (Fin n)) (c : Cell), (relabel σ) c = σ (e c) from fun _ _ => rfl),
+    (show ∀ σ : Equiv.Perm (Fin n),
+      σ ∈ R ↔ ∀ c : Cell, rowIndex (Equiv.symm e ((relabel σ) c)) = rowIndex c from stabilizerRelabel rowIndex),
+    (show ∀ σ : Equiv.Perm (Fin n),
+      σ ∈ C ↔ ∀ c : Cell, colIndex (Equiv.symm e ((relabel σ) c)) = colIndex c from stabilizerRelabel colIndex)⟩⟩
 ```
 
 Immediate internal dependencies: StandardYoungTableau.
@@ -1203,7 +2455,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibPermutationSign (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/TableauRowColumnStabilizers.lean), [compilation evidence](evidence/TableauRowColumnStabilizers-compile.json).
+Files: [reviewed translation](translations/TableauRowColumnStabilizers.json), [proof](Proofs/TableauRowColumnStabilizers.lean), [compilation evidence](evidence/TableauRowColumnStabilizers-compile.json).
 
 ## SeminormalTableauProjector: The recursive Jucys–Murphy tableau projector
 
@@ -1224,8 +2476,46 @@ $$P_T:=P_{T\downarrow[n-1]}\prod_{\substack{c\in A(\mu)\\ c\ne c_T(n)}}\frac{X_n
 
 ### Lean statement
 
+Translation source: portal. The plan selects the recursive definition in the pinned portal item because this endpoint has no article statement. The source label k is represented by k−1 in Fin n. The recursion restricts the inverse labeling to the first n−1 labels, includes the smaller group algebra by fixing the last label, and multiplies the factors in increasing order of content. The owner clarifies that MathOverflow 469530 leaves the choice of idempotents open and prescribes separate seminormal and normalized row-column conventions. The defect report matches its local copy. It records an invalid symmetric-ideal inference in the MathOverflow question, confirms that both sides of the three-strand examples vanish, and identifies a Vandermonde display typo in a consulted reference. These findings concern other results. [Alphabeta Math Library, “Primitive tableau idempotents by Jucys-Murphy interpolation”, Statement, recursive definition only, lines 39–42 at 363e86f797eea4a7200d9ba311d75b4099d494e4.](https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/thm-primitive-tableau-idempotents-by-jucys-murphy-interpolation.md#L39-L42) [Defect report.](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+def SeminormalTableauProjector : ∀ (n : Nat), 0 < n →
+  ∀ (shape : { μ : YoungDiagram // YoungDiagram.card μ = n }),
+    { t : StandardYoungTableau.1 n shape // StandardYoungTableau.2.1 n shape t } →
+      MonoidAlgebra Complex (Equiv.Perm (Fin n)) := let Cell := Nat × Nat
+let GroupAlgebra := fun n : Nat => MonoidAlgebra Complex (Equiv.Perm (Fin n))
+let content := fun cell : Cell => (Int.ofNat cell.2) - (Int.ofNat cell.1)
+let addableContents := fun cells : Finset Cell =>
+  let candidates :=
+    insert (0, 0) (Finset.image (fun cell : Cell => (cell.1, Nat.succ cell.2)) cells ∪
+      Finset.image (fun cell : Cell => (Nat.succ cell.1, cell.2)) cells)
+  Finset.image content (Finset.filter (fun cell : Cell =>
+    cell ∉ cells ∧
+      (cell.1 = 0 ∨ (cell.1 - 1, cell.2) ∈ cells) ∧
+      (cell.2 = 0 ∨ (cell.1, cell.2 - 1) ∈ cells)) candidates)
+let projector : (k : Nat) → (Fin (k + 1) → Cell) → GroupAlgebra (k + 1) :=
+  Nat.rec (motive := fun k => (Fin (k + 1) → Cell) → GroupAlgebra (k + 1))
+    (fun _ => 1)
+    (fun k previous cellAt =>
+      let prefixCellAt := fun i : Fin (k + 1) => cellAt (Fin.castSucc i)
+      let prefixShape := Finset.image prefixCellAt Finset.univ
+      let lastLabel := Fin.last (k + 1)
+      let lastContent := content (cellAt lastLabel)
+      let otherContents := Finset.filter (fun c => c ≠ lastContent) (addableContents prefixShape)
+      let jucysMurphy : GroupAlgebra (k + 2) :=
+        Finset.sum Finset.univ (fun i : Fin (k + 1) =>
+          MonoidAlgebra.single (Equiv.swap (Fin.castSucc i) lastLabel) (1 : Complex))
+      let factor := fun c : Int =>
+        ((Int.cast (lastContent - c) : Complex)⁻¹) •
+          (jucysMurphy - algebraMap Complex (GroupAlgebra (k + 2)) (Int.cast c))
+      let embed := Equiv.Perm.viaEmbeddingHom (Fin.castSuccEmb (n := k + 1))
+      MonoidAlgebra.mapDomainAlgHom Complex Complex embed (previous prefixCellAt) *
+        List.prod (List.map factor (Finset.sort otherContents (fun a b => a ≤ b))))
+fun n =>
+  match n with
+  | 0 => fun positive => False.elim (Nat.lt_irrefl 0 positive)
+  | Nat.succ k => fun _ _ t =>
+      projector k (fun i => Subtype.val (Equiv.symm (Subtype.val t) i))
 ```
 
 Immediate internal dependencies: StandardYoungTableau.
@@ -1234,7 +2524,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/SeminormalTableauProjector.lean), [compilation evidence](evidence/SeminormalTableauProjector-compile.json).
+Files: [reviewed translation](translations/SeminormalTableauProjector.json), [proof](Proofs/SeminormalTableauProjector.lean), [compilation evidence](evidence/SeminormalTableauProjector-compile.json).
 
 ## DegenerateAffineHeckePBW: Ordered monomials form a basis of the degenerate affine Hecke algebra
 
@@ -1262,8 +2552,38 @@ isomorphism is assumed. For $d=0$ the basis is the singleton empty monomial.
 
 ### Lean statement
 
+Translation source: portal. The plan supplies this endpoint from item.portal. The basis is indexed by exponent functions and permutations. List.prod on List.ofFn multiplies the dot powers in increasing index order, and the permutation homomorphism sends each adjacent transposition to its quotient generator. At d = 0 both index factors are singletons and the indexed basis element is 1. The portal quantifies over every field and uses the relation s_i x_(i+1) − x_i s_i = 1 prescribed in the owner’s request. Lean checked the statement and its definitional specialization at Complex to the quotient and generator map of DegenerateAffineHeckeAlgebra. The defect report identifies a separate MathOverflow inference from symmetric-polynomial vanishing to vanishing of polynomial multiples. [Alphabeta Math Library, “Degenerate affine Hecke ordered monomials form a basis”, Statement, lines 29–39 at 363e86f797eea4a7200d9ba311d75b4099d494e4.](https://github.com/Alphabeta-Math/alphabetamath/blob/363e86f797eea4a7200d9ba311d75b4099d494e4/items/lem-degenerate-affine-hecke-ordered-monomials-form-a-basis.md#L29-L39) [Project defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md) [Defect report](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem DegenerateAffineHeckePBW : ∀ (K : Type*) [Field K] (d : Nat),
+  let G := Sum (Fin d) (Fin (d - 1))
+  let A := FreeAlgebra K G
+  let x : Fin d → A := fun i => FreeAlgebra.ι K (Sum.inl i : G)
+  let s : Fin (d - 1) → A := fun i => FreeAlgebra.ι K (Sum.inr i : G)
+  let lo : Fin (d - 1) → Fin d :=
+    fun i => ⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le d 1)⟩
+  let hi : Fin (d - 1) → Fin d :=
+    fun i => ⟨i.val + 1, Nat.add_lt_of_lt_sub i.isLt⟩
+  let relators : Set A :=
+    {r |
+      (∃ i j : Fin d, r = x i * x j - x j * x i) ∨
+      (∃ i : Fin (d - 1), r = s i ^ 2 - 1) ∨
+      (∃ i j : Fin (d - 1), j.val = i.val + 1 ∧
+        r = s i * s j * s i - s j * s i * s j) ∨
+      (∃ i j : Fin (d - 1), (i.val + 1 < j.val ∨ j.val + 1 < i.val) ∧
+        r = s i * s j - s j * s i) ∨
+      (∃ (i : Fin (d - 1)) (j : Fin d), j ≠ lo i ∧ j ≠ hi i ∧
+        r = s i * x j - x j * s i) ∨
+      (∃ i : Fin (d - 1), r = s i * x (hi i) - x (lo i) * s i - 1) ∨
+      (∃ i : Fin (d - 1), r = x (hi i) * s i - s i * x (lo i) - 1)}
+  let I := TwoSidedIdeal.span relators
+  let H := RingCon.Quotient (TwoSidedIdeal.ringCon I)
+  let q := RingCon.mkₐ K (TwoSidedIdeal.ringCon I)
+  ∃ groupImage : MonoidHom (Equiv.Perm (Fin d)) H,
+    (∀ i : Fin (d - 1), groupImage (Equiv.swap (lo i) (hi i)) = q (s i)) ∧
+    ∃ b : Module.Basis ((Fin d → Nat) × Equiv.Perm (Fin d)) K H,
+      ∀ (a : Fin d → Nat) (w : Equiv.Perm (Fin d)),
+        b (a, w) = List.prod (List.ofFn (fun i => q (x i) ^ a i)) * groupImage w
 ```
 
 Immediate internal dependencies: DegenerateAffineHeckeAlgebra.
@@ -1272,4 +2592,4 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibFreeAlgebraLift, MathlibRingQuotLift, MathlibPolynomialRenameEquiv, MathlibFractionRingMap, MathlibSkewMonoidSingleMul (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/DegenerateAffineHeckePBW.lean), [compilation evidence](evidence/DegenerateAffineHeckePBW-compile.json).
+Files: [reviewed translation](translations/DegenerateAffineHeckePBW.json), [proof](Proofs/DegenerateAffineHeckePBW.lean), [compilation evidence](evidence/DegenerateAffineHeckePBW-compile.json).

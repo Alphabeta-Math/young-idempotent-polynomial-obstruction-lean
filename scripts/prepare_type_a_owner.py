@@ -37,7 +37,7 @@ identity = hashlib.sha256(str(ROOT).encode()).hexdigest()[:16]
 lock = runtime / f'leanworkflow-{identity}.compile.lock'
 with lock.open('a') as handle:
     fcntl.flock(handle, fcntl.LOCK_EX)
-    run = subprocess.run(['lake', 'env', 'lean', '-j1', str(OUT / 'Audit.lean')],
+    run = subprocess.run(['lake', 'env', 'lean', '-j1', str(OUT / 'ConsumerImports.lean')],
                          cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 (OUT / 'ReplayAudit.log').write_text(run.stdout)
 if run.returncode:

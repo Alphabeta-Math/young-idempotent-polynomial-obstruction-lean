@@ -272,5 +272,23 @@
     "note": "Both old/current compiled ilean directImports give the same closure. Same Lean4.36rc2 core boundary. Combined with original checked owner proof and fresh import/Std3 audit, no source rebuild is needed; local relator-word endpoint bridge still required.",
     "input_manifest": "evidence/type-a-owner-reuse/binding-input-manifest.json",
     "core_boundary": "205 same physical toolchain modules with matching public artifact hashes"
+  },
+  "consumer_import_audit": {
+    "source": "evidence/type-a-owner-reuse/ConsumerImports.lean",
+    "log": "evidence/type-a-owner-reuse/consumer-import.log",
+    "source_sha256": "43b817fb760cad417a8db43145b67ae868d0da67811588cd656d0df866bbf929",
+    "log_sha256": "6dc6007411950e015c61ad859eae3efd5777a2d2a38aa21b92f0175f6fc90908",
+    "exit_code": 0,
+    "imports": [
+      "Mathlib",
+      "TauCeti.GroupTheory.Perm.Coxeter"
+    ],
+    "checked_at_utc": "2026-12-02T13:54:31.713365+00:00",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "note": "Exact default consumer import context; no source rebuild and no new endpoint proof."
   }
 }
