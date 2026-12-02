@@ -1,0 +1,34 @@
+{
+  "source_sha256": "e4761b97042ff452df2a23389efb58b2ea13b5d710e0a474f723b33e08dddf88",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/Proofs/ThreeStrandExamplesVanish.olean",
+      "Proofs/ThreeStrandExamplesVanish.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/ThreeStrandExamplesVanish-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'ThreeStrandExamplesVanish' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "650f1b541f90205d3945c2297976ad753db104865f15b8b68ad6d03bdb2dc324",
+  "olean_sha256": "e6076a351e573f5df28765e7484fc4e852e9a9770369cb0988397db082bc1210"
+}

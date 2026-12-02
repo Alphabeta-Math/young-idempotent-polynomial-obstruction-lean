@@ -1,0 +1,34 @@
+{
+  "source_sha256": "6c88908942d37e73ed1a8d5e91ff131c32a2b6d55a0a05cb854312254d91ac53",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/Proofs/RowColumnSeparatingCertificate.olean",
+      "Proofs/RowColumnSeparatingCertificate.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/RowColumnSeparatingCertificate-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'RowColumnSeparatingCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "650f1b541f90205d3945c2297976ad753db104865f15b8b68ad6d03bdb2dc324",
+  "olean_sha256": "4a73359ff1d7cd193fd577339d0d4c46727745fb02c08d62f76caac3755533ef"
+}

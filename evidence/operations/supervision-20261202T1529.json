@@ -1,0 +1,8 @@
+{
+  "inspected_at": "2026-12-02T15:29:19.070753+00:00",
+  "registered": 15,
+  "item": "PolynomialCollapseOverTheCentre",
+  "worker": "/tmp/lean-agent-bm4CDX",
+  "observed": "Active source edits and compiler iterations through final5.log, one local Polynomial coefficient-ring elaboration mismatch at line 363. No reported mathematical or external dependency blocker. Author remains active; no interruption or route change required. Seminormal main returned; receipt pending at inspection.",
+  "action": "Continue native controller and supervised compilation; do not grant credit from worker return alone."
+}

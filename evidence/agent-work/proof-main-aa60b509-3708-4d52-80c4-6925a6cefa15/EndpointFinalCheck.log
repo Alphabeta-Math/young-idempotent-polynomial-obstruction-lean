@@ -1,0 +1,7 @@
+EndpointFinalCheck.lean:469:93: error: unsolved goals
+A B : ColumnMatrix
+i j k : Fin 24
+a✝ : k ∈ Finset.univ
+⊢ combination (fun l => if i = l then 1 else 0) (A k) * ↑(combination (fun l => if k = l then 1 else 0) (B j)) =
+    combination (fun l => if i = l then 1 else 0) (A k) * combination (fun l => if k = l then 1 else 0) (B j)
+'RowColumnSeparatingCertificate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

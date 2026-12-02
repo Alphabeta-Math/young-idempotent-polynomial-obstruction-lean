@@ -1,0 +1,97 @@
+ArithmeticStaged.lean:25:82: error: Type mismatch
+  rfl
+has type
+  ?m.17 = ?m.17
+but is expected to have type
+  coefficients xs k = combination (fun l => if k = l then 1 else 0) xs
+ArithmeticStaged.lean:83:2: error: 'change' tactic failed, pattern
+  combination (fun l => if i = l then 1 else 0)
+      (List.flatMap
+        (fun x =>
+          match x with
+          | (l, c) => colScale c (A l))
+        (B j)) =
+    ?m.48
+is not definitionally equal to target
+  matrix (cmul A B) i j = (matrix A * matrix B) i j
+ArithmeticStaged.lean:90:2: error: Type mismatch
+  combination_append ?m.18 ?m.19 ?m.20
+has type
+  combination ?m.18 (?m.19 ++ ?m.20) = combination ?m.18 ?m.19 + combination ?m.18 ?m.20
+but is expected to have type
+  matrix (cadd A B) i j = (matrix A + matrix B) i j
+ArithmeticStaged.lean:94:2: error: 'change' tactic failed, pattern
+  combination ?m.17 (colScale (-1) (A j)) = -combination ?m.24 (A j)
+is not definitionally equal to target
+  matrix (cneg A) i j = (-matrix A) i j
+ArithmeticStaged.lean:162:2: error: Tactic `rfl` failed: The left-hand side
+  combination (fun k => combination v ((A *ᶜ B) k)) xs
+is not definitionally equal to the right-hand side
+  combination (fun k => combination (fun k => combination v (A k)) (B k)) xs
+
+v : Fin 24 → ℤ
+A B : ColumnMatrix
+xs : Column
+⊢ combination (fun k => combination v ((A *ᶜ B) k)) xs =
+    combination (fun k => combination (fun k => combination v (A k)) (B k)) xs
+ArithmeticStaged.lean:166:2: error: Type mismatch
+  combination_mul ?m.11 ?m.12 ?m.13
+has type
+  combination ?m.11
+      (List.flatMap
+        (fun x =>
+          match x with
+          | (k, c) => colScale c (?m.12 k))
+        ?m.13) =
+    combination (fun k => combination ?m.11 (?m.12 k)) ?m.13
+but is expected to have type
+  coefficients ((A *ᶜ B) k) i = combination (fun l => coefficients (A l) i) (B k)
+ArithmeticStaged.lean:228:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ArithmeticStaged.lean:228:4: error: Type mismatch: After simplification, term
+  checked k
+ has type
+  @Eq ℤ (coefficients (tNumerator k) 0)
+    (if h : 20 ≤ ↑k then (if outIndex 0 = 0 then ![2, -1, 1, -1] else ![4, -2, 4, -5]) ⟨↑k - 20, ⋯⟩ else 0)
+but is expected to have type
+  @Eq ℤ (coefficients (tNumerator k) 0)
+    (if h : 20 ≤ ↑k then (if True then ![2, -1, 1, -1] else ![4, -2, 4, -5]) ⟨↑k - 20, ⋯⟩ else 0)
+ArithmeticStaged.lean:231:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+ArithmeticStaged.lean:231:4: error: Type mismatch: After simplification, term
+  checked k
+ has type
+  @Eq ℤ (coefficients (tNumerator k) 1)
+    (if h : 20 ≤ ↑k then (if outIndex 3 = 0 then ![2, -1, 1, -1] else ![4, -2, 4, -5]) ⟨↑k - 20, ⋯⟩ else 0)
+but is expected to have type
+  @Eq ℤ (coefficients (tNumerator k) 1) (if h : 20 ≤ ↑k then ![4, -2, 4, -5] ⟨↑k - 20, ⋯⟩ else 0)
+ArithmeticStaged.lean:267:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  combination ?m.38 (act sRight (act (zC 0) (rInput j)))
+in the target expression
+  combination
+      (fun k =>
+        combination
+          (fun k => combination (fun k => combination (tOutput j) (zC 0 k)) ((sLeft *ᶜ sNext *ᶜ sPrev *ᶜ sRight) k))
+          (zC 0 k))
+      (rInput j) =
+    combination (fun k => combination (tOutput j) (zC 0 k)) (mid4 j)
+
+j : Fin 5
+⊢ combination
+      (fun k =>
+        combination
+          (fun k => combination (fun k => combination (tOutput j) (zC 0 k)) ((sLeft *ᶜ sNext *ᶜ sPrev *ᶜ sRight) k))
+          (zC 0 k))
+      (rInput j) =
+    combination (fun k => combination (tOutput j) (zC 0 k)) (mid4 j)
+ArithmeticStaged.lean:265:29: warning: This simp argument is unused:
+  combine_act_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sNumerator]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

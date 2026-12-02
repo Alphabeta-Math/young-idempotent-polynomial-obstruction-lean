@@ -1,0 +1,113 @@
+{
+  "scope": "Target source and incidental consulted-literature findings retained from scouting; not new problem resolutions.",
+  "records": [
+    {
+      "id": "mo469530-symmetric-ideal",
+      "literature_error": {
+        "source": "https://mathoverflow.net/questions/469530",
+        "locator": "Some further observations paragraph",
+        "claim": "From eT f eS=0 for symmetric f, arbitrary dot polynomials may be reduced modulo the positive symmetric ideal.",
+        "evidence": "For the source n3 column/hook chain, the top PBW identity coefficient of e_column*x1*e_hook is (x1-2*x2+x3)/18. Multiplying by the nonzero symmetric x1+x2+x3 stays nonzero, although their product with x1 belongs to the proposed ideal. Exact source/coefficient evidence: evidence/target-selection/source-review/symmetric-ideal-leading-certificate.json.",
+        "status": "confirmed",
+        "correction": "Retain central coefficients in a finite basis over the symmetric centre, or explicitly specialize the centre in an actual representation."
+      },
+      "disposition": "The counterexample uses a genuine central-zero representation; it does not rely on the invalid full-algebra quotient inference."
+    },
+    {
+      "id": "lascoux-vandermonde-range",
+      "literature_error": {
+        "source": "https://arxiv.org/pdf/1011.5815v1",
+        "locator": "PDF p1, Vandermonde definition",
+        "claim": "The displayed Vandermonde product has index range 1<=i<=j<=m.",
+        "evidence": "For m>=1, a diagonal factor x_i-x_i makes the printed product zero; the usual one-variable Vandermonde is the empty product1. The inspected page/source review is recorded in evidence/target-selection/source-review/scope-and-status-review.md.",
+        "status": "confirmed",
+        "correction": "Use i<j in the product."
+      },
+      "disposition": "Local display typo only; no claim against the intended idempotent theorem."
+    },
+    {
+      "id": "mo471913-conjugation-average",
+      "literature_error": {
+        "source": "https://mathoverflow.net/questions/471913#comment1234422_471913",
+        "locator": "Comment1234422, read with the question definition P=(1/6)sum of conjugates for n3",
+        "claim": "For shape(2,1), the displayed conjugation average is 6+4t+3c, with t,c the full transposition/three-cycle class sums.",
+        "evidence": "The initial group-algebra element (1+r)(1+s), r,s distinct transpositions, has identity coefficient1. Averaging conjugates preserves it; the printed expression has identity coefficient6.",
+        "status": "confirmed",
+        "correction": "The normalized average is 1+(2/3)t+(1/2)c; the printed expression is the unnormalized sum."
+      },
+      "disposition": "This scalar correction preserves proportionality comparisons with the specified module character; the target already has prior solutions."
+    },
+    {
+      "id": "mo242373-hook-normalization",
+      "literature_error": {
+        "source": "https://mathoverflow.net/a/242498",
+        "locator": "Hook-shape EDIT, sentence calling h_lambda*c_lambda(t) idempotents",
+        "claim": "The hook-product multiple h*c of an unnormalized Young symmetrizer is idempotent.",
+        "evidence": "For the hook shape(2), h=2 and c=1+(12), with c^2=2c. Then (2c)^2=8c, not2c.",
+        "status": "confirmed",
+        "correction": "Normalize by c/h when c^2=h*c."
+      },
+      "disposition": "A reciprocal-normalization typo; the answer\u2019s substantive counterexample is not a newly unresolved problem."
+    },
+    {
+      "id": "mo364633-degenerate-rectangle",
+      "literature_error": {
+        "source": "https://mathoverflow.net/questions/364633",
+        "locator": "Question, sentence saying c_prime squared is never alpha*c_prime for the stated rectangular setup",
+        "claim": "No rectangle in the stated setup yields a quasi-idempotent c_prime.",
+        "evidence": "For a one-row rectangle with two boxes, the column group is trivial and c_prime=1+(12); its square is2*c_prime. One-column rectangles give the analogous example.",
+        "status": "confirmed",
+        "correction": "Exclude one-row and one-column rectangles when asserting this failure."
+      },
+      "disposition": "Incidental omitted boundary cases; this does not settle the full trace computation, which already has prior proof work."
+    },
+    {
+      "id": "cho-huh-nam-subdiagonal",
+      "literature_error": {
+        "source": "https://arxiv.org/pdf/1907.09722v1",
+        "locator": "Printed p5, Eq(3), matrix A(alpha)",
+        "claim": "The q0 branch is printed under j-i=1, overlapping the i<=j branch and leaving the immediate subdiagonal zero.",
+        "evidence": "At alpha=(1,1), the printed triangular determinant is q1^2. The same page\u2019s ribbon formula is q1^2-q2. In one variable q1=2x,q2=2x^2, giving4x^2 versus2x^2. The original-page check is recorded in evidence/target-selection/screening-notes/arxiv-source-errors.md.",
+        "status": "confirmed",
+        "correction": "The subdiagonal branch should be i-j=1."
+      },
+      "disposition": "Local display typo in arXivv1. The journal matrix was not inspected; no claim is made about that edition or the positivity conjectures."
+    },
+    {
+      "id": "mo354728-twist-action",
+      "literature_error": {
+        "source": "https://mathoverflow.net/questions/354728#comment890447_354728",
+        "locator": "Comment890447, twisting formula D_g(k)=D(g^-1*k*g)",
+        "claim": "The displayed twisting is a right action and the conjugated inertia group should be g^-1*H*g.",
+        "evidence": "Composition gives (D_g)_h=D_(h*g), so g acting by D->D_g is a left action and its stabilizer is g*H*g^-1. For K the normal Klein4 in S4, choose a nontrivial character with kernel{1,(12)(34)}. Its inertia H has order8. At g=(123), actual inertia centralizes (14)(23), while the inverse-conjugate candidate centralizes (13)(24); h=(23) separates them.",
+        "status": "confirmed",
+        "correction": "Use the left action and g*H*g^-1, as in the original question."
+      },
+      "disposition": "Error is in the comment, not the original post. The problem already has solution PR117212; see the exact scoped S4 check in the screening report."
+    },
+    {
+      "id": "mo423042-brauer-square",
+      "literature_error": {
+        "source": "https://mathoverflow.net/questions/423042",
+        "locator": "Displayed Brauer-generator relation in the paragraph before Second Question",
+        "claim": "For the usual Brauer permutation generator s_i, its square is printed as s_i.",
+        "evidence": "In the standard diagram basis of B2(delta), the identity and permutation-flip diagrams are distinct for every delta. Stacking the flip with itself gives the identity and creates no loops, so s squared equals1 and differs from s independently of delta, including parameters of a semisimple tower. The tensor flip on C2 tensor C2 illustrates this at delta=2. The post uses the ordinary s/e-generator and adjacent Jucys-Murphy convention.",
+        "status": "confirmed",
+        "correction": "The permutation-generator square is1 under that stated standard convention."
+      },
+      "disposition": "Displayed convention/typographical issue only; it does not resolve either broad universal-construction question. The full primary question was re-read for attribution."
+    },
+    {
+      "id": "mo469530-three-strand-examples",
+      "literature_error": {
+        "source": "https://mathoverflow.net/questions/469530",
+        "locator": "The three n3 examples",
+        "claim": "Potential concern that the displayed two-dot identities are incorrect or identify a unique idempotent convention.",
+        "evidence": "In the full sign-to-trivial H3 corner every nonzero element has PBW degree at least3. Both sides of the displayed identities have degree at most2, hence are zero. This vanishing is now a registered native result, ThreeStrandExamplesVanish.",
+        "status": "dismissed",
+        "correction": "No correction to those equalities; they are valid zero identities and do not disambiguate projector conventions."
+      },
+      "disposition": "Retained as a dismissed concern, separate from the genuine symmetric-ideal inference error."
+    }
+  ]
+}

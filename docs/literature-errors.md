@@ -7,3 +7,5 @@ The primary question is Fan Zhou, MathOverflow469530 (19April2024), https://math
 3. **Confirmed display typo in a consulted reference**, Lascoux arXiv1011.5815v1, PDFp1 Vandermonde definition: product1≤i≤j≤m includes diagonal zero factors; intended range i<j. Page image/source review retained. This does not refute the intended theorem and is not the problem being solved.
 
 No assertion is made that the original source specified a unique Young-idempotent convention or that its unspecified Koszulity program is resolved. Related author2026 quotient/KLR progress is disclosed in the source review.
+
+The complete normalized consulted-source ledger, including incidental scouting findings and the dismissed three-strand concern, is [literature-errors.json](literature-errors.json), rendered in [consulted-source-findings.md](consulted-source-findings.md). These supplementary findings do not change the frozen manuscript or native endpoints.

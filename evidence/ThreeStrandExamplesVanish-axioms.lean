@@ -1,0 +1,2 @@
+import Proofs.ThreeStrandExamplesVanish
+#print axioms ThreeStrandExamplesVanish

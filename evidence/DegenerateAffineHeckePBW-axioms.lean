@@ -1,0 +1,2 @@
+import Proofs.DegenerateAffineHeckePBW
+#print axioms DegenerateAffineHeckePBW

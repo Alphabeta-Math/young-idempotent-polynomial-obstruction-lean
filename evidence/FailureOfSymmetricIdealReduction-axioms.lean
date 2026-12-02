@@ -1,0 +1,2 @@
+import Proofs.FailureOfSymmetricIdealReduction
+#print axioms FailureOfSymmetricIdealReduction

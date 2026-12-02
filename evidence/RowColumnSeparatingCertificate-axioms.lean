@@ -1,0 +1,2 @@
+import Proofs.RowColumnSeparatingCertificate
+#print axioms RowColumnSeparatingCertificate

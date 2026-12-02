@@ -1,0 +1,2 @@
+import Proofs.FailureForNormalizedRowColumnIdempotents
+#print axioms FailureForNormalizedRowColumnIdempotents

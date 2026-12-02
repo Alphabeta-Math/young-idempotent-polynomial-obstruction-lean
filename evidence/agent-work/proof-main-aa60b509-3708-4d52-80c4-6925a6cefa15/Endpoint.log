@@ -1,0 +1,110 @@
+Endpoint.lean:311:83: warning: This simp argument is unused:
+  shapeT
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rowPrefix, YoungDiagram.rowLen_eq_card, YoungDiagram.row, shapeS, shapeTop]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:332:83: warning: This simp argument is unused:
+  shapeT
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rowPrefix, YoungDiagram.rowLen_eq_card, YoungDiagram.row, shapeR, shapeTop]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:406:82: error: Type mismatch
+  rfl
+has type
+  ?m.17 = ?m.17
+but is expected to have type
+  coefficients xs k = combination (fun l => if k = l then 1 else 0) xs
+Endpoint.lean:464:2: error: 'change' tactic failed, pattern
+  combination (fun l => if i = l then 1 else 0)
+      (List.flatMap
+        (fun x =>
+          match x with
+          | (l, c) => colScale c (A l))
+        (B j)) =
+    ?m.48
+is not definitionally equal to target
+  matrix (cmul A B) i j = (matrix A * matrix B) i j
+Endpoint.lean:471:2: error: Type mismatch
+  combination_append ?m.18 ?m.19 ?m.20
+has type
+  combination ?m.18 (?m.19 ++ ?m.20) = combination ?m.18 ?m.19 + combination ?m.18 ?m.20
+but is expected to have type
+  matrix (cadd A B) i j = (matrix A + matrix B) i j
+Endpoint.lean:475:2: error: 'change' tactic failed, pattern
+  combination ?m.17 (colScale (-1) (A j)) = -combination ?m.24 (A j)
+is not definitionally equal to target
+  matrix (cneg A) i j = (-matrix A) i j
+Endpoint.lean:543:2: error: Tactic `rfl` failed: The left-hand side
+  combination (fun k => combination v ((A *ᶜ B) k)) xs
+is not definitionally equal to the right-hand side
+  combination (fun k => combination (fun k => combination v (A k)) (B k)) xs
+
+v : Fin 24 → ℤ
+A B : ColumnMatrix
+xs : Column
+⊢ combination (fun k => combination v ((A *ᶜ B) k)) xs =
+    combination (fun k => combination (fun k => combination v (A k)) (B k)) xs
+Endpoint.lean:547:2: error: Type mismatch
+  combination_mul ?m.11 ?m.12 ?m.13
+has type
+  combination ?m.11
+      (List.flatMap
+        (fun x =>
+          match x with
+          | (k, c) => colScale c (?m.12 k))
+        ?m.13) =
+    combination (fun k => combination ?m.11 (?m.12 k)) ?m.13
+but is expected to have type
+  coefficients ((A *ᶜ B) k) i = combination (fun l => coefficients (A l) i) (B k)
+Endpoint.lean:644:2: error: Type mismatch
+  same_trans (act_congr sLeft h3) (mid4_check j) i
+has type
+  coefficients (act sLeft (act sNext (act sPrev (act sRight (act (zC 0) (rInput j)))))) i = coefficients (mid4 j) i
+but is expected to have type
+  combination (fun l => if i = l then 1 else 0)
+      (act sLeft (act sNext (act sPrev (act sRight (act (zC 0) (rInput j)))))) =
+    combination (fun l => if i = l then 1 else 0) (mid4 j)
+Endpoint.lean:756:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  8⁻¹ * 12⁻¹ * 8⁻¹
+in the target expression
+  (8⁻¹ * (12⁻¹ * 8⁻¹)) •
+      (realize tNumerator * -realize (dotColumn 0) * realize sNumerator * -realize (dotColumn 0) * realize rNumerator) =
+    768⁻¹ • (realize tNumerator * realize (zC 0) * realize sNumerator * realize (zC 0) * realize rNumerator)
+
+⊢ (8⁻¹ * (12⁻¹ * 8⁻¹)) •
+      (realize tNumerator * -realize (dotColumn 0) * realize sNumerator * -realize (dotColumn 0) * realize rNumerator) =
+    768⁻¹ • (realize tNumerator * realize (zC 0) * realize sNumerator * realize (zC 0) * realize rNumerator)
+Endpoint.lean:754:38: warning: This simp argument is unused:
+  mul_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wNumerator, realize_mul, neg_mul, neg_neg, smul_mul_assoc, mul_smul_comm, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:754:47: warning: This simp argument is unused:
+  neg_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wNumerator, realize_mul, mul_neg, neg_neg, smul_mul_assoc, mul_smul_comm, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:754:56: warning: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wNumerator, realize_mul, mul_neg, neg_mul, smul_mul_assoc, mul_smul_comm, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:871:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MulHomClass (E →ₗ[ℂ] ℂ) E ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Endpoint.lean:872:2: error: 'change' tactic failed, pattern
+  f (ρ (poly F)) = ?m.128
+is not definitionally equal to target
+  ell (ρ (eT * poly F)) * ell (ρ eR) = 0
+'RowColumnSeparatingCertificate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

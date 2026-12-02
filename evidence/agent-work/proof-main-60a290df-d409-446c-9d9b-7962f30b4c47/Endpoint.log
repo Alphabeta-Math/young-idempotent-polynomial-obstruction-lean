@@ -1,0 +1,136 @@
+Endpoint.lean:169:38: error(lean.unknownIdentifier): Unknown constant `Finsupp.finset_sum_apply`
+Endpoint.lean:184:2: error: `simp` made no progress
+Endpoint.lean:169:74: warning: This simp argument is unused:
+  Finsupp.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [smul_mul_assoc, map_sum, Finsupp.finset_sum_apply, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:196:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (v ∈ J)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Endpoint.lean:199:22: error(lean.unknownIdentifier): Unknown constant `Finsupp.finset_sum_apply`
+Endpoint.lean:196:73: error: unsolved goals
+D : P
+a : E
+v : W
+⊢ (∑ x ∈ parabolicPerms, b.repr (poly D * g x)) (a, v) = sorry
+Endpoint.lean:199:48: warning: This simp argument is unused:
+  repr_poly_group
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sum, Finsupp.finset_sum_apply, Finset.sum_ite_eq, mem_parabolicPerms]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:200:4: warning: This simp argument is unused:
+  Finset.sum_ite_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sum, Finsupp.finset_sum_apply, repr_poly_group, mem_parabolicPerms]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:200:23: warning: This simp argument is unused:
+  mem_parabolicPerms
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sum, Finsupp.finset_sum_apply, repr_poly_group, Finset.sum_ite_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:202:72: error: unsolved goals
+D : P
+a : Fin 4 → ℕ
+w : HeckePBW.W 4
+h : MvPolynomial.totalDegree D < ∑ i, a i
+hz : D.coeff (exp a) = 0
+⊢ sorry () = 0
+Endpoint.lean:209:8: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Endpoint.lean:252:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Endpoint.lean:248:16: warning: declaration uses `sorry`
+Endpoint.lean:248:49: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Endpoint.lean:249:13: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Endpoint.lean:253:2: warning: Unused tactic linter: `have he : g w * (poly D * B) = permSign w • (poly D * B) := by
+  rw [← hD, ← mul_assoc, ← mul_assoc, mul_A hw, smul_mul_assoc, smul_mul_assoc]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Endpoint.lean:255:2: warning: Unused tactic linter: `rw [he, map_smul, Finsupp.smul_apply, repr_poly_B, if_pos hw] at h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Endpoint.lean:256:2: warning: Unused tactic linter: `rw [← h, smul_smul, sign_sq, one_smul]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Endpoint.lean:253:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Endpoint.lean:255:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Endpoint.lean:256:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Endpoint.lean:373:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Endpoint.lean:366:16: warning: declaration uses `sorry`
+Endpoint.lean:366:55: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Endpoint.lean:374:2: warning: Unused tactic linter: `rw [mul_one, repr_poly_B, if_pos J.one_mem] at hl₂` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Endpoint.lean:375:2: warning: Unused tactic linter: `rw [sandwich_expand]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Endpoint.lean:376:2: warning: Unused tactic linter: `simp only [map_smul, Finsupp.smul_apply, map_add, Finsupp.add_apply, map_sub, Finsupp.sub_apply,
+  hr, hl₁, hl₂, repr_poly_B, if_pos J.one_mem, if_neg t_not_mem_J, sub_zero, zero_sub,
+  ← sub_eq_add_neg]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Endpoint.lean:374:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Endpoint.lean:375:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Endpoint.lean:376:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Endpoint.lean:422:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (rename w) (top D)
+in the target expression
+  (rename t) ((rename r01) ((rename (w * w)) (top D))) = -top D
+
+F D : P
+hD : A * poly F * B = poly D * B
+hn : D ≠ 0
+ht : (rename t) (top D) = top D
+hr : (rename r01) (top D) = -top D
+w : W := t * r01
+hw : (rename w) (top D) = -top D
+hw3 : w * (w * w) = 1
+⊢ (rename t) ((rename r01) ((rename (w * w)) (top D))) = -top D
+'ParabolicSandwichDegreeGap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

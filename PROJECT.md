@@ -2,7 +2,7 @@
 
 ## FailureForNormalizedRowColumnIdempotents: Failure for normalized row-column idempotents
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -156,13 +156,13 @@ Immediate internal dependencies: RowColumnSeparatingCertificate, DegenerateAffin
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibAdjacentSwapsGenerate, MathlibMvPolynomialAlgHomExt (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/FailureForNormalizedRowColumnIdempotents.json), [proof](Proofs/FailureForNormalizedRowColumnIdempotents.lean), [compilation evidence](evidence/FailureForNormalizedRowColumnIdempotents-compile.json).
 
 ## ParabolicSandwichFactorization: Exact parabolic sandwich factorization
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -269,13 +269,13 @@ Immediate internal dependencies: DegenerateAffineHeckePBW, TableauRowColumnStabi
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibYoungDiagramOfRowLens, MathlibPermutationSign, MathlibYoungDiagramLengthCard, MathlibMvPolynomialSupportSumMonomialCoeff (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/ParabolicSandwichFactorization.json), [proof](Proofs/ParabolicSandwichFactorization.lean), [compilation evidence](evidence/ParabolicSandwichFactorization-compile.json).
 
 ## ParabolicSandwichDegreeGap: PBW degree gap for row-column polynomial sandwiches
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -408,7 +408,7 @@ Immediate internal dependencies: ParabolicSandwichFactorization, DegenerateAffin
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibTotalDegreeMulNonzero (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibTotalDegreeMulNonzero, MathlibPermutationSign, MathlibHomogeneousComponentCoefficient, MathlibRenameCoefficientMapDomain (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/ParabolicSandwichDegreeGap.json), [proof](Proofs/ParabolicSandwichDegreeGap.lean), [compilation evidence](evidence/ParabolicSandwichDegreeGap-compile.json).
 
@@ -738,7 +738,7 @@ Files: [reviewed translation](translations/EvaluatedRegularModuleNoncollapse.jso
 
 ## CoinvariantModel: The coinvariant model
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -817,7 +817,7 @@ Immediate internal dependencies: DegenerateAffineHeckeAlgebra.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibFreeAlgebraLift, MathlibRingQuotLift, MathlibElementarySymmetric, MathlibIdealQuotientLiftAlg, MathlibMatrixScalarMap, MathlibMatrixToLinAlgEquiv, MathlibAdjacentSwapsGenerate (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibFreeAlgebraLift, MathlibRingQuotLift, MathlibElementarySymmetric, MathlibIdealQuotientLiftAlg, MathlibMatrixScalarMap, MathlibMatrixToLinAlgEquiv, MathlibAdjacentSwapsGenerate, MathlibCommutativeAdjoin, MathlibMultivariatePolynomialEvaluation, MathlibPolynomialInduction, MathlibBasisLinearMapExt, MathlibRingConLiftAlg, MathlibLinearMapSurjectiveLift (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/CoinvariantModel.json), [proof](Proofs/CoinvariantModel.lean), [compilation evidence](evidence/CoinvariantModel-compile.json).
 
@@ -873,7 +873,7 @@ Files: [reviewed translation](translations/CyclicCommutantSpanning.json), [proof
 
 ## RowColumnSeparatingCertificate: The row-column certificate
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1068,7 +1068,7 @@ Immediate internal dependencies: CoinvariantModel, CyclicCommutantSpanning, Tabl
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibMatrixScalarMap, MathlibMatrixMulVecComposition (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibMatrixScalarMap, MathlibMatrixMulVecComposition, MathlibMatrixToLinAlgEquiv (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/RowColumnSeparatingCertificate.json), [proof](Proofs/RowColumnSeparatingCertificate.lean), [compilation evidence](evidence/RowColumnSeparatingCertificate-compile.json).
 
@@ -1223,7 +1223,7 @@ Files: [reviewed translation](translations/FailureForSeminormalIdempotents.json)
 
 ## SeminormalSeparatingCertificate: The seminormal separating certificate
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1394,13 +1394,13 @@ Immediate internal dependencies: CoinvariantModel, CyclicCommutantSpanning, Semi
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibMatrixScalarMap, MathlibMatrixMulVecComposition (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibMatrixScalarMap, MathlibMatrixMulVecComposition, MathlibMatrixToLinAlgEquiv, MathlibMonoidAlgebraMapDomainAlgHom, MathlibPermViaEmbeddingHom, MathlibPermutationSignSwap (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/SeminormalSeparatingCertificate.json), [proof](Proofs/SeminormalSeparatingCertificate.lean), [compilation evidence](evidence/SeminormalSeparatingCertificate-compile.json).
 
 ## FailureOfSymmetricIdealReduction: Failure of reduction modulo the positive-degree symmetric ideal
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1547,13 +1547,13 @@ Immediate internal dependencies: DegenerateAffineHeckePBW, TableauRowColumnStabi
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibTotalDegreeMulNonzero (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibTotalDegreeMulNonzero, MathlibYoungDiagramOfRowLens, MathlibYoungDiagramMemIffLtRowLen, MathlibYoungDiagramMemIffLtColLen, MathlibFinsetCardEqSumCardFiberwise, MathlibPermutationSign, MathlibMonoidAlgebraLift, MathlibFinitePiBasis, MathlibSkewMonoidSingleMul, MathlibSkewMonoidSingleCoefficients, MathlibYoungDiagramRowLensEquiv, MathlibRegularPermutationMatrixHom, MathlibAdjointProductZero, MathlibPowerSumSymmetric (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/FailureOfSymmetricIdealReduction.json), [proof](Proofs/FailureOfSymmetricIdealReduction.lean), [compilation evidence](evidence/FailureOfSymmetricIdealReduction-compile.json).
 
 ## ThreeStrandExamplesVanish: Vanishing of the three-strand examples
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1645,7 +1645,7 @@ Immediate internal dependencies: DegenerateAffineHeckePBW.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibTotalDegreeMulNonzero (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibTotalDegreeMulNonzero, MathlibPermutationSign, MathlibPermutationSignSwap, MathlibHomogeneousComponentCoefficient, MathlibRenameCoefficientMapDomain (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/ThreeStrandExamplesVanish.json), [proof](Proofs/ThreeStrandExamplesVanish.lean), [compilation evidence](evidence/ThreeStrandExamplesVanish-compile.json).
 
@@ -2528,7 +2528,7 @@ Files: [reviewed translation](translations/SeminormalTableauProjector.json), [pr
 
 ## DegenerateAffineHeckePBW: Ordered monomials form a basis of the degenerate affine Hecke algebra
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -2590,6 +2590,6 @@ Immediate internal dependencies: DegenerateAffineHeckeAlgebra, SymmetricGroupCox
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibFreeAlgebraLift, MathlibRingQuotLift, MathlibPolynomialRenameEquiv, MathlibFractionRingMap, MathlibSkewMonoidSingleMul (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibFreeAlgebraLift, MathlibRingQuotLift, MathlibPolynomialRenameEquiv, MathlibFractionRingMap, MathlibSkewMonoidSingleMul, MathlibAdjacentSwapsGenerate, TauCetiPermCoxeterSystem, TauCetiPermCoxeterSystemSimple, MathlibRingConAlgLift, MathlibSkewMonoidSingleCoefficients, MathlibMvPolynomialMonomialBasis, MathlibFinitePiBasis (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/DegenerateAffineHeckePBW.json), [proof](Proofs/DegenerateAffineHeckePBW.lean), [compilation evidence](evidence/DegenerateAffineHeckePBW-compile.json).

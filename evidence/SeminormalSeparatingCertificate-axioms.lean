@@ -1,0 +1,2 @@
+import Proofs.SeminormalSeparatingCertificate
+#print axioms SeminormalSeparatingCertificate

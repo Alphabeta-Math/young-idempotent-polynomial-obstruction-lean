@@ -1,0 +1,15 @@
+EndpointStaged.lean:469:93: error: unsolved goals
+A B : ColumnMatrix
+i j k : Fin 24
+a✝ : k ∈ Finset.univ
+⊢ combination (fun l => if i = l then 1 else 0) (A k) * ↑(combination (fun l => if k = l then 1 else 0) (B j)) =
+    coefficients (A k) i * combination (fun l => if k = l then 1 else 0) (B j)
+EndpointStaged.lean:559:2: error: Type mismatch: After simplification, term
+  combination_mul (fun l => if i = l then 1 else 0) A (B k)
+ has type
+  @Eq ℤ (combination (fun l => if i = l then 1 else 0) (List.flatMap (fun x => colScale x.2 (A x.1)) (B k)))
+    (combination (fun k => combination (fun l => if i = l then 1 else 0) (A k)) (B k))
+but is expected to have type
+  @Eq ℤ (combination (fun l => if i = l then 1 else 0) ((A *ᶜ B) k))
+    (combination (fun l => combination (fun l => if i = l then 1 else 0) (A l)) (B k))
+'RowColumnSeparatingCertificate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
