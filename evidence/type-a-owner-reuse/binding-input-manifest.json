@@ -1,0 +1,260 @@
+{
+  "staged_at_utc": "2026-12-02T13:39:03.026027+00:00",
+  "repository": "https://github.com/TauCetiProject/TauCeti",
+  "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+  "old_owner_repository": "https://github.com/Alphabeta-Math/fused-antisymmetrizer-centrality-lean",
+  "old_owner_revision": "80fb1c49de5f4b758a01ebb2adb0f638b4cfe81f",
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "old_mathlib": "048fffa1dbcd080d3058fab41d8c188168595c22",
+  "consumer_mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+  "license": "Apache-2.0; source headers and LICENSE retained",
+  "current_pin_compatibility": "Successful direct import and recursive axiom audit against current pinned Mathlib; no upstream rebuild. No relator-word endpoint connection proved yet.",
+  "upstream_rebuild": false,
+  "native_endpoint_credit": false,
+  "modules": [
+    {
+      "module": "TauCeti.Data.Fin.Basic",
+      "source": "vendor/type-a-coxeter/TauCeti/Data/Fin/Basic.lean",
+      "source_sha256": "03da0471917e9b70d68e7912e46a8ffb4cee4c9f667586a8b158be397f2a431d",
+      "artifacts": {
+        "olean": "10ee63331d106f5885d4a42be0f591424c046272b4458db9fdc9d2dae5bcb5a2",
+        "ilean": "bf2b8eefe7cdac8446ba741353e990258feec5f69a2aab14f5939c415a8025a3",
+        "olean.private": "5c0b595be764a18f1e43bcac8f1c8304635a589e35ac4c9acf2cb02294cf2cb0",
+        "olean.hash": "b82180f0031fe1c68c9a5e8099a5399432e85980be59a6164cd17933b2d1006c",
+        "olean.server": "2447b6129a7d0ec00b4c8ae2a99a08f0e58d5379b593a8625b9224a2288b82a1",
+        "olean.server.hash": "42a71fb38e3ab7dfea7cf7a451d99488ebb27403e3e7ef3c820c76aba84ea937",
+        "olean.private.hash": "30cfa13049bf58094a9520d1e594de540de061d67bf9bbdf63b1b13c9172cdff"
+      }
+    },
+    {
+      "module": "TauCeti.Data.Finset.Inversions",
+      "source": "vendor/type-a-coxeter/TauCeti/Data/Finset/Inversions.lean",
+      "source_sha256": "0b8fcfa2f2e47103346b67260edba41b2f409be2d9a2ddb8cd9d27effd848a0d",
+      "artifacts": {
+        "ilean": "3589dc864a4dd4675dcfaada8ed86a5f8bf2aa4e95c1afd85ac97c17d986191b",
+        "olean": "122db9389e5a141c51c037a2667299310b3d73a26fb24bca41ce4b99e71ef08e",
+        "olean.server": "26ded8a9a5168a62284483a5e8ef38404c435fa37a6bc3ae06f0a381d8a86319",
+        "olean.private.hash": "80fd289b10bc33b764a31143d21a332f82203821c23228451eb7534a0eb81490",
+        "olean.hash": "58a163744600da1347f2f4cedee2e2f17edb1d6ad9f7df1811b9353c2d60202d",
+        "olean.private": "68b1cd99264117a10d8307c559a05a2f642fefe7fbd524bff615df36148d6682",
+        "olean.server.hash": "755ce1eee9f05dbf55294ed4f9764c040c80fc7b82a3e24266fc540d934fd2c5"
+      }
+    },
+    {
+      "module": "TauCeti.Data.Int.Cast.Basic",
+      "source": "vendor/type-a-coxeter/TauCeti/Data/Int/Cast/Basic.lean",
+      "source_sha256": "eb4c1ec6ea087b9815fc8bbf99405882b1d265d0c8bbf594ddaf5e13777adb92",
+      "artifacts": {
+        "olean": "841233c372cd4c45785cf1a1a8892ac5e18890776a3c6f15ea9d63af8143fec1",
+        "ilean": "7d9177d6e40f8e3117da0befbbdd1c22b26d7a3bf5be185c864bd8676d4ea666",
+        "olean.private": "bc84f84d99611420b3012a91a28c254fbef6f58d31b094c2b2b5cc357a46384e",
+        "olean.hash": "2c3c43d2bda344e2e09ebcfa3d5cfe3fde0bb0f573930eda2b83ddd78eb4e21e",
+        "olean.server": "c8e3d8ba44229f20a0c48f6c7f7c5374b12db261aac76aa7809eba7af85d32de",
+        "olean.server.hash": "8a8a58bbed7f9dfb613d634d0f33abd6098d12531283fe77d96f18cc71a1fdb2",
+        "olean.private.hash": "f5dca5adec8a772897489fdc8e45682c51ece3fb47a3a41529598b46a60a42d4"
+      }
+    },
+    {
+      "module": "TauCeti.Data.List.Rotate",
+      "source": "vendor/type-a-coxeter/TauCeti/Data/List/Rotate.lean",
+      "source_sha256": "7f2dc16aafbcaddc2bd420119463b4c37ef53df4eaf463d10232cd5ec7aacaab",
+      "artifacts": {
+        "olean.private.hash": "137f8573497b9bc8f7293bb80f34b2ced1a0991c50963f80c5ace6014284de2b",
+        "ilean": "f7bf9722177f6a49cebe8709e1892fc9548eadaa26ace7e0578ee23bbb519b6d",
+        "olean.server.hash": "3f203814be028fdb773eeb8f0a8ffc5654be9012bc499ddd2af90223e0ef767c",
+        "olean.private": "64e0dcfd50c63523a7ed237a9a60d3fa765b3e952bbc33217140014bc5a03266",
+        "olean.server": "ca712745629e59be86dcdf6df0351ccd87ba0e93c7da7f3a63fb4a813b0e8d4f",
+        "olean.hash": "abbb6604424746cc1c7e6419af049d1ce7b133de5e03e1de31e8c80c4bd81c25",
+        "olean": "bed64616f98ab1f68c0d7d0d409b36883576861ef7d5b161f3317342506be7bc"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Coxeter.Artin",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Coxeter/Artin.lean",
+      "source_sha256": "de27e110c9ec1e87cbb9c97cd8a07be3cf0d00ceb36d1cb874ae358b7706fad1",
+      "artifacts": {
+        "olean.private": "c268c3ae31509672720024c6ce8045f53d60a643c556d13b04878cc5df729c8e",
+        "olean.private.hash": "25f00e27a22006fc0d2b30cf17b033b532efe3ded7a94716a08629ecde3c9d87",
+        "olean.server.hash": "90dab3d1e8fa7def1f59a0927ba23e0e326bad3190871f71aadd53fd6b85ffb0",
+        "olean.server": "68f05e08e343f0db87ec76ce45a9cc08fa7ebb8ccba2606ca096f79affa0a810",
+        "olean.hash": "90f98f68aaec20aa0683ff2dd94de67ba47ecbe13a236f9bbba67fe7571122ea",
+        "olean": "beaa40d59689d629cdc6a75cf7fcbd3e6fb5237212faabfd4a68fa0607513be5",
+        "ilean": "56c809b63d86a7bed070ce9091f584d4f36161e246a82dd15af3523446a50814"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Coxeter.Basic",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Coxeter/Basic.lean",
+      "source_sha256": "1fd4bf1d07ff9c34139165ee0b611b27f2a21b1226518fee03c92e82815bccee",
+      "artifacts": {
+        "olean": "1d5295a91d9bc53b28f032d900f2a7a9af13960ca8a1c9a8299115f4bd69a0b1",
+        "ilean": "d9ef606ac25b58cf3114767ea267f46cc1c824dfbca772adddc67c8ba7d9edd4",
+        "olean.private": "6350a84e975bc966ce174f2000f29af15fc33deeab6aefe131fc6c174d6d8223",
+        "olean.hash": "bda44a9b3203347dcb73a41d732cbe7fe6ed16900388538c13297c474f78bc72",
+        "olean.server": "8ab022936e514fc0a8d2f3c7f375631811ab7b1231b1b76351eecc7c28158470",
+        "olean.server.hash": "50ef7c59a56ea7084bddebd266ea37c363f6e951640b77590f024a86e63af68b",
+        "olean.private.hash": "6a115a0b5607148b8ffc0f3f459100118c2bc8ed24ea2e6e44477fde83844db8"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Coxeter.Dihedral",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Coxeter/Dihedral.lean",
+      "source_sha256": "85eb558388e2fbfc4e7f7e0b1f1035d3e59060c57aaa974da924a1de3f10a47c",
+      "artifacts": {
+        "olean.server.hash": "0a4423b75d37c6fe153db2573771ee60f29be60cc74e43f36dc7a259a1da7bc4",
+        "olean": "6e8389df7d196c8c36cf54558d9d9d5303af984af43ccc59ab5a9f079b952932",
+        "ilean": "b57a3faed9c122d5ffae4ef68b9a258210e2fd5ab01c07485c28470561e97c2c",
+        "olean.server": "e38c583216ef450b6909e708ddfb7c12d39c94167ded2e66b4c0ca2a915fb9a6",
+        "olean.private": "efdacae30994a1b9cc5ff3f5116f09b0d047fbaf7abbc6f3d27e56d47dba2a76",
+        "olean.hash": "eea31094d2faf4cf59c5db4572504b7bdda3376ad8852c1ec06c50984ba7692a",
+        "olean.private.hash": "d18f4e133219ca4ed152a17743c69ee8c56d171bec8c44f7e5b4f9b86decb38e"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Coxeter.ExchangeCondition",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Coxeter/ExchangeCondition.lean",
+      "source_sha256": "4dbe0a49d2a33ba8e3ada46a273e0e41096e5a45269a9f7f333d82aea1f7f357",
+      "artifacts": {
+        "olean.server.hash": "fb1ec876377b611cc8d3a8251a963e9f740cd913b2a2c393379285d648d3368e",
+        "olean": "790cd2f66b8f6f5cad5ce806deb2e2d9d99b7e135d8af0a04d2c7653f33c9b63",
+        "olean.private": "012923a5d825f17299f57d8aacaea5135994b7fe35e9c887687a61a099c3aae0",
+        "olean.server": "ae8f9e07a2001161fe8b09c51c60527eeb6d58597849993715712c6f6f95fcb3",
+        "ilean": "b4538a9211b93155888a1b79d72eb1443088ec843614f188d075787fbfc5a46c",
+        "olean.hash": "987fd00a2cee46ec08f6f5334e9e343357520260a5cf36abd8b2c77f7640082b",
+        "olean.private.hash": "cef6d1bf699af6fb9617c06f2fde8676ce02a79b952112ba658ab421d9dfc7a9"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Coxeter.Length",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Coxeter/Length.lean",
+      "source_sha256": "b11140134256eb3718561d2623d5754867f8825248eb63942a47456de9750080",
+      "artifacts": {
+        "olean.hash": "41f2e630bdbec84b43834cacbcd2ca4bb4bc20925fa10cd1a5c99b8914979891",
+        "olean.private.hash": "2ce7307a84c6885a3b71631f27dec15aad57e5d37c0990c2bae99f4a9f512c97",
+        "olean.private": "58871f38d50e09e73d3027a3b873320e56a6014b467cc47a3a307de96702993c",
+        "olean.server": "aab43b630d810a54700185df3e630dd7911243ac69be70de2077034e9c4ac90c",
+        "olean.server.hash": "156fef56475e38e13c6237e6a9d2d14cd9bcf16e5934907097d61902ecd81270",
+        "olean": "8f97463031e4f35ba607a5f354d596cb17a4c1099577bda702112ff09e34f06b",
+        "ilean": "878a2df3bf544bde695841f1d80012bfa22d59852bb46872cb28cbe20a154eee"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Coxeter.Matrix",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Coxeter/Matrix.lean",
+      "source_sha256": "e1e8e86c4b759ef2c54171a17567179b2ede7f5c93855241b7eb6d46a12f86b8",
+      "artifacts": {
+        "olean.server.hash": "b803429a88d59e2908f9cfe9262d57763302f4ec461dd6d1493f3f9ec1eec9be",
+        "olean.server": "1e4296f792fb7ee269ad2504d12c033f1606a50215b12c9a96be861c9f9f346c",
+        "olean": "ae9aa18cf36e2f85340f9ef522cbe9e5f83b871141cd26f5ea0aee34a156d032",
+        "olean.hash": "088189804db4188f66d0534b2d963ee904ad41c2907e93f0c4aca489b7c3086d",
+        "olean.private.hash": "7ba0ebc6b6fe64b3b2fb3456c085483ab81e8b99bd7bfbf29cee8d85434599a5",
+        "ilean": "1e909424b2671f4480aa47ebc789c683f049779cb23e5e9f0b0f1f2d694a8d8c",
+        "olean.private": "d595674a9dd1e33a2cdb91620a6f4da313944cd030aa7c514cce69f084075ae5"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Coxeter.Parabolic",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Coxeter/Parabolic.lean",
+      "source_sha256": "31bcef698020593737d30dbbece69e2b36d519434018b1f2339b5be20689efa2",
+      "artifacts": {
+        "olean.server.hash": "14304787fa7a3ad803ff7e989a872ea3bb256077635d7da721749f51fa7cc760",
+        "olean.private": "4f92878b07e4c33e94b71a0a790bc163d9974f05482ddbad23fa05ea42ba0a89",
+        "olean.private.hash": "df83ffda025e39b21dbd91e5be4967e7e968836d1783698ba17c97d5f1f47570",
+        "olean.server": "572e3e579ba7a26181fa6d10f642ba77c7c6e9e67fe115be90ef81ae56cf2ad6",
+        "ilean": "89ed01d95de80d6dfb1ac362f1bdcaa37589962a15d85172e837ccfdb3610abe",
+        "olean.hash": "de49d82a9cbe1e3106bfeeb1baf230a3f8ee6e30d83e1b2d7279a110bca86047",
+        "olean": "af41b061e9824066ee94eb028375cbabf218626d9f210611135165f26c777386"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Coxeter.StrongExchange",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Coxeter/StrongExchange.lean",
+      "source_sha256": "461c7af79d7c4bd446ad8f1606a43743f1284000b2dc370faa55a9bbe18cbf1e",
+      "artifacts": {
+        "ilean": "d0dd7d93552a870be742abe15da3e0aafff8ca1c47ee57d3b82eb93bdadfabde",
+        "olean.server.hash": "10a561721107a2690b636b9e3d82b4885deae9ffdc9199f45f5437f333344922",
+        "olean.server": "f517d1d504bbf0f4b0ef7816e0cf4b81a41fe147cfe279ee791e1ddb0d629846",
+        "olean.private.hash": "6b78be8cc86e9911a4c28d92b3173b386817f15d78c8c0fedaaebf4d73afca38",
+        "olean": "e93868daff962908f443ebbad24c7a6f807aa628c129a92a13d5a02e9d4d155a",
+        "olean.private": "6473edf3ad1ed235930393564121f07ea4bef2777806218aa8fe77326e63723f",
+        "olean.hash": "4826aa8810482965f97056cb3151490afe4576d03c700d4aac07f4b0bfd94239"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Perm.Basic",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Perm/Basic.lean",
+      "source_sha256": "6d1eb95e80febce631fb3b80d4c160f9d15ac3d1d7f2201b10a2ff30f9e02268",
+      "artifacts": {
+        "olean": "ed0fc41aedf78822cef7768084e0f6101935d95683438a75ead307629d2c134b",
+        "ilean": "230d295de599fdae7455af164fb84972647dc9003690c3bb5e9a578b6012277d",
+        "olean.private": "d7ec67cb8638006eb69ff052d1feadb26948751e10a40bb33a439a4b1a26343d",
+        "olean.hash": "78f7dca855967bcda0c32aa29e970820215559ff774df42b12fb4cdddef741c2",
+        "olean.server": "aaef79fa91fab450b1c27064a86f3543fe1ae35b9f8daa21a64a1047747fe828",
+        "olean.server.hash": "5e05aa230051cb414bbdf7c8cea81f9d92b61514d161644ca02a7825d2e225ba",
+        "olean.private.hash": "dade7e12f45dcc46f549565d3dfcf92b5d4b22aecc2429b138d0ae9428340fd6"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Perm.Coxeter",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Perm/Coxeter.lean",
+      "source_sha256": "1d43b0c4e93c1921d165a8413a0aeb653ede9383525777093ac03bf13d40566d",
+      "artifacts": {
+        "olean.server": "46eef4688592249ea78123ecc95bf2236974a034286fd805d5cea69a2fcd5e1b",
+        "olean.hash": "c6d331023ca7b0d5536a05208f7f2e82a763613ceb8542f6e0899ecfd032aa8a",
+        "olean": "d3b07e034342d6979cab2c9511f64de1e10a5d19dafba0047721ba2b6c23ce65",
+        "olean.server.hash": "339d9d2e28ddf32762d5147ac18b964eec9d5b319e59d506bb03bc3003be89bb",
+        "olean.private.hash": "0c9802e49caa0b9a337dc1d3d57054feac4dcb98dcd9a9cd8ef7c7bad02f0e2f",
+        "ilean": "15c7d6971600d8094889770160fcf507ef905f8ab1731affabe8e5ef6734338f",
+        "olean.private": "88b1201f9d22251949e467a42e52965a262f761aa55fc34dc6468445fa9ccc1a"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.Perm.Inversion",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/Perm/Inversion.lean",
+      "source_sha256": "aa928d32acd2378b014da3701ed265ccdc9007c8740b1757eb3ea30ee4d57ccc",
+      "artifacts": {
+        "olean.server": "cdad8324d99b504c0db64117d4f87805c06920020cae5773292321468f57572a",
+        "olean": "91b2225509fc8a91e868370ba7b9f7f68b15d5f3d48755f4c670a9720525a410",
+        "olean.server.hash": "ad5a1a33b46bce26d09f2292a599e20f9055f9b91613994cc6b52070daa6772e",
+        "olean.private": "f8fa218531c405d25c3e183f6ca8cf4f2d5d5cba1ce6a63a229175ad1f056937",
+        "olean.hash": "5110bdff135186ac465df86a2047ed043934399134689579c913e1c4fecab63e",
+        "olean.private.hash": "dc629c332d7c31dc3bdd58111eba59f0ddadaa0a3b63ccd8a6b8508113a31d4c",
+        "ilean": "9227dfe7c9add44ab12b1f243eed5383e9457c4e667d3eeff6ce54126e643f40"
+      }
+    },
+    {
+      "module": "TauCeti.GroupTheory.SpecificGroups.Braid.Basic",
+      "source": "vendor/type-a-coxeter/TauCeti/GroupTheory/SpecificGroups/Braid/Basic.lean",
+      "source_sha256": "1dfd6a5b41916e5748c97b792372e7f211528f0b6b1dd47e2bb3cfe67b2fa9ce",
+      "artifacts": {
+        "olean": "d3f1e6fb8099914c13a8bf234925b4ca99db5be665d34cd961de0de3756aa00b",
+        "ilean": "e201760b136228d99032a3de04874fbcbf134c63a6f920a79824e5fd7ab59fa1",
+        "olean.private": "81b79dc5d82bdd8510fc427d473eae788cf984a30643ffe4f1f50cb397bc94e7",
+        "olean.hash": "3176274c6cc5112105f499cd51a0b3b58955cf812101bd4380091231659f2513",
+        "olean.server": "1322351111bf4849aa07a1b07d93a4dabc5e18d34b5dc4339df019dec425af70",
+        "olean.server.hash": "f38d06aecc0b8518c1c7b06b2d96dc39597b8f8af0c9396b0c91f41a30f4376e",
+        "olean.private.hash": "6d3bfe960ef3c5dfdb4c41853c44eee12f0c045e85d641eec6c46dced6a005e6"
+      }
+    }
+  ],
+  "import_audit": {
+    "source": "evidence/type-a-owner-reuse/Audit.lean",
+    "log": "evidence/type-a-owner-reuse/current-pin-import.log",
+    "exit_code": 0,
+    "source_sha256": "681c52087e44cf6370b2afbffc2e0c994505fc2c6bf23ddbf45616be181828d8",
+    "log_sha256": "6dc6007411950e015c61ad859eae3efd5777a2d2a38aa21b92f0175f6fc90908",
+    "checked_at_utc": "2026-12-02T13:40:28.500014+00:00",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive": {
+    "file": "evidence/type-a-owner-reuse/compiled-closure.tar.gz",
+    "sha256": "631ff14f3b14a6187bd02058d7f7b4c8f8fdd83202a8770cce04b0538c7f5d00",
+    "bytes": 4378315
+  },
+  "source_worktree_status": "All16 staged source modules unchanged from pinned package revision.",
+  "dependency_binding": "Old and consumer Mathlib revisions differ. Bare import/elaboration and Std3 succeeded; exact transitive upstream artifact binding is under inspection. No current native endpoint proof is credited. If relevant dependencies differ, use only the minimum native source closure recheck or a compatible earlier workspace."
+}

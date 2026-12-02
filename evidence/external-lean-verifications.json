@@ -1,0 +1,42 @@
+{
+  "SymmetricGroupCoxeterPresentation": {
+    "status": "Verified earlier owner Coxeter proof with exact complete dependency-artifact binding to current cache, and successful current import/recursive Std3 audit. Only native presentation-syntax connection remains.",
+    "authorization": "Explicit user direction to reuse their verified Lean proofs; TauCeti exact closure is Apache2 and project incubated by Lean FRO/Mathlib Initiative as disclosed in owner-coverage.md. No arbitrary package installation or blanket source trust.",
+    "localIntegration": "Exact16-module TauCeti source/artifact closure staged in vendor/type-a-coxeter and .lake/build/lib/lean, with current-pin import audit in evidence/type-a-owner-reuse. The currently active controller input has NOT yet been configured to import TauCeti.GroupTheory.Perm.Coxeter for SymmetricGroupCoxeterPresentation. At initial Step4 routing, HOLD that item pending the supervisor ordinary controlled-resume import configuration, while independent ready work proceeds. Do not author the exchange/cardinality/Coxeter presentation again. After import configuration, prove only the local word-relator/CoxeterMatrix presentation equivalence and trivial sizes (underlying permCoxeterSystem covers all n). The supervisor will release the exact hold after integration. No native proof credit is claimed by this evidence.",
+    "sources": [
+      {
+        "declaration": "TypeACoxeterPresentationAndLength",
+        "lean": "leanprover/lean4:v4.36.0-rc2",
+        "revision": "80fb1c49de5f4b758a01ebb2adb0f638b4cfe81f",
+        "sourceUrl": "https://github.com/Alphabeta-Math/fused-antisymmetrizer-centrality-lean/blob/80fb1c49de5f4b758a01ebb2adb0f638b4cfe81f/FusedCentrality/TypeACoxeterPresentationAndLength.lean",
+        "verificationUrl": "https://github.com/Alphabeta-Math/fused-antisymmetrizer-centrality-lean/blob/80fb1c49de5f4b758a01ebb2adb0f638b4cfe81f/evidence/TypeACoxeterPresentationAndLength-compile.json"
+      },
+      {
+        "declaration": "TauCeti.permCoxeterSystem; TauCeti.permCoxeterSystem_simple",
+        "lean": "leanprover/lean4:v4.36.0-rc2",
+        "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+        "sourceUrl": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/GroupTheory/Perm/Coxeter.lean",
+        "verificationUrl": "https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/evidence/type-a-owner-reuse/current-pin-import.log"
+      }
+    ],
+    "manifest": "evidence/type-a-owner-reuse/manifest.json",
+    "connection_advice": "exploration/formal-route/owner-coverage.md",
+    "dependencyBinding": {
+      "status": "Exact complete compiled-metadata dependency closure matches the current cache",
+      "receipt": "exploration/formal-route/upstream-public-olean-binding.json",
+      "receipt_sha256": "810744e9b3d573a12f80ef364c5ab37ece95bf9219d89fa1035f9335a9594ed1",
+      "noncore_modules": 1582,
+      "upstream_modules": 1566,
+      "mathlib_modules": 1278,
+      "matching_artifact_classes": [
+        "olean",
+        "olean.private",
+        "olean.server"
+      ],
+      "changed_or_missing": 0,
+      "note": "Both old/current compiled ilean directImports give the same closure. Same Lean4.36rc2 core boundary. Combined with original checked owner proof and fresh import/Std3 audit, no source rebuild is needed; local relator-word endpoint bridge still required.",
+      "input_manifest": "evidence/type-a-owner-reuse/binding-input-manifest.json",
+      "core_boundary": "205 same physical toolchain modules with matching public artifact hashes"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+import FusedCentrality.TypeACoxeterPresentationAndLength
+#print axioms TypeACoxeterPresentationAndLength

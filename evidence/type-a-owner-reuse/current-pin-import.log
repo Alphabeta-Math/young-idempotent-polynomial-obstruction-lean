@@ -1,0 +1,5 @@
+TauCeti.permCoxeterSystem (n : ℕ) : CoxeterSystem (CoxeterMatrix.A (n - 1)) (Equiv.Perm (Fin n))
+TauCeti.permCoxeterSystem_simple {n : ℕ} (i : Fin (n - 1)) :
+  (TauCeti.permCoxeterSystem n).simple i = TauCeti.BraidGroup.transposition i
+'TauCeti.permCoxeterSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.permCoxeterSystem_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
