@@ -1,0 +1,7 @@
+import Proofs.SeminormalSeparatingCertificate
+import Proofs.DegenerateAffineHeckeAlgebra
+import Proofs.DominanceOnPartitions
+import Proofs.SeminormalTableauProjector
+import Proofs.CoinvariantModel
+
+set_option maxHeartbeats 2000000

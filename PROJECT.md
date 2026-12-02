@@ -414,7 +414,7 @@ Files: [reviewed translation](translations/ParabolicSandwichDegreeGap.json), [pr
 
 ## RowColumnTripleProductDegree: Exact PBW degree and leading coefficient of the row-column triple product
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -556,13 +556,13 @@ Immediate internal dependencies: ParabolicSandwichFactorization, ParabolicSandwi
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibYoungDiagramOfRowLens, MathlibYoungDiagramRowLensReconstruction, MathlibYoungDiagramRowLensTotal, MathlibPermutationSign (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/RowColumnTripleProductDegree.json), [proof](Proofs/RowColumnTripleProductDegree.lean), [compilation evidence](evidence/RowColumnTripleProductDegree-compile.json).
 
 ## EvaluatedRegularModuleNoncollapse: Noncollapse of the evaluated regular-module maps
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -732,7 +732,7 @@ Immediate internal dependencies: FailureForNormalizedRowColumnIdempotents, Parab
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: OwnerAlgebraUpDotEval, OwnerAlgebraUpDotEvalApply, OwnerAlgebraUpDotEvalOfGroupDot (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: OwnerAlgebraUpDotEval, OwnerAlgebraUpDotEvalApply, OwnerAlgebraUpDotEvalOfGroupDot, MathlibAdjacentSwapsGenerate, MathlibMonoidAlgebraLift (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/EvaluatedRegularModuleNoncollapse.json), [proof](Proofs/EvaluatedRegularModuleNoncollapse.lean), [compilation evidence](evidence/EvaluatedRegularModuleNoncollapse-compile.json).
 
@@ -1074,7 +1074,7 @@ Files: [reviewed translation](translations/RowColumnSeparatingCertificate.json),
 
 ## FailureForSeminormalIdempotents: Failure for seminormal idempotents
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1217,7 +1217,7 @@ Immediate internal dependencies: SeminormalSeparatingCertificate, DegenerateAffi
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibAdjacentSwapsGenerate, MathlibMonoidAlgebraLift, MathlibCommutativeAdjoin, MathlibMultivariatePolynomialEvaluation, MathlibMvPolynomialSupportSumMonomialCoeff, MathlibPolynomialInduction, MathlibYoungDiagramOfRowLens (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/FailureForSeminormalIdempotents.json), [proof](Proofs/FailureForSeminormalIdempotents.lean), [compilation evidence](evidence/FailureForSeminormalIdempotents-compile.json).
 
@@ -1651,7 +1651,7 @@ Files: [reviewed translation](translations/ThreeStrandExamplesVanish.json), [pro
 
 ## PolynomialCollapseOverTheCentre: A finite method over the centre
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1820,7 +1820,7 @@ Immediate internal dependencies: DegenerateAffineHeckePBW.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibElementarySymmetricEquiv, MathlibMonicAdjoinRootPowerBasis, MathlibPolynomialDistinctRootBound, MathlibFiniteSpanCoefficients, MathlibFiniteProductDickson (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibElementarySymmetricEquiv, MathlibMonicAdjoinRootPowerBasis, MathlibPolynomialDistinctRootBound, MathlibFiniteSpanCoefficients, MathlibFiniteProductDickson, MathlibCentreDedekindIndependence, MathlibCentreSquareMatrixIndependence, MathlibCentrePolynomialCoefficientLift, MathlibCentreMonicRemainderEvaluation (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/PolynomialCollapseOverTheCentre.json), [proof](Proofs/PolynomialCollapseOverTheCentre.lean), [compilation evidence](evidence/PolynomialCollapseOverTheCentre-compile.json).
 

@@ -1,0 +1,2 @@
+import Proofs.EvaluatedRegularModuleNoncollapse
+#print axioms EvaluatedRegularModuleNoncollapse

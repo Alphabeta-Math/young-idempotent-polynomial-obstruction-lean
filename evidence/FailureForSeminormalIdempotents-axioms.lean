@@ -1,0 +1,2 @@
+import Proofs.FailureForSeminormalIdempotents
+#print axioms FailureForSeminormalIdempotents

@@ -61,5 +61,4 @@ graph TD
   StandardYoungTableau --> SeminormalTableauProjector
   DegenerateAffineHeckePBW["DegenerateAffineHeckePBW"]
   DegenerateAffineHeckeAlgebra --> DegenerateAffineHeckePBW
-  SymmetricGroupCoxeterPresentation --> DegenerateAffineHeckePBW
 ```

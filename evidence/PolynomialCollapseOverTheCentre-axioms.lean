@@ -1,0 +1,2 @@
+import Proofs.PolynomialCollapseOverTheCentre
+#print axioms PolynomialCollapseOverTheCentre

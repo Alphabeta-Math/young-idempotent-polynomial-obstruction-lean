@@ -1,0 +1,1892 @@
+{
+  "routes": [
+    {
+      "id": "CyclicCommutantSpanning",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.commute_of_mem_adjoin_of_forall_mem_commute",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L776",
+          "use": "Extends commutation with the generators to every operator in their adjoin."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Defs",
+          "declaration": "Module.Basis.sum_repr",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Defs.lean#L257",
+          "use": "Expands the image of the constant cyclic vector in the given basis."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Defs",
+          "declaration": "Module.Basis.ext",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Defs.lean#L314",
+          "use": "Tests equality of the two operators on the basis vectors."
+        }
+      ],
+      "approach": "The proof implements Lemma 3 on the given Complex module. It commutes each Artin power product with the generated subalgebra, reads coefficients from the image of the cyclic vector, and checks the operator equality on the basis by moving those powers past one another. The adjoin hypothesis is the only restriction on the tested operator, so the proof covers all degrees. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "462fd5a0edb1c6180560f75c03c6a719db2cbf6af880eba8a42c6168908337d0"
+    },
+    {
+      "id": "StandardYoungTableau",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Combinatorics.Young.YoungDiagram",
+          "declaration": "YoungDiagram.ofRowLens",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L429",
+          "use": "Constructs the empty shape from the empty row list."
+        },
+        {
+          "module": "Mathlib.Combinatorics.Young.YoungDiagram",
+          "declaration": "YoungDiagram.ext",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L65",
+          "use": "Identifies Young diagrams with equal cell sets."
+        },
+        {
+          "module": "Mathlib.Data.Finset.Empty",
+          "declaration": "Finset.notMem_empty",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Finset/Empty.lean#L106",
+          "use": "Eliminates hypothetical cells of the empty diagram."
+        },
+        {
+          "module": "Mathlib.SetTheory.Cardinal.Finite",
+          "declaration": "Nat.card",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/SetTheory/Cardinal/Finite.lean#L39",
+          "use": "Counts the standard-tableau subtype in the reviewed output."
+        }
+      ],
+      "approach": "The registered definition is the reviewed value. It encodes a labeling as an equivalence from Young diagram cells to Fin n, imposes the two adjacent strict inequalities, supplies the empty labeling and its uniqueness, and defines the count by Nat.card. The source explains how zero-based cells and labels implement the portal definition and the article's tableaux. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb"
+    },
+    {
+      "id": "DominanceOnPartitions",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Combinatorics.Young.YoungDiagram",
+          "declaration": "YoungDiagram.length_rowLens",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L375",
+          "use": "Identifies the finite bound on row indices with the length of the row list."
+        },
+        {
+          "module": "Mathlib.Combinatorics.Young.YoungDiagram",
+          "declaration": "YoungDiagram.up_left_mem",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L94",
+          "use": "Moves any cell into the first column when proving the row-index bound."
+        },
+        {
+          "module": "Mathlib.Combinatorics.Young.YoungDiagram",
+          "declaration": "YoungDiagram.mem_iff_lt_rowLen",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L280",
+          "use": "Converts row membership and row length bounds in both directions."
+        },
+        {
+          "module": "Mathlib.Combinatorics.Young.YoungDiagram",
+          "declaration": "YoungDiagram.mem_iff_lt_colLen",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L336",
+          "use": "Converts membership in the first column to the row bound."
+        },
+        {
+          "module": "Mathlib.Combinatorics.Young.YoungDiagram",
+          "declaration": "YoungDiagram.rowLen_eq_card",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L292",
+          "use": "Rewrites each row fiber's cardinal as a row length."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "declaration": "Finset.card_eq_sum_card_fiberwise",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L1017",
+          "use": "Proves the full prefix sum by counting cells by first coordinate."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "declaration": "Finset.sum_range_succ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L559",
+          "use": "Recovers each row length from the consecutive prefix sums."
+        }
+      ],
+      "approach": "The compiled value implements the prefix order on diagrams of fixed size. It sums the row fibers to establish saturation, bounds all prefix tests by the longer row list, and uses adjacent equal prefix sums to prove antisymmetry via equality of every row length. The definition supplies the same order used in later cover computations. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "b34d55990044be6f762e507e34fbc1b4affb12861cb5503ef4b7aee8afc114f8"
+    },
+    {
+      "id": "TableauRowColumnStabilizers",
+      "deps": [
+        "StandardYoungTableau"
+      ],
+      "available": [
+        {
+          "module": "Proofs.StandardYoungTableau",
+          "declaration": "StandardYoungTableau",
+          "revision": "sha256:1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/StandardYoungTableau.lean#L26",
+          "use": "Supplies the cell-to-label equivalence and its identification with the native tableau type."
+        },
+        {
+          "module": "Mathlib.Combinatorics.Young.YoungDiagram",
+          "declaration": "YoungDiagram.mem_iff_lt_rowLen",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L280",
+          "use": "Connects each row fiber to the exact coordinate range and proves row nonemptiness."
+        },
+        {
+          "module": "Mathlib.Combinatorics.Young.YoungDiagram",
+          "declaration": "YoungDiagram.mem_iff_lt_colLen",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L336",
+          "use": "Connects each column fiber to the exact coordinate range and proves column nonemptiness."
+        },
+        {
+          "module": "Mathlib.Combinatorics.Young.YoungDiagram",
+          "declaration": "YoungDiagram.up_left_mem",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/Young/YoungDiagram.lean#L94",
+          "use": "Justifies the bounds on the row and column indices from down-closure."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+          "declaration": "Subgroup.eq_top_iff'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Lattice.lean#L324",
+          "use": "Closes the empty-label cases for both stabilizer subgroups."
+        }
+      ],
+      "approach": "The compiled definition uses the supplied tableau equivalence in its type and in constructing row and column fibers of its inverse labeling. Fiber preservation gives both subgroup laws and the characterization by preservation of each label set. The proof verifies nonempty fibers in positive size, relabeling by postcomposition, and the empty exceptions. This implements the groups of equation (3). Native statement references StandardYoungTableau. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "95b63ae6c9cb70d7e245fe81caefb7c591e5374073210916c361fb637fb38f84"
+    },
+    {
+      "id": "SeminormalTableauProjector",
+      "deps": [
+        "StandardYoungTableau"
+      ],
+      "available": [
+        {
+          "module": "Proofs.StandardYoungTableau",
+          "declaration": "StandardYoungTableau",
+          "revision": "sha256:1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/StandardYoungTableau.lean#L26",
+          "use": "Provides the input shape-indexed standard labelings and the inverse labeling used in the recursive value."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Perm.ViaEmbedding",
+          "declaration": "Equiv.Perm.viaEmbeddingHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Perm/ViaEmbedding.lean#L45",
+          "use": "Extends a prefix permutation by fixing the last label."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.mapDomainAlgHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L282",
+          "use": "Transports the previous prefix projector along the embedding."
+        },
+        {
+          "module": "Mathlib.Data.Finset.Sort",
+          "declaration": "Finset.sort",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Finset/Sort.lean#L34",
+          "use": "Orders the remaining contents for the product of spectral factors."
+        }
+      ],
+      "approach": "The compiled value uses the reviewed StandardYoungTableau type and takes the inverse labeling of each prefix. It computes addable contents by finite filters, removes the chosen content, and applies the ordered product of spectral factors to the previous group-algebra projector embedded on the earlier labels. The documented recursion is equation (4). The type supplies a projector formula; the proof does not claim global classification. Native statement references StandardYoungTableau. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "2d8f4dea21e26885fa8609aef35ab610ea182d4152c2051f0670f2cb8695ebe6"
+    },
+    {
+      "id": "SymmetricGroupCoxeterPresentation",
+      "deps": [],
+      "available": [
+        {
+          "module": "TauCeti.GroupTheory.Perm.Coxeter",
+          "declaration": "TauCeti.permCoxeterSystem",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/GroupTheory/Perm/Coxeter.lean#L216",
+          "use": "Supplies the all-n multiplicative equivalence from the concrete permutation group to the matrix presentation; the proof uses its inverse."
+        },
+        {
+          "module": "TauCeti.GroupTheory.Perm.Coxeter",
+          "declaration": "TauCeti.permCoxeterSystem_simple",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/GroupTheory/Perm/Coxeter.lean#L227",
+          "use": "Identifies each simple reflection with the appropriate elementary transposition."
+        },
+        {
+          "module": "TauCeti.GroupTheory.SpecificGroups.Braid.Basic",
+          "declaration": "TauCeti.BraidGroup.transposition_eq_swap",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/GroupTheory/SpecificGroups/Braid/Basic.lean#L265",
+          "use": "Rewrites the transposition using the two Fin strands of the reviewed swap."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Matrix",
+          "declaration": "CoxeterMatrix.A",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Matrix.lean#L106",
+          "use": "Specifies diagonal 1, adjacent 3 and far 2 in the type-A matrix."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Basic",
+          "declaration": "CoxeterMatrix.relationsSet",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Basic.lean#L104",
+          "use": "Identifies the reverse map's relation set with the matrix powers."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Basic",
+          "declaration": "CoxeterMatrix.toCoxeterSystem",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Basic.lean#L165",
+          "use": "Gives the canonical simple reflections in the matrix presentation."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Basic",
+          "declaration": "CoxeterSystem.simple_sq",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Basic.lean#L221",
+          "use": "Supplies generator involutivity for the local two-generator comparison."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Basic",
+          "declaration": "CoxeterSystem.simple_mul_simple_pow",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Basic.lean#L228",
+          "use": "Supplies each specified power in the matrix presentation."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Basic",
+          "declaration": "CoxeterSystem.mulEquiv_symm_simple",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Basic.lean#L191",
+          "use": "Computes the inverse identification on the matrix generator."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.toGroup",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L163",
+          "use": "Builds the two homomorphisms on presentations after checking their relators."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.toGroup.of",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L167",
+          "use": "Computes these homomorphisms on the named presented generators."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.one_of_mem",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L94",
+          "use": "Enforces the square relator in the reviewed presentation."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.mk_eq_mk_of_mul_inv_mem",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L99",
+          "use": "Extracts equality of braid or commuting words from a quotient relator of the form u*v⁻¹."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.ext",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L178",
+          "use": "Proves the two inverse laws from generator agreement."
+        },
+        {
+          "module": "Mathlib.GroupTheory.FreeGroup.Basic",
+          "declaration": "FreeGroup.lift_apply_of",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/FreeGroup/Basic.lean#L681",
+          "use": "Reduces each lifted free generator to its chosen image."
+        }
+      ],
+      "approach": "The compiled theorem uses TauCeti's all-size concrete Coxeter system and its formula for the simple reflections. Its local proofs compare the reviewed square, adjacent braid and far-commutator word relators with the matrix powers, show the two presented-group maps are inverse on generators, and match the two Fin strands. The preserved comments attribute the exchange proof to TauCeti and explain the local presentation adaptation. The consumer audit and source/olean manifests bind the TauCeti revision and its exact current-pin import closure. The historical FusedCentrality TypeACoxeterPresentationAndLength assumes 2 ≤ n and concerns the matrix presentation. This proof uses the all-size TauCeti component; the historical wrapper supplies no term in it. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "aa3aaf16592d7e95fd6e7072e64256daf2fb060e5e46d02b6e23c3b5909f42cd"
+    },
+    {
+      "id": "DegenerateAffineHeckeAlgebra",
+      "deps": [
+        "SymmetricGroupCoxeterPresentation"
+      ],
+      "available": [
+        {
+          "module": "Proofs.SymmetricGroupCoxeterPresentation",
+          "declaration": "SymmetricGroupCoxeterPresentation",
+          "revision": "sha256:aa3aaf16592d7e95fd6e7072e64256daf2fb060e5e46d02b6e23c3b5909f42cd",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/SymmetricGroupCoxeterPresentation.lean#L20",
+          "use": "Used by the shipped permutation and permutation_adjacent declarations to give the generator-preserving identification of the word presentation with the permutation group."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+          "declaration": "TwoSidedIdeal.span",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L52",
+          "use": "Forms precisely the reviewed two-sided relator ideal."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Basic",
+          "declaration": "RingCon.mkₐ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Basic.lean#L113",
+          "use": "Supplies the canonical map into the reviewed quotient."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.basisFreeMonoid",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/FreeAlgebra.lean#L36",
+          "use": "Supplies the word basis on the free algebra before quotienting."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.lift",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L368",
+          "use": "Constructs the unique extension witness used by the definition."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.lift_ι_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L414",
+          "use": "Gives the free lift on generators."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.lift_unique",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L419",
+          "use": "Identifies extensions that agree on generators."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+          "declaration": "TwoSidedIdeal.ker_ringCon_mk'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L63",
+          "use": "In shipped support, identifies the quotient kernel with the relator ideal."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+          "declaration": "TwoSidedIdeal.subset_span",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L55",
+          "use": "In shipped support, sends every stated relator into the ideal."
+        },
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.isMulCommutative_adjoin",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L760",
+          "use": "In shipped support, gives a commutative ring structure on the algebra generated by the commuting dots."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.aeval",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L571",
+          "use": "In shipped support, evaluates polynomials in the dot subalgebra."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.toGroup",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L163",
+          "use": "In shipped support, lifts the involutive reflection units through the reviewed group relators."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.toGroup.of",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L167",
+          "use": "In shipped support, identifies the adjacent generator's image."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Units.Hom",
+          "declaration": "Units.coeHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Units/Hom.lean#L111",
+          "use": "In shipped support, forgets units to obtain the permutation monoid homomorphism."
+        }
+      ],
+      "approach": "The registered definition is the reviewed Complex specialization with the seven two-sided relator families, quotient map, free-word basis and unique free-algebra extension. Its endpoint type and value stand independently of Coxeter. The same compiled module exports a generic-field permutation map and adjacent-image theorem, consumed by PBW, row-column certificates and the final seminormal argument. Those shipped helpers actually call the native word-relator Coxeter theorem via the three group relators on involutive units, so that direct dependency is needed for these supplied declarations. The polynomial evaluation uses the commutative dot subalgebra and the quotient uses the article's mixed-relation sign. The shipped permutation support also uses SymmetricGroupCoxeterPresentation. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c"
+    },
+    {
+      "id": "DegenerateAffineHeckePBW",
+      "deps": [
+        "DegenerateAffineHeckeAlgebra"
+      ],
+      "available": [
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.permutation",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L191",
+          "use": "Provides the generic group map in the same quotient for the PBW family."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.permutation_adjacent",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L196",
+          "use": "Identifies the group map's adjacent images with the presentation generators."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.adjoin_quotient_generators",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L125",
+          "use": "Supplies generation of the quotient for the spanning argument."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.reflection_dot_hi",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L109",
+          "use": "Gives the first nontrivial source-sign crossing for straightening."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.dot_hi_reflection",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L117",
+          "use": "Gives the other nontrivial crossing in the same presented quotient."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.reflection_dot_commute",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L100",
+          "use": "Handles a dot outside the two adjacent strands."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.polynomial_X",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L145",
+          "use": "Connects the polynomial evaluation to the checked dot generators."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Rename",
+          "declaration": "MvPolynomial.renameEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Rename.lean#L212",
+          "use": "Defines permutation action on the polynomial algebra before localization."
+        },
+        {
+          "module": "Mathlib.RingTheory.Localization.FractionRing",
+          "declaration": "IsFractionRing.map",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Localization/FractionRing.lean#L432",
+          "use": "Extends the injective variable-renaming homomorphisms to the rational fraction field."
+        },
+        {
+          "module": "Mathlib.RingTheory.Localization.Defs",
+          "declaration": "IsLocalization.ringHom_ext",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Localization/Defs.lean#L540",
+          "use": "Proves the localization action laws by restriction to polynomial generators."
+        },
+        {
+          "module": "Mathlib.Algebra.SkewMonoidAlgebra.Basic",
+          "declaration": "SkewMonoidAlgebra.single_mul_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/SkewMonoidAlgebra/Basic.lean#L1041",
+          "use": "Computes all twisted products in the relation and triangular coefficient proofs."
+        },
+        {
+          "module": "Mathlib.Algebra.SkewMonoidAlgebra.Basic",
+          "declaration": "SkewMonoidAlgebra.coeff_single_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/SkewMonoidAlgebra/Basic.lean#L247",
+          "use": "Reads the selected permutation coefficient."
+        },
+        {
+          "module": "Mathlib.RingTheory.Localization.FractionRing",
+          "declaration": "IsFractionRing.injective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Localization/FractionRing.lean#L144",
+          "use": "Preserves the nonzero polynomial coefficient under the embedding in the field."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Perm.Sign",
+          "declaration": "Equiv.Perm.mclosure_swap_castSucc_succ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Perm/Sign.lean#L125",
+          "use": "Gives adjacent-word existence for positive size."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.basisMonomials",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Basic.lean#L198",
+          "use": "Supplies the monomial basis for independence of the normal forms."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+          "declaration": "TwoSidedIdeal.span_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L76",
+          "use": "Proves every generated relator belongs to the free representation's kernel."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Basic",
+          "declaration": "TwoSidedIdeal.ringCon_le_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Basic.lean#L114",
+          "use": "Passes that ideal inclusion to the ring congruence inclusion."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Hom",
+          "declaration": "RingCon.liftₐ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Hom.lean#L475",
+          "use": "Descends the rational representation along the actual Hecke quotient."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Basic",
+          "declaration": "Module.Basis.mk",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Basic.lean#L111",
+          "use": "Packages proved spanning and independence as the requested ordered basis."
+        }
+      ],
+      "approach": "The endpoint is over arbitrary Field K. The proof uses the actual generic quotient, dot and permutation maps and their generator formulas from DegenerateAffineHeckeAlgebra. The direct planned Coxeter edge is redundant here because those supplied permutation declarations already connect to Coxeter. PBW proves spanning by straightening and stability of the normal-form submodule, and proves independence in the rational skew group algebra using the six braid coefficients, the mixed-relator signs, and the unique full-length term of a shortest adjacent word. The proof preserves the article's method before coinvariant specialization and supplies the checked polynomial, crossing and coefficient interfaces used by the parabolic and centre proofs. Additional native proof or reached helper references DegenerateAffineHeckeAlgebra. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0"
+    },
+    {
+      "id": "CoinvariantModel",
+      "deps": [
+        "DegenerateAffineHeckeAlgebra"
+      ],
+      "available": [
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "The statement uses the reviewed quotient and its generators."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.relators",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L35",
+          "use": "The representation proof checks every family of the generic presentation at size four."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.reflection",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L59",
+          "use": "The descended adjacent action is identified with the reflection in the same quotient."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Symmetric.Defs",
+          "declaration": "MvPolynomial.esymm",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Symmetric/Defs.lean#L201",
+          "use": "Defines the actual quotient ideal generators evaluated by the integral columns."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Symmetric.Defs",
+          "declaration": "MvPolynomial.esymm_isSymmetric",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Symmetric/Defs.lean#L253",
+          "use": "Keeps the generators fixed under each adjacent swap in the descent of divided differences."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.induction_on",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L385",
+          "use": "Proves polynomial divisibility identities and basis spanning by constants, sums and multiplication by variables."
+        },
+        {
+          "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+          "declaration": "Ideal.Quotient.liftₐ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Ideal/Quotient/Operations.lean#L482",
+          "use": "Descends polynomial evaluation after proving the elementary generators vanish."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Isomorphisms",
+          "declaration": "LinearMap.liftOfSurjective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Isomorphisms.lean#L158",
+          "use": "Descends the linear adjacent action along the surjective coinvariant quotient map."
+        },
+        {
+          "module": "Mathlib.Data.Matrix.Basic",
+          "declaration": "RingHom.mapMatrix",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Matrix/Basic.lean#L613",
+          "use": "Transports verified integral matrix identities to Complex."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Matrix.ToLin",
+          "declaration": "Matrix.toLinAlgEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Matrix/ToLin.lean#L813",
+          "use": "Realizes the checked matrices as endomorphisms in the ordered Artin basis."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Basic",
+          "declaration": "Module.Basis.mk",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Basic.lean#L111",
+          "use": "Builds that basis from quotient spanning and cyclic independence."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Defs",
+          "declaration": "Module.Basis.ext",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Defs.lean#L314",
+          "use": "Proves operator equality by the checked basis-column identities."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.lift",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L368",
+          "use": "Constructs the initial map from the actual free presentation."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+          "declaration": "TwoSidedIdeal.span_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L76",
+          "use": "Passes annihilation of each relator to annihilation of the defining ideal."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Hom",
+          "declaration": "RingCon.liftₐ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Hom.lean#L475",
+          "use": "Descends the representation to the actual reviewed Hecke quotient."
+        }
+      ],
+      "approach": "The endpoint and representation use the reviewed Hecke quotient and generators. The compiled proof establishes equality with the triangular ideal and uses explicit monic reductions to span the quotient. It proves independence by the checked cyclic constant column after the multiplication matrices kill the elementary generators. It constructs divided differences in the polynomial ring and proves descent. As recorded in the source, the exact integral columns replace the manuscript's general Buchberger argument and its rational verification of the finite model relations. The seven generator relation families, both mixed signs, and scalar transport are proved before descent from the free algebra. The resulting model is on the actual Complex coinvariant quotient in the ordered Artin basis. Native statement references DegenerateAffineHeckeAlgebra. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849"
+    },
+    {
+      "id": "ParabolicSandwichFactorization",
+      "deps": [
+        "DegenerateAffineHeckePBW",
+        "TableauRowColumnStabilizers"
+      ],
+      "available": [
+        {
+          "module": "Proofs.TableauRowColumnStabilizers",
+          "declaration": "TableauRowColumnStabilizers",
+          "revision": "sha256:95b63ae6c9cb70d7e245fe81caefb7c591e5374073210916c361fb637fb38f84",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/TableauRowColumnStabilizers.lean#L33",
+          "use": "Identifies row and column subgroup filters in the finite tableaux and the endpoint statement."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.wordSpan_le_orderedSpan",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L910",
+          "use": "Converts the subgroup-constrained straightening span into ordered monomials times elements of J."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.reflection_mul_mem_wordSpan",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L949",
+          "use": "Keeps straightening with adjacent reflections inside the subgroup J."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.polynomial_ordered",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L647",
+          "use": "Turns an ordered dot monomial into the polynomial image needed for right absorption."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.polynomial_monomial",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L651",
+          "use": "Rewrites monomial evaluation in the ordered basis."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.permutation_adjacent",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L196",
+          "use": "Inherited through PBW. Matches the canonical group map to the reviewed quotient generators."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Inherited through PBW. Supplies the actual quotient in the reviewed statement."
+        },
+        {
+          "module": "Proofs.StandardYoungTableau",
+          "declaration": "StandardYoungTableau",
+          "revision": "sha256:1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/StandardYoungTableau.lean#L26",
+          "use": "Inherited through the stabilizer module. Supplies the type and standardness of the concrete inverse labelings."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.support_sum_monomial_coeff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L960",
+          "use": "Identifies the endpoint's coefficient-sum evaluation with the canonical polynomial map."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+          "declaration": "Finset.sum_bij'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L471",
+          "use": "Reindexes the finite subgroup sum for right absorption."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Perm.Sign",
+          "declaration": "Equiv.Perm.sign",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Perm/Sign.lean#L357",
+          "use": "Gives the signed column sums of the reviewed projectors."
+        }
+      ],
+      "approach": "The native stabilizer definition appears in the type and provides the finite filter characterization for the compiled formulas (7). The proof uses PBW subgroup straightening in the original algebra and absorbs each normal-form group term immediately by right multiplication with B. The source records why termwise absorption replaces a separate coefficient comparison of the already multiplied expression. This gives the arbitrary-polynomial factorization (8) using the canonical permutation and polynomial maps. Native statement references DegenerateAffineHeckeAlgebra, StandardYoungTableau, TableauRowColumnStabilizers. Additional native proof or reached helper references DegenerateAffineHeckePBW. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "9a62536f0649cbd66edf972db7d8e16164449b0cc247fbe2896532485c0b4634"
+    },
+    {
+      "id": "ThreeStrandExamplesVanish",
+      "deps": [
+        "DegenerateAffineHeckePBW"
+      ],
+      "available": [
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Inherited through PBW. Identifies the reviewed three-strand quotient used in the statement."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.permutation_adjacent",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L196",
+          "use": "Inherited through PBW. Connects the canonical permutation map to the reviewed generators."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.basis_apply",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L860",
+          "use": "Supplies the actual ordered PBW coordinate family."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.repr_wordSpan_zero",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L1000",
+          "use": "Makes every coefficient above the permitted dot degree vanish."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.reflection_mul_mem_wordSpan",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L949",
+          "use": "Shows the degree bound is preserved by adjacent permutation factors."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.cross_leading_coeff",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L1020",
+          "use": "Calculates the top coefficient after a permutation crosses the dot word."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+          "declaration": "MvPolynomial.coeff_homogeneousComponent",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Homogeneous.lean#L548",
+          "use": "Selects the top-degree terms of the common polynomial fiber."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Rename",
+          "declaration": "MvPolynomial.coeff_rename_mapDomain",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Rename.lean#L398",
+          "use": "Converts the permutation action to a comparison of transported exponent coefficients."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Perm.Sign",
+          "declaration": "Equiv.Perm.sign_swap",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Perm/Sign.lean#L388",
+          "use": "Turns the sign covariance into a negated coefficient for a repeated exponent."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+          "declaration": "Fintype.sum_equiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L731",
+          "use": "Reindexes the finite signed or trivial averages under group translation."
+        }
+      ],
+      "approach": "The proof uses the native three-strand PBW basis and its word-span and top-coefficient results. Right translation of the trivial average makes the group fibers of the sign–trivial corner equal, and the sign action makes their top homogeneous polynomial alternating. As the source comments explain, the proof gets the same degree-three bound by proving distinct exponents on all three variables for a nonzero leading monomial, avoiding a separate Vandermonde divisibility development. The explicit row-column and seminormal hook examples all have dot degree at most two and therefore vanish. Native statement references DegenerateAffineHeckeAlgebra. Additional native proof or reached helper references DegenerateAffineHeckePBW. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "e4761b97042ff452df2a23389efb58b2ea13b5d710e0a474f723b33e08dddf88"
+    },
+    {
+      "id": "FailureOfSymmetricIdealReduction",
+      "deps": [
+        "DegenerateAffineHeckePBW",
+        "TableauRowColumnStabilizers",
+        "DominanceOnPartitions"
+      ],
+      "available": [
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Inherited through PBW. The reviewed statement uses this exact quotient."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.groupAlgebra_single",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L210",
+          "use": "Inherited through PBW. Transfers the row and signed column labels into the Hecke quotient."
+        },
+        {
+          "module": "Proofs.StandardYoungTableau",
+          "declaration": "StandardYoungTableau",
+          "revision": "sha256:1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/StandardYoungTableau.lean#L26",
+          "use": "Inherited through stabilizers. Supplies the labelings in the type and the checked three-strand witnesses."
+        },
+        {
+          "module": "Proofs.DominanceOnPartitions",
+          "declaration": "DominanceOnPartitions",
+          "revision": "sha256:b34d55990044be6f762e507e34fbc1b4affb12861cb5503ef4b7aee8afc114f8",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DominanceOnPartitions.lean#L5",
+          "use": "Supplies antisymmetry and prefix-sum rules for the incidence argument and the shape cover checks."
+        },
+        {
+          "module": "Proofs.TableauRowColumnStabilizers",
+          "declaration": "TableauRowColumnStabilizers",
+          "revision": "sha256:95b63ae6c9cb70d7e245fe81caefb7c591e5374073210916c361fb637fb38f84",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/TableauRowColumnStabilizers.lean#L33",
+          "use": "Appears in the type and supplies the coordinate characterization for the row/column argument."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.basis_apply",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L860",
+          "use": "Identifies the ordered coordinates read by the three-strand coefficient check."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.cross_permutation_bound",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L975",
+          "use": "Controls lower corrections to the three-strand leading identity coefficient."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.repr_wordSpan_zero",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L1000",
+          "use": "Discards terms of excessive degree in the coefficient computation."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.modelCombination_injective",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L591",
+          "use": "Provides the injectivity ingredient for the actual rational PBW model."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.model_polynomial",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L807",
+          "use": "Identifies a dot polynomial with the coefficient at the identity in the rational model."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.permute_poly",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L56",
+          "use": "Connects rational coefficients to symmetric invariance under renaming."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.lift",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L230",
+          "use": "Builds the faithful finite regular matrix representation for the reversal of orthogonality."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Matrix.Permutation",
+          "declaration": "Matrix.permMatrixHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Matrix/Permutation.lean#L89",
+          "use": "Implements regular group multiplication on basis labels."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Matrix.Permutation",
+          "declaration": "Matrix.conjTranspose_permMatrix",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Matrix/Permutation.lean#L53",
+          "use": "Provides the conjugate-transpose identity on permutation matrices."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Matrix.DotProduct",
+          "declaration": "Matrix.self_mul_conjTranspose_mul_eq_zero",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Matrix/DotProduct.lean#L130",
+          "use": "Converts the vanishing of a product with its adjoint to the vanishing of the associated Gram product."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Matrix.DotProduct",
+          "declaration": "Matrix.conjTranspose_mul_self_eq_zero",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Matrix/DotProduct.lean#L111",
+          "use": "Recovers zero of the regular matrix from zero of its Gram product."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "declaration": "Finset.card_eq_sum_card_fiberwise",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L1017",
+          "use": "Counts the row and column incidence fibers in the forced-transposition argument."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Symmetric.Defs",
+          "declaration": "MvPolynomial.psum_isSymmetric",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Symmetric/Defs.lean#L373",
+          "use": "Proves the selected first power sum symmetric."
+        },
+        {
+          "module": "Mathlib.RingTheory.Ideal.Span",
+          "declaration": "Ideal.subset_span",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Ideal/Span.lean#L67",
+          "use": "Includes the first power sum in the specified positive-degree symmetric ideal."
+        }
+      ],
+      "approach": "The proof works in the original algebra. It uses the injective rational PBW model to show every symmetric polynomial is central and that its nonzero image cannot annihilate a nonzero element. For all-size orthogonality of distinct row-column shapes, the proof uses dominance to obtain a violated prefix, counts row/column incidences to force a sign-reversing swap, and handles the other orientation using conjugate transpose in the faithful regular matrices. The compiled three-strand calculation proves the specified identity leading coefficient, ideal membership, and survival of multiplication by the first power sum. This gives the §4 failure of the proposed ideal reduction. The source documents the faithful-matrix implementation of the group-algebra positivity argument. Native statement references DegenerateAffineHeckeAlgebra, StandardYoungTableau, TableauRowColumnStabilizers. Additional native proof or reached helper references DegenerateAffineHeckePBW, DominanceOnPartitions. An isolated import located HeckePBW.family.eq_1 in this endpoint's own olean; the name was attributed to ThreeStrandExamplesVanish only when importing the whole library together. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "9641c820017de28e1b146c48e4b1c942acbfe5e49a80442241ca25ab6f275849"
+    },
+    {
+      "id": "RowColumnSeparatingCertificate",
+      "deps": [
+        "CoinvariantModel",
+        "CyclicCommutantSpanning",
+        "TableauRowColumnStabilizers",
+        "DominanceOnPartitions",
+        "DegenerateAffineHeckeAlgebra"
+      ],
+      "available": [
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Provides the actual Hecke quotient in the reviewed statement."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.permutation_adjacent",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L196",
+          "use": "Connects the permutation action to the verified adjacent reflection generators."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.polynomial_X",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L145",
+          "use": "Identifies the intended dot-polynomial evaluation."
+        },
+        {
+          "module": "Proofs.StandardYoungTableau",
+          "declaration": "StandardYoungTableau",
+          "revision": "sha256:1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/StandardYoungTableau.lean#L26",
+          "use": "Inherited through stabilizers. Supplies the particular shape-indexed labelings in the statement and their witnesses."
+        },
+        {
+          "module": "Proofs.TableauRowColumnStabilizers",
+          "declaration": "TableauRowColumnStabilizers",
+          "revision": "sha256:95b63ae6c9cb70d7e245fe81caefb7c591e5374073210916c361fb637fb38f84",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/TableauRowColumnStabilizers.lean#L33",
+          "use": "Identifies the finite row and column subgroup filters used to expand the projectors."
+        },
+        {
+          "module": "Proofs.DominanceOnPartitions",
+          "declaration": "DominanceOnPartitions",
+          "revision": "sha256:b34d55990044be6f762e507e34fbc1b4affb12861cb5503ef4b7aee8afc114f8",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DominanceOnPartitions.lean#L5",
+          "use": "Supplies the prefix-sum and saturation clauses for the two size-four covers."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel.basis_apply",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L2008",
+          "use": "Identifies the basis in the actual quotient with the ordered Artin monomials."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel.representation_dot",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L2155",
+          "use": "Gives the required negative multiplication image of each Hecke dot."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel.representation_reflection",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L2161",
+          "use": "Connects the actual Hecke reflection action to the checked adjacent operator."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel.quotientTau_q",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L2020",
+          "use": "Identifies the adjacent operator on a quotient polynomial with the descended swap and divided difference."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel.reflection_action",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L2043",
+          "use": "Supplies the verified integral coordinates of each adjacent operator in the model."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel.dot_action",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L2034",
+          "use": "Supplies the verified integral multiplication coordinates used in the Artin monomials."
+        },
+        {
+          "module": "Proofs.CyclicCommutantSpanning",
+          "declaration": "CyclicCommutantSpanning",
+          "revision": "sha256:462fd5a0edb1c6180560f75c03c6a719db2cbf6af880eba8a42c6168908337d0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CyclicCommutantSpanning.lean#L7",
+          "use": "Lifts the finite collection of checks to every element of the generated dot algebra."
+        },
+        {
+          "module": "Mathlib.Data.Matrix.Basic",
+          "declaration": "RingHom.mapMatrix",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Matrix/Basic.lean#L613",
+          "use": "Transports integral column identities to Complex coordinates."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Matrix.ToLin",
+          "declaration": "Matrix.toLinAlgEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Matrix/ToLin.lean#L813",
+          "use": "Connects the selected matrix entries with the actual quotient endomorphisms."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.induction_on",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L385",
+          "use": "Shows all polynomial evaluations are in the adjoin of the multiplication operators."
+        }
+      ],
+      "approach": "The proof builds the reviewed four-strand tableaux and their tight dominance chain, identifies the normalized row-column factors via the checked stabilizers, and uses the actual coinvariant basis and representation from the model module. Exact sparse integral column operations give every required table row and the target entries, with transport of the denominators to Complex. CyclicCommutantSpanning gives annihilation of the entire dot-polynomial image, yielding the value 13/4 on the target and nonmembership for every F. The source follows (6), (7), (14)–(15), (19)–(20) and Lemma 3, with independent finite certificates for this convention. Native statement references DegenerateAffineHeckeAlgebra, StandardYoungTableau, TableauRowColumnStabilizers. Additional native proof or reached helper references CoinvariantModel, CyclicCommutantSpanning, DominanceOnPartitions. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "6c88908942d37e73ed1a8d5e91ff131c32a2b6d55a0a05cb854312254d91ac53"
+    },
+    {
+      "id": "ParabolicSandwichDegreeGap",
+      "deps": [
+        "ParabolicSandwichFactorization",
+        "DegenerateAffineHeckePBW"
+      ],
+      "available": [
+        {
+          "module": "Proofs.ParabolicSandwichFactorization",
+          "declaration": "ParabolicSandwich.factorization",
+          "revision": "sha256:9a62536f0649cbd66edf972db7d8e16164449b0cc247fbe2896532485c0b4634",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/ParabolicSandwichFactorization.lean#L140",
+          "use": "Provides the polynomial D_F and exact AFB equality in the canonical quotient."
+        },
+        {
+          "module": "Proofs.ParabolicSandwichFactorization",
+          "declaration": "ParabolicSandwich.poly_coeff_sum",
+          "revision": "sha256:9a62536f0649cbd66edf972db7d8e16164449b0cc247fbe2896532485c0b4634",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/ParabolicSandwichFactorization.lean#L99",
+          "use": "Identifies the reviewed coefficient-sum evaluation with the factorization supplier's polynomial map."
+        },
+        {
+          "module": "Proofs.ParabolicSandwichFactorization",
+          "declaration": "ParabolicSandwich.mem_parabolicPerms",
+          "revision": "sha256:9a62536f0649cbd66edf972db7d8e16164449b0cc247fbe2896532485c0b4634",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/ParabolicSandwichFactorization.lean#L54",
+          "use": "Recognizes the finite filter used in the parabolic sign/trivial sums."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.basis_apply",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L860",
+          "use": "Identifies the PBW coordinates used to detect the top coefficient."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.cross_leading_coeff",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L1020",
+          "use": "Computes the top contribution of a permutation crossed through the dot polynomial."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.repr_wordSpan_zero",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L1000",
+          "use": "Controls all higher PBW coefficients under the filtered products."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Inherited through PBW. Gives the reviewed quotient in the statement."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.permutation_adjacent",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L196",
+          "use": "Inherited through PBW. Connects the fixed permutation map with that quotient's generators."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+          "declaration": "MvPolynomial.coeff_homogeneousComponent",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Homogeneous.lean#L548",
+          "use": "Restricts to coefficients of the top homogeneous part."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Rename",
+          "declaration": "MvPolynomial.coeff_rename_mapDomain",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Rename.lean#L398",
+          "use": "Tracks permutations and fixed exponents of that top part."
+        },
+        {
+          "module": "Mathlib.Algebra.Ring.CharZero",
+          "declaration": "CharZero.eq_neg_self_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Ring/CharZero.lean#L102",
+          "use": "Rules out a nonzero coefficient fixed by sign negation."
+        }
+      ],
+      "approach": "The factorization supplier gives D_F in the actual algebra, and the linked PBW support gives the degree filtration and top coefficients in the same basis. The top D_F is alternating on J. The compiled proof checks directly that any nonzero top coefficient has distinct exponents on the three indices. It proves the outer degree is unchanged by testing the identity permutation and using the order-three product of the outer swap and an adjacent swap to exclude cancellation. The recorded proof adaptation retains the manuscript's leading-symbol and noncancellation argument. Coordinate proofs were adapted locally from the three-strand reasoning. Native statement references DegenerateAffineHeckeAlgebra. Additional native proof or reached helper references DegenerateAffineHeckePBW, ParabolicSandwichFactorization. An isolated import located HeckePBW.family.eq_1 in this endpoint's own olean; the name was attributed to ThreeStrandExamplesVanish only when importing the whole library together. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "85c56f3976d95bc498c00c199f14f6d8e6a5c5423fc427fed846814018ea2310"
+    },
+    {
+      "id": "FailureForNormalizedRowColumnIdempotents",
+      "deps": [
+        "RowColumnSeparatingCertificate",
+        "DegenerateAffineHeckeAlgebra",
+        "DominanceOnPartitions",
+        "TableauRowColumnStabilizers"
+      ],
+      "available": [
+        {
+          "module": "Proofs.RowColumnSeparatingCertificate",
+          "declaration": "RowColumnSeparatingCertificate",
+          "revision": "sha256:6c88908942d37e73ed1a8d5e91ff131c32a2b6d55a0a05cb854312254d91ac53",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/RowColumnSeparatingCertificate.lean#L929",
+          "use": "Provides the exact all-polynomial noncollapse, the generator-compatible maps and the size-four witnesses."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Defines the original quotient and distinguished generators in the assertion and its specialization."
+        },
+        {
+          "module": "Proofs.DominanceOnPartitions",
+          "declaration": "DominanceOnPartitions",
+          "revision": "sha256:b34d55990044be6f762e507e34fbc1b4affb12861cb5503ef4b7aee8afc114f8",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DominanceOnPartitions.lean#L5",
+          "use": "Specifies covers in the closed assertion and transports the certificate's prefix covers."
+        },
+        {
+          "module": "Proofs.TableauRowColumnStabilizers",
+          "declaration": "TableauRowColumnStabilizers",
+          "revision": "sha256:95b63ae6c9cb70d7e245fe81caefb7c591e5374073210916c361fb637fb38f84",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/TableauRowColumnStabilizers.lean#L33",
+          "use": "Defines the very same projectors on both sides of the original equality."
+        },
+        {
+          "module": "Proofs.StandardYoungTableau",
+          "declaration": "StandardYoungTableau",
+          "revision": "sha256:1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/StandardYoungTableau.lean#L26",
+          "use": "Inherited through stabilizers. Identifies the tableau types used in the statement and specialization."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Perm.Sign",
+          "declaration": "Equiv.Perm.mclosure_swap_castSucc_succ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Perm/Sign.lean#L125",
+          "use": "Supplies generation needed to identify both permutation maps."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Submonoid.Basic",
+          "declaration": "MonoidHom.eq_of_eqOn_denseM",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Submonoid/Basic.lean#L333",
+          "use": "Turns adjacent generator agreement into equality of permutation monoid homomorphisms."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.algHom_ext",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L435",
+          "use": "Turns variable agreement into equality of the two dot-polynomial maps."
+        }
+      ],
+      "approach": "The compiled proof specializes the closed all-size positive assertion to the certified size-four tableaux and P=Q=X 0. It transports the certificate's covers to the specified dominance order and shows its two maps are the ones chosen by a putative collapse, using adjacent generation and equality on polynomial generators. The exact all-polynomial failure then refutes the closed assertion and supplies the reviewed witness branch. This is the manuscript's independent finite-model proof of Theorem 1 in §3.1. The Hecke and stabilizer references are needed by the assertion's types and its equality transport. No PBW argument contributes to this endpoint. Native statement references DegenerateAffineHeckeAlgebra, DominanceOnPartitions, StandardYoungTableau, TableauRowColumnStabilizers. Additional native proof or reached helper references RowColumnSeparatingCertificate. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "4e45ab576e7ba3359bc60051400a0921f8790bb116094bec03ebade9e9f9a013"
+    },
+    {
+      "id": "SeminormalSeparatingCertificate",
+      "deps": [
+        "CoinvariantModel",
+        "CyclicCommutantSpanning",
+        "SeminormalTableauProjector"
+      ],
+      "available": [
+        {
+          "module": "Proofs.SeminormalTableauProjector",
+          "declaration": "SeminormalTableauProjector",
+          "revision": "sha256:2d8f4dea21e26885fa8609aef35ab610ea182d4152c2051f0670f2cb8695ebe6",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/SeminormalTableauProjector.lean#L35",
+          "use": "Provides the recursive projector in the statement and the exact three prefix specializations."
+        },
+        {
+          "module": "Proofs.StandardYoungTableau",
+          "declaration": "StandardYoungTableau",
+          "revision": "sha256:1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/StandardYoungTableau.lean#L26",
+          "use": "Inherited through the projector module. Supplies the reviewed tableau type and inverse layouts."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Inherited through the model. Supplies the original quotient on which the given representation acts."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel.divided_spec",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L87",
+          "use": "Identifies divided differences by the same gap equation on the polynomial ring."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel.dot_action",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L2034",
+          "use": "Gives checked matrix coordinates for multiplication in the actual basis."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel.reflection_action",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L2043",
+          "use": "Gives checked coordinates for the descended adjacent action used in the products."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel.basis_apply",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L2008",
+          "use": "Identifies the checked basis with the ordered monomial vectors supplied at the endpoint."
+        },
+        {
+          "module": "Proofs.CyclicCommutantSpanning",
+          "declaration": "CyclicCommutantSpanning",
+          "revision": "sha256:462fd5a0edb1c6180560f75c03c6a719db2cbf6af880eba8a42c6168908337d0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CyclicCommutantSpanning.lean#L7",
+          "use": "Extends the finite annihilation checks to the entire generated dot algebra."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Perm.ViaEmbedding",
+          "declaration": "Equiv.Perm.viaEmbeddingHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Perm/ViaEmbedding.lean#L45",
+          "use": "Lifts the first three-strand permutation factors into four strands."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.mapDomainAlgHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L282",
+          "use": "Implements the recursive prefix transport of the group-algebra factors."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.lift_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L249",
+          "use": "Computes each exact group term in the supplied representation."
+        },
+        {
+          "module": "Mathlib.Data.Matrix.Basic",
+          "declaration": "RingHom.mapMatrix",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Matrix/Basic.lean#L613",
+          "use": "Transports the checked integral numerator calculations to Complex."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Matrix.ToLin",
+          "declaration": "Matrix.toLinAlgEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Matrix/ToLin.lean#L813",
+          "use": "Relates checked coordinate matrices to endomorphism evaluation in the supplied basis."
+        }
+      ],
+      "approach": "The proof specializes the checked recursive projector on the supplied tableau layouts to the three formulas in (16). The basis and action hypotheses of this conditional endpoint identify the caller's operators with the verified coinvariant coordinates. Cancellation in the polynomial domain identifies its divided differences before passage to the quotient. It computes the selected entries by exact integral columns with the prescribed denominators, checks the value 1/3 and uses cyclic spanning and linearity for every operator in the adjoin. The registered theorem's model hypotheses remain inputs here and are furnished explicitly in FailureForSeminormalIdempotents. Native statement references DegenerateAffineHeckeAlgebra, SeminormalTableauProjector, StandardYoungTableau. Additional native proof or reached helper references CoinvariantModel, CyclicCommutantSpanning. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "da0c1e195dc6d1494d9b499814075dbc226d1d104259fb864db91464862f0cab"
+    },
+    {
+      "id": "PolynomialCollapseOverTheCentre",
+      "deps": [
+        "DegenerateAffineHeckePBW"
+      ],
+      "available": [
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Inherited through PBW. Defines the exact Hecke algebra in the reviewed statement."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.polynomial_X",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L145",
+          "use": "Inherited through PBW. Matches the dot algebra map with the reviewed variables."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.permutation_adjacent",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L196",
+          "use": "Inherited through PBW. Matches the permutation factors with the quotient generators."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.basis_apply",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L860",
+          "use": "Supplies the ordered polynomial fibers of the Hecke basis."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.modelCombination_injective",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L591",
+          "use": "Supplies faithfulness for centrality checked in the rational model."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.model_polynomial",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L807",
+          "use": "Identifies polynomial coefficients in the rational model."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.permute_poly",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L56",
+          "use": "Identifies the action on polynomial coefficients with renaming."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem",
+          "declaration": "MvPolynomial.esymmAlgEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Symmetric/FundamentalTheorem.lean#L340",
+          "use": "Provides the exact elementary-symmetric parameter algebra isomorphism."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem",
+          "declaration": "MvPolynomial.esymmAlgEquiv_symm_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Symmetric/FundamentalTheorem.lean#L346",
+          "use": "Identifies the elementary generators in that parameterization."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Lifts",
+          "declaration": "Polynomial.lifts_iff_coeff_lifts",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Lifts.lean#L72",
+          "use": "Keeps the root polynomials in the required suffix coefficient rings."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Div",
+          "declaration": "Polynomial.mul_divByMonic_cancel_left",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L453",
+          "use": "Identifies successive monic root factorizations."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Div",
+          "declaration": "Polynomial.natDegree_modByMonic_lt",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Div.lean#L175",
+          "use": "Bounds the exponent after each monic reduction."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.LinearIndependent.Basic",
+          "declaration": "linearIndependent_monoidHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/LinearIndependent/Basic.lean#L516",
+          "use": "Establishes independence of distinct permutation evaluation homomorphisms."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Matrix.Nonsingular",
+          "declaration": "Matrix.linearIndependent_col_iff_row",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Matrix/Nonsingular.lean#L138",
+          "use": "Converts the independent rows of the square evaluation matrix to independent columns."
+        },
+        {
+          "module": "Mathlib.Data.Fintype.BigOperators",
+          "declaration": "Fintype.card_pi",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Fintype/BigOperators.lean#L135",
+          "use": "Computes the cardinality of the dependent Artin exponent set."
+        },
+        {
+          "module": "Mathlib.Data.Fintype.Perm",
+          "declaration": "Fintype.card_perm",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Fintype/Perm.lean#L155",
+          "use": "Computes the cardinality of the permutation factors."
+        },
+        {
+          "module": "Mathlib.Data.Nat.Factorial.BigOperators",
+          "declaration": "Finset.prod_range_add_one_eq_factorial",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Nat/Factorial/BigOperators.lean#L48",
+          "use": "Converts the Artin index product to n factorial."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+          "declaration": "Submodule.mem_span_range_iff_exists_fun",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean#L381",
+          "use": "Extracts finite coefficients for central columns and their chosen lifts."
+        },
+        {
+          "module": "Mathlib.Order.WellQuasiOrder",
+          "declaration": "Pi.wellQuasiOrderedLE",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Order/WellQuasiOrder.lean#L212",
+          "use": "Supplies the finite product of pointwise orders used for Dickson's lemma."
+        },
+        {
+          "module": "Mathlib.Order.WellQuasiOrder",
+          "declaration": "WellQuasiOrderedLE.finite_of_isAntichain",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Order/WellQuasiOrder.lean#L158",
+          "use": "Makes the set of minimal leading exponents finite at each module position."
+        },
+        {
+          "module": "Mathlib.Data.Finsupp.MonomialOrder.DegLex",
+          "declaration": "MonomialOrder.degLex",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Finsupp/MonomialOrder/DegLex.lean#L199",
+          "use": "Implements the prescribed monomial order for the module position comparison."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.coeff_monomial_mul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L658",
+          "use": "Computes the coefficient after multiplication by the monomial that cancels the selected leading term."
+        }
+      ],
+      "approach": "The proof implements §4 in the original presented algebra. PBW gives the polynomial fibers and its rational model proves centrality of symmetric scalars. Descending monic-root reduction gives Artin spanning. The source explicitly replaces iterated conjugate root counts with Dedekind independence of the permutation evaluations and the square row/column rank comparison. The resulting Artin basis and PBW fibers give the central basis with the stated factorial ranks. The proof transports to elementary-symmetric parameters, uses the finite pointwise minimal leading exponents in each position, and performs well-founded division by decreasing the greatest reducible term. It proves zero-remainder equivalence, reconstructs F from the lifts, and uses the ordinary symmetric coefficient ring for collapse. Fraction fields occur in the proofs of centrality and independence. Native statement references DegenerateAffineHeckeAlgebra. Additional native proof or reached helper references DegenerateAffineHeckePBW. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "b88928a4db92a66a2d81cd116e99c4034597c817082a0b438e9dad1ba9978eaf"
+    },
+    {
+      "id": "EvaluatedRegularModuleNoncollapse",
+      "deps": [
+        "FailureForNormalizedRowColumnIdempotents",
+        "ParabolicSandwichFactorization"
+      ],
+      "available": [
+        {
+          "module": "MackeyDiagrams.Embedding",
+          "declaration": "MackeyDiagrams.ConjEmbedding.ofConjugator",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Embedding.lean#L29",
+          "use": "Builds the reviewed strand embedding from the identity conjugator and lower subgroup."
+        },
+        {
+          "module": "MackeyDiagrams.Dot",
+          "declaration": "MackeyDiagrams.Dot",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Dot.lean#L16",
+          "use": "Provides the group dot and its intertwining witness in the statement and proof."
+        },
+        {
+          "module": "MackeyDiagrams.Diagram",
+          "declaration": "MackeyDiagrams.Diagram.upDot",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Diagram.lean#L33",
+          "use": "Provides the exact group-dot word sent through the diagram evaluation."
+        },
+        {
+          "module": "MackeyDiagrams.AlgebraDot",
+          "declaration": "MackeyDiagrams.AlgebraUpDot.eval",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/AlgebraDot.lean#L52",
+          "use": "Provides the filled-node evaluation to the biset homomorphism."
+        },
+        {
+          "module": "MackeyDiagrams.AlgebraDot",
+          "declaration": "MackeyDiagrams.AlgebraUpDot.ofGroupDot",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/AlgebraDot.lean#L75",
+          "use": "Turns the group dot into its singleton label for comparison."
+        },
+        {
+          "module": "MackeyDiagrams.AlgebraDot",
+          "declaration": "MackeyDiagrams.AlgebraUpDot.eval_ofGroupDot",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/AlgebraDot.lean#L79",
+          "use": "Identifies this singleton evaluation with the evaluated diagram up-dot."
+        },
+        {
+          "module": "MackeyDiagrams.AlgebraDot",
+          "declaration": "MackeyDiagrams.AlgebraUpDot.eval_apply",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/AlgebraDot.lean#L72",
+          "use": "Computes the evaluated action on coefficients as right multiplication for both the group and filled labels."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.ofCoeff_coeff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L131",
+          "use": "Converts that coefficient expression back into a product in the group algebra."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.lift_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L249",
+          "use": "Transports each singleton group element to its actual Hecke image."
+        },
+        {
+          "module": "Mathlib.Algebra.Module.LinearMap.Defs",
+          "declaration": "LinearMap.mulRight",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/LinearMap/Defs.lean#L1043",
+          "use": "Implements the right-multiplication maps on the Hecke regular module."
+        },
+        {
+          "module": "Proofs.FailureForNormalizedRowColumnIdempotents",
+          "declaration": "FailureForNormalizedRowColumnIdempotents",
+          "revision": "sha256:4e45ab576e7ba3359bc60051400a0921f8790bb116094bec03ebade9e9f9a013",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/FailureForNormalizedRowColumnIdempotents.lean#L8",
+          "use": "Supplies the actual all-polynomial inequality used at input 1."
+        },
+        {
+          "module": "Proofs.ParabolicSandwichFactorization",
+          "declaration": "ParabolicSandwichFactorization",
+          "revision": "sha256:9a62536f0649cbd66edf972db7d8e16164449b0cc247fbe2896532485c0b4634",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/ParabolicSandwichFactorization.lean#L372",
+          "use": "Supplies the concrete factorization witnesses and the normalized row-column label equations."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Inherited through the native prerequisites. Defines the genuine Hecke regular module in the statement."
+        },
+        {
+          "module": "Proofs.DominanceOnPartitions",
+          "declaration": "DominanceOnPartitions",
+          "revision": "sha256:b34d55990044be6f762e507e34fbc1b4affb12861cb5503ef4b7aee8afc114f8",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DominanceOnPartitions.lean#L5",
+          "use": "Inherited through the row-column failure. Specifies the reviewed shape covers."
+        },
+        {
+          "module": "Proofs.TableauRowColumnStabilizers",
+          "declaration": "TableauRowColumnStabilizers",
+          "revision": "sha256:95b63ae6c9cb70d7e245fe81caefb7c591e5374073210916c361fb637fb38f84",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/TableauRowColumnStabilizers.lean#L33",
+          "use": "Inherited through the native prerequisites. Defines the row-column subgroup filters of the filled labels."
+        },
+        {
+          "module": "Proofs.StandardYoungTableau",
+          "declaration": "StandardYoungTableau",
+          "revision": "sha256:1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/StandardYoungTableau.lean#L26",
+          "use": "Inherited through the stabilizers. Defines the actual shape-indexed tableaux used in the label comparison."
+        }
+      ],
+      "approach": "The imported owner diagram definitions occur in the type. The proof actually uses AlgebraUpDot.eval_apply and eval_ofGroupDot to turn evaluation on the induction biset into right multiplication, using the trivial lower subgroup. The heads of the diagram labels match the normalized row-column formula by ParabolicSandwichFactorization, after the proof identifies the group maps and concrete tableaux. The all-polynomial inequality from FailureForNormalizedRowColumnIdempotents is then recovered by evaluating a putative equality of composed endomorphisms at 1. This is the paper's evaluated-dot proof and retains its distinction between the group dots and the added Hecke polynomial decorations. The vendored Mackey modules match the owner manifest and the retained recursive audit covers the evaluated declarations. Native statement references DegenerateAffineHeckeAlgebra, DominanceOnPartitions, StandardYoungTableau, TableauRowColumnStabilizers. Additional native proof or reached helper references FailureForNormalizedRowColumnIdempotents, ParabolicSandwichFactorization. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "406133078aae2fb4509ff882135262330981127104272d6a08c800a9a056449e"
+    },
+    {
+      "id": "RowColumnTripleProductDegree",
+      "deps": [
+        "ParabolicSandwichFactorization",
+        "ParabolicSandwichDegreeGap",
+        "DegenerateAffineHeckePBW",
+        "DominanceOnPartitions"
+      ],
+      "available": [
+        {
+          "module": "Proofs.ParabolicSandwichFactorization",
+          "declaration": "ParabolicSandwich.rc_T",
+          "revision": "sha256:9a62536f0649cbd66edf972db7d8e16164449b0cc247fbe2896532485c0b4634",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/ParabolicSandwichFactorization.lean#L343",
+          "use": "Supplies the explicit left normalized row-column factor for the checked tableau."
+        },
+        {
+          "module": "Proofs.ParabolicSandwichFactorization",
+          "declaration": "ParabolicSandwich.rc_S",
+          "revision": "sha256:9a62536f0649cbd66edf972db7d8e16164449b0cc247fbe2896532485c0b4634",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/ParabolicSandwichFactorization.lean#L353",
+          "use": "Supplies the explicit middle normalized row-column factor."
+        },
+        {
+          "module": "Proofs.ParabolicSandwichFactorization",
+          "declaration": "ParabolicSandwich.rc_R",
+          "revision": "sha256:9a62536f0649cbd66edf972db7d8e16164449b0cc247fbe2896532485c0b4634",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/ParabolicSandwichFactorization.lean#L347",
+          "use": "Supplies the explicit right normalized row-column factor."
+        },
+        {
+          "module": "Proofs.ParabolicSandwichFactorization",
+          "declaration": "ParabolicSandwich.poly_coeff_sum",
+          "revision": "sha256:9a62536f0649cbd66edf972db7d8e16164449b0cc247fbe2896532485c0b4634",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/ParabolicSandwichFactorization.lean#L99",
+          "use": "Identifies the reviewed polynomial evaluation with the factorization and degree-gap evaluation."
+        },
+        {
+          "module": "Proofs.ParabolicSandwichDegreeGap",
+          "declaration": "ParabolicSandwichDegreeGap",
+          "revision": "sha256:85c56f3976d95bc498c00c199f14f6d8e6a5c5423fc427fed846814018ea2310",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/ParabolicSandwichDegreeGap.lean#L448",
+          "use": "Supplies the degree lower bound for every nonzero collapsed sandwich."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.basis_apply",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L860",
+          "use": "Identifies the ordered normal-form coordinate being computed."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.cross_permutation_bound",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L975",
+          "use": "Crosses the finite permutations through the dots with lower-degree corrections."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckePBW",
+          "declaration": "HeckePBW.repr_wordSpan_zero",
+          "revision": "sha256:0ea453b189311190281b5a695e44403c3f5417b62c12316a173330c9a372ebe0",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckePBW.lean#L1000",
+          "use": "Proves those lower-degree corrections have zero contribution to the selected coefficient."
+        },
+        {
+          "module": "Proofs.DominanceOnPartitions",
+          "declaration": "DominanceOnPartitions",
+          "revision": "sha256:b34d55990044be6f762e507e34fbc1b4affb12861cb5503ef4b7aee8afc114f8",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DominanceOnPartitions.lean#L5",
+          "use": "Supplies the bounded dominance checks that prove the prescribed tight covers."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Inherited through PBW. Gives the actual quotient in the reviewed statement."
+        },
+        {
+          "module": "Proofs.StandardYoungTableau",
+          "declaration": "StandardYoungTableau",
+          "revision": "sha256:1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/StandardYoungTableau.lean#L26",
+          "use": "Inherited through the factorization and stabilizer modules. Gives the required actual labelings in the statement."
+        },
+        {
+          "module": "Proofs.TableauRowColumnStabilizers",
+          "declaration": "TableauRowColumnStabilizers",
+          "revision": "sha256:95b63ae6c9cb70d7e245fe81caefb7c591e5374073210916c361fb637fb38f84",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/TableauRowColumnStabilizers.lean#L33",
+          "use": "Inherited through the factorization module. Defines the normalized projector filters in the statement."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Defs",
+          "declaration": "Module.Basis.repr_self",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Defs.lean#L131",
+          "use": "Reads the coefficient of the selected PBW basis vector."
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "declaration": "List.sum_toFinset",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L1085",
+          "use": "Transports the finite tested permutation list to its deduplicated sum."
+        }
+      ],
+      "approach": "The proof uses the factorization module's concrete tableaux, hooks and three normalized projectors directly. The crossing bound computes the degree-two symbol of the triple product in the actual PBW basis. It checks the finite contributing permutations and reads the prescribed nonzero coefficient 1/256. The reviewed all-F degree lower bound is supplied separately by ParabolicSandwichDegreeGap. DominanceOnPartitions supplies the native prefix order for the two tight covers. This implements §2 step 3 with the same top-degree comparison and exact finite enumeration. Native statement references DegenerateAffineHeckeAlgebra, StandardYoungTableau, TableauRowColumnStabilizers. Additional native proof or reached helper references DegenerateAffineHeckePBW, DominanceOnPartitions, ParabolicSandwichDegreeGap, ParabolicSandwichFactorization. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "dbf8690319498a01dc5fbd28b1b72cc61470a1f94014f4ffa85aa4549ca15f14"
+    },
+    {
+      "id": "FailureForSeminormalIdempotents",
+      "deps": [
+        "SeminormalSeparatingCertificate",
+        "DegenerateAffineHeckeAlgebra",
+        "DominanceOnPartitions",
+        "SeminormalTableauProjector",
+        "CoinvariantModel"
+      ],
+      "available": [
+        {
+          "module": "Proofs.SeminormalSeparatingCertificate",
+          "declaration": "SeminormalSeparatingCertificate",
+          "revision": "sha256:da0c1e195dc6d1494d9b499814075dbc226d1d104259fb864db91464862f0cab",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/SeminormalSeparatingCertificate.lean#L660",
+          "use": "Separates the exact target from every operator in the adjoin once all its representation and layout hypotheses are supplied."
+        },
+        {
+          "module": "Proofs.CoinvariantModel",
+          "declaration": "CoinvariantModel",
+          "revision": "sha256:c6104ce940642a7458c38bf5f6970448432a90941ed0b310eb2bfce24b77a849",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/CoinvariantModel.lean#L2170",
+          "use": "Supplies the actual ordered Complex basis, representation and the three required operator identities."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L216",
+          "use": "Gives the reviewed actual quotient of the closed assertion."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.permutation_adjacent",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L196",
+          "use": "Connects the chosen permutation words to the quotient reflections."
+        },
+        {
+          "module": "Proofs.DegenerateAffineHeckeAlgebra",
+          "declaration": "DegenerateAffineHeckeAlgebra.polynomial_X",
+          "revision": "sha256:3e318f83f33bbe6771f2c5699da31b1c6cdffe214c74ddc73078465d819d707c",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DegenerateAffineHeckeAlgebra.lean#L145",
+          "use": "Matches the dot-polynomial map with the reviewed chosen generators."
+        },
+        {
+          "module": "Proofs.DominanceOnPartitions",
+          "declaration": "DominanceOnPartitions",
+          "revision": "sha256:b34d55990044be6f762e507e34fbc1b4affb12861cb5503ef4b7aee8afc114f8",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/DominanceOnPartitions.lean#L5",
+          "use": "Defines the order and supplies the size-four cover checks."
+        },
+        {
+          "module": "Proofs.SeminormalTableauProjector",
+          "declaration": "SeminormalTableauProjector",
+          "revision": "sha256:2d8f4dea21e26885fa8609aef35ab610ea182d4152c2051f0670f2cb8695ebe6",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/SeminormalTableauProjector.lean#L35",
+          "use": "Defines the recursive projector evaluated by the chosen word map and identified with the certificate's projector."
+        },
+        {
+          "module": "Proofs.StandardYoungTableau",
+          "declaration": "StandardYoungTableau",
+          "revision": "sha256:1a53c70b68c8927f56acde1208116ff8735091226c6c76762b56f9975c200dcb",
+          "url": "file:///home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/Proofs/StandardYoungTableau.lean#L26",
+          "use": "Inherited through the projector. Supplies the shape-indexed labelings and reviewed standardness predicates."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Perm.Sign",
+          "declaration": "Equiv.Perm.mclosure_swap_castSucc_succ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Perm/Sign.lean#L125",
+          "use": "Gives existence of an adjacent word for each permutation."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeMonoid.Basic",
+          "declaration": "FreeMonoid.hom_eq",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeMonoid/Basic.lean#L324",
+          "use": "Checks equality of the two word lifts on the adjacent generators."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Submonoid.Membership",
+          "declaration": "FreeMonoid.mrange_lift",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Submonoid/Membership.lean#L245",
+          "use": "Connects word existence with generation by adjacent transpositions."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "declaration": "MonoidAlgebra.lift_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Basic.lean#L240",
+          "use": "Identifies the chosen-word evaluation with the actual group-algebra map."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.induction_on",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L385",
+          "use": "Maps every ordinary polynomial into the adjoin of the model multiplication operators."
+        }
+      ],
+      "approach": "The proof constructs the actual layout and tight shape chain, transports the classically chosen adjacent words to the actual Hecke permutation map, and identifies the coefficient evaluations with the ordinary dot-polynomial map. It applies CoinvariantModel to discharge the representation and ordered basis hypotheses of SeminormalSeparatingCertificate. The certificate then annihilates every collapsed image and gives a nonzero target, first at the P=Q=X 0 specialization of the closed assertion and also in the explicit witness conclusion. The approach implements the paper's independent seminormal failure with the checked projector recursion and does not use the row-column noncollapse. Native statement references DegenerateAffineHeckeAlgebra, DominanceOnPartitions, SeminormalTableauProjector, StandardYoungTableau. Additional native proof or reached helper references CoinvariantModel, SeminormalSeparatingCertificate. The reviewed source, compiler receipt and olean hashes match. The recursive audit reports propext, Classical.choice and Quot.sound.",
+      "proofHash": "96d70d643ca0022637c54ec9609580dd50f6e643f3738be026d921fa9dbd0906"
+    }
+  ],
+  "repairs": [],
+  "holds": []
+}

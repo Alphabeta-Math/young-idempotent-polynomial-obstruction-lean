@@ -1,0 +1,2 @@
+import Proofs.RowColumnTripleProductDegree
+#print axioms RowColumnTripleProductDegree
