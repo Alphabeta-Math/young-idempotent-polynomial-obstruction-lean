@@ -1,9 +1,9 @@
 {
-  "status": "pending_github",
+  "status": "retry_deadline_reached",
   "pr_created": false,
-  "attempts": 10,
+  "attempts": 12,
   "error": "unexpected end of JSON input",
   "head": "Alphabeta-Math:mo-469530-verified-20261203",
   "automatic_retry_limit": 12,
-  "checked_at": "2026-12-02T18:04:52.981620+00:00"
+  "checked_at": "2026-12-02T18:37:01.228448+00:00"
 }

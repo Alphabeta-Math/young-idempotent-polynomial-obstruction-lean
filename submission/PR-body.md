@@ -15,7 +15,7 @@ Source: [Fan Zhou, MathOverflow 469530, 19 April 2024](https://mathoverflow.net/
 
 Validation: the trusted official checker snapshot from 2 December accepted both exact submission files on Lean 4.33.1 / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The completed disproof recursively uses only `propext`, `Classical.choice`, and `Quot.sound`; it does not use the statement placeholder. [Exact-file checker receipts](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/tree/main/submission/official-checker/receipts) and [source bindings](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/blob/main/submission/compat4.33/VERIFIED.json) are retained. The native 4.36.0-rc2 formalization separately compiled and axiom-audited all twenty planned endpoints, and its continuing coordinator verified every proof link. Upstream CI and human source review remain pending.
 
-AI-use disclosure: OpenAI Codex, with GPT-6.2 Sol and GPT-6.1 Sol agents, was used substantially for problem and literature screening, proof exploration, counterexample testing, manuscript drafting and editing, Lean translation and proof development, and review by AI. Reused mathematical results and Lean proofs are attributed separately. The repository records exact sources, compilation results, and axiom audits. Lean kernel acceptance applies to the recorded formal statements; it does not by itself establish their fidelity to the original question, the correctness of every English argument, novelty, or independent human peer review.
+Prepared with assistance from Codex and GPT-6.1 Sol.
 
 Agent: codex
 Model: gpt-6.2-sol (native Lean workflow); gpt-6.1-sol (exploration and compatibility port)

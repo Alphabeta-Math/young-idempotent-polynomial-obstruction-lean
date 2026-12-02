@@ -45,8 +45,8 @@ body = r'''      <div class="article-body container" data-pagefind-body>
         <p>Original question: <a href="https://mathoverflow.net/questions/469530">Fan Zhou, MathOverflow 469530, 19 April 2024</a>, listed as <a href="https://lefttosolve.com/p/mo-469530">LeftToSolve mo-469530</a>. Diagrammatic background: <a href="https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean">Bimodule String Diagrams and the Generalized Mackey Decomposition</a>.</p>
       </div>'''
 disclosure = (ROOT / 'AI_DISCLOSURE.md').read_text().split('\n\n', 1)[1].strip()
-body = body.replace('        <p>Original question:',
-                    '        <p><strong>AI-use disclosure.</strong> ' + escape(disclosure) + '</p>\n        <p>Original question:')
+body = body.replace('      <div class="article-body container" data-pagefind-body>\n',
+                    '      <div class="article-body container" data-pagefind-body>\n        <p class="ai-assistance">' + escape(disclosure) + '</p>\n')
 template = template[:start] + body + template[end:]
 assert '_HERE' not in template
 (SITE / 'articles' / f'{slug}.html').write_text(template)

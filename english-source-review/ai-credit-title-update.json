@@ -1,0 +1,16 @@
+{
+  "updated_at": "2026-12-02T18:33:00.191824+00:00",
+  "reason": "User requested undoing long end-of-paper AI disclaimer and using a short author credit matching supplied example",
+  "credit": "Prepared with assistance from Codex and GPT-6.1 Sol",
+  "credit_page": 1,
+  "author": "Ian Xiao (Alphabeta-Math)",
+  "date": "2 December 2026",
+  "tex_sha256": "de3ff9fc93ef137d08060f4d240eb19f40456b443c14bc0fa97def885a6f3989",
+  "pdf_sha256": "27448204b97de76b92899f72660ff6a308825bd45a7c42fbd069ae38ca7f44f9",
+  "pages": 9,
+  "original_mathematical_source_sha256": "57c4404a10d1631dbe1f46732bb82618cc70f3aaebcfd55204700dac1dec0695",
+  "restoring_original_author_and_date_restores_original_source_exactly": true,
+  "all20_lean_source_hashes_unchanged": true,
+  "compile_exit_code": 0,
+  "visual_inspection": "Title page inspected: short assistance line beneath author and above date, matching supplied example."
+}
