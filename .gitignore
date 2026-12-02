@@ -19,3 +19,6 @@ evidence/target-selection/source-review/lascoux-*.txt
 evidence/target-selection/source-review/author-page.html
 # Temporary system-tool extraction is not a project dependency.
 english-source-review/temporary-build-deps/
+
+__pycache__/
+*.pyc
