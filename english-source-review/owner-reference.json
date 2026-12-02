@@ -1,0 +1,13 @@
+{
+  "origin": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean.git",
+  "head": "e365e037251b6961dd46aad7dd37066d28745dcf",
+  "article": "article-revision/mackey-bimodules.tex",
+  "article_sha256": "cf321ee9011c51423719262fffed0eaa4523db1a9333586558fc578b31a68a87",
+  "read_sections": [
+    "Introduction diagrammatic bimodule category: Nodes and linear dot labels (Section1.2)",
+    "Finite parabolic subgroups (Section5 definition and closure discussion)"
+  ],
+  "language_used": "evaluated versus drawn diagrams; termwise eligible group-algebra nodes on lower-group1 regular strand; finiteYoungparabolic sign/trivial projectors",
+  "extension_disclosed": "polynomial open nodes act on regular affineHecke left module, trivial right group; not asserted to be original group-element nodes",
+  "dependency_limit": "full generalizedMackey theorem not needed for PBWcounterexample; no Leanverification credit claimed by Englishpaper"
+}

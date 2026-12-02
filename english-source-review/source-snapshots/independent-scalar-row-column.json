@@ -1,0 +1,79 @@
+{
+  "idempotent_mode": "row-column",
+  "implementation": "direct rational polynomial operators; explicit JM formulas; independent of matrix/span routines",
+  "nonzero_selected_corner_columns": [
+    {
+      "monomial_exponents": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "selected_entries": [
+        "1/4",
+        "-1/8",
+        "-1/16",
+        "1/2",
+        "0"
+      ]
+    },
+    {
+      "monomial_exponents": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "selected_entries": [
+        "-1/16",
+        "0",
+        "-1/32",
+        "1/8",
+        "-3/8"
+      ]
+    },
+    {
+      "monomial_exponents": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "selected_entries": [
+        "1/16",
+        "-1/8",
+        "1/32",
+        "1/8",
+        "-1/2"
+      ]
+    },
+    {
+      "monomial_exponents": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "selected_entries": [
+        "-3/16",
+        "1/8",
+        "-1/32",
+        "-15/16",
+        "5/8"
+      ]
+    }
+  ],
+  "selected_target_entries": [
+    "1/8",
+    "-1/8",
+    "0",
+    "1/4",
+    "-1/4"
+  ],
+  "dual_on_target": "13/4",
+  "all_24_columns_annihilated": true,
+  "matched_separate_matrix_certificate": true,
+  "source_sign_convention_checked": true,
+  "script_sha256": "31cabfaafc2606a08d85d594a0fd72f18dc7ce0a60455202c7961b4f9b8a8081",
+  "certificate_sha256": "720e7e527112c53eb656e4414137615baea1260719ccaf292b2250f57a9a04be"
+}

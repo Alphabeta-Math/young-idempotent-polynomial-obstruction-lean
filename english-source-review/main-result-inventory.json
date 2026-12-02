@@ -1,0 +1,38 @@
+{
+  "scope": "Englishmain-resultinventory; nativeworkflowownsformal endpointinventory and acceptance",
+  "results": [
+    {
+      "number": 1,
+      "label": "thm:rc",
+      "kind": "main theorem",
+      "claim": "negation of closed all-size normalized row-column polynomial-collapse assertion overC; explicitn4counterexample",
+      "proofs": "PBWdegreegap and1/256symbolcoefficient; alternative24dimdualcertificate13/4"
+    },
+    {
+      "number": 2,
+      "label": "lem:model",
+      "kind": "necessary helper",
+      "claim": "24dimcomplexcoinvariantbasis and sourceHeckerepresentation, allmatricesdefinedoverQ",
+      "proof": "triangularGroebnerbasis and explicitcross/Coxeteroperatoridentities"
+    },
+    {
+      "number": 3,
+      "label": "lem:cyclic",
+      "kind": "necessary helper",
+      "claim": "allpolynomialoperators lieinspanof24monomialoperators undercommutation/cyclicbasishypotheses",
+      "proof": "evaluateMe_b=M_bMe_0; nodegreebound"
+    },
+    {
+      "number": 4,
+      "label": "thm:sn",
+      "kind": "companion main theorem",
+      "claim": "negation of closed all-size seminormal polynomial-collapse assertion overC; same n4tableaux/dots",
+      "proof": "explicitJMprojectors and24dimdualcertificate1/3"
+    }
+  ],
+  "not_separate_endpoints": [
+    "PBWgap andcoefficientcalculation are numberedsteps insideTheorem1proof",
+    "generalcentre-modulemembership is discussion only",
+    "sourceobservations clarifyinference/examples; noKoszulclassification asserted"
+  ]
+}

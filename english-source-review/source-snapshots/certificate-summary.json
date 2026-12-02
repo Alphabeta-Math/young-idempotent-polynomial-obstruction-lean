@@ -1,0 +1,219 @@
+{
+  "n": 4,
+  "field": "Q",
+  "source_cross_relation": "s_i x_(i+1) - x_i s_i = 1",
+  "source_representation": "x_i acts by negative multiplication, s_i=swap_i+divided_difference_i",
+  "shape_chain": [
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "tableau_labels": "one-based",
+  "T": [
+    [
+      1,
+      4
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ]
+  ],
+  "S": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "R": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      4
+    ]
+  ],
+  "idempotents": "seminormal",
+  "idempotent_details": "JM spectral recursion",
+  "P": "x1",
+  "Q": "x1",
+  "artin_basis": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      0,
+      3
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      1
+    ],
+    [
+      0,
+      1,
+      2,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ],
+  "matrix_flattening": "row-major, zero-based coordinate = 24*row+column",
+  "polynomial_image_rank": 4,
+  "dual_integer_coefficients": {
+    "26": 11,
+    "3": 16,
+    "25": 8,
+    "2": -62,
+    "1": -48
+  },
+  "dual_on_target": "1/3",
+  "representation_relation_checks": 28,
+  "idempotency_checked": true,
+  "source_sign_transport_checked": true,
+  "script_sha256": "5e25a82b10830d4968f2f2d74f3878f11ec9f728b440362460a0eb9e549ea3d1",
+  "matrix_generator_sha256": "38fc110a3daa64eb6f90241cd7d5e04cf0ebdbe1f15c7b52ea4cecf50022303d"
+}

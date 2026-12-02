@@ -1,0 +1,158 @@
+{
+  "english/README.md": {
+    "bytes": 2088,
+    "sha256": "cac295ef0f9a27be8d6598e4c7cbace818e42e75e898cebbfdd79f67e5944afa"
+  },
+  "english/certificates/verification-row-column.json": {
+    "bytes": 1461,
+    "sha256": "e3b49702f90a2f45bff5fe8c5ee092569c460474722dbc7a181d042cca54181e"
+  },
+  "english/certificates/verification-seminormal.json": {
+    "bytes": 1449,
+    "sha256": "1f2ae3cfaa12d5a5995324c30de51a8dd1ab12863cc19fa212a0d07038e4884e"
+  },
+  "english/certificates/verify.py": {
+    "bytes": 6479,
+    "sha256": "c140e97d0a9d607685bb401848b3031f693dec315027faaedabab518b1626a46"
+  },
+  "english/young-idempotent-polynomial-obstruction.pdf": {
+    "bytes": 339583,
+    "sha256": "ff20ac33313c5c47acfde06da7984f4425cd15ed672a14842e7e997eb7fb0cba"
+  },
+  "english/young-idempotent-polynomial-obstruction.tex": {
+    "bytes": 27852,
+    "sha256": "57c4404a10d1631dbe1f46732bb82618cc70f3aaebcfd55204700dac1dec0695"
+  },
+  "english-source-review/README.md": {
+    "bytes": 1638,
+    "sha256": "fc05e086283c04f28e4cfc3c959ca3536c88e66b31974b7c56011dea5ad4b38d"
+  },
+  "english-source-review/certificate-row-column.log": {
+    "bytes": 1461,
+    "sha256": "e3b49702f90a2f45bff5fe8c5ee092569c460474722dbc7a181d042cca54181e"
+  },
+  "english-source-review/certificate-seminormal.log": {
+    "bytes": 1449,
+    "sha256": "1f2ae3cfaa12d5a5995324c30de51a8dd1ab12863cc19fa212a0d07038e4884e"
+  },
+  "english-source-review/final-preview-1.png": {
+    "bytes": 145136,
+    "sha256": "ac3a47e4c8b431325d27d991792db116c0bbed5f383eb68cc70473b441edb8a6"
+  },
+  "english-source-review/final-preview-4.png": {
+    "bytes": 131100,
+    "sha256": "66a063dec0d75fcbe11ff3f72bbb1b3815c675b77470d15c02d1edfb2f683068"
+  },
+  "english-source-review/final-preview-6.png": {
+    "bytes": 121711,
+    "sha256": "6ae3b35ca079601c5cc724cdc26139db2dd43a1a1528c390bb8fa8f7c58c7ad7"
+  },
+  "english-source-review/final-preview-7.png": {
+    "bytes": 108466,
+    "sha256": "e2e02e50ef2e09565bdb61c07add49ba45f704f54e85f6d69424cf0851334c41"
+  },
+  "english-source-review/freeze-receipt.json": {
+    "bytes": 2060,
+    "sha256": "430458680966d7f263b2102e780a5d15e5989a9114a98b8e9e034d6df5aefb9c"
+  },
+  "english-source-review/latexmk-fifth.log": {
+    "bytes": 33014,
+    "sha256": "320df30dfd0fea48254fd681861d8618f88c4b98e71b1248f2b474b17e4ae71c"
+  },
+  "english-source-review/latexmk-final.log": {
+    "bytes": 30647,
+    "sha256": "869b67ea7afdc1b1447f0dcd35c708dae75e85882e4731dc1b89ef2ebd24c290"
+  },
+  "english-source-review/latexmk-first.log": {
+    "bytes": 3307,
+    "sha256": "b459283de1ed0fd3bd827e5aca1618288ffd665b46db96c9a246842550ddadbf"
+  },
+  "english-source-review/latexmk-fourth.log": {
+    "bytes": 16595,
+    "sha256": "8d8de807e3346eb3adca61248631c48745b54da6acfafab7cd8173bf71dae680"
+  },
+  "english-source-review/latexmk-second.log": {
+    "bytes": 14464,
+    "sha256": "1dd7915921288b3f0a59fa4fd9052cddc54cf8276e1fc83fd81373ca1913c0e4"
+  },
+  "english-source-review/latexmk-third.log": {
+    "bytes": 16061,
+    "sha256": "e8027a7e841740432e9c58b58ee9caa0183e787206ce209b97fd44f0dc6da003"
+  },
+  "english-source-review/main-result-inventory.json": {
+    "bytes": 1505,
+    "sha256": "fd1dd0eda02c0c9e2ae83489dd356b54e58c315aa09e1d9e0fc950fe8b5314c0"
+  },
+  "english-source-review/owner-reference.json": {
+    "bytes": 949,
+    "sha256": "b5db086053602b28c4efaf511ed9051f8c5d4773ff444c375f2130f36e635645"
+  },
+  "english-source-review/root-mathematical-review.json": {
+    "bytes": 1257,
+    "sha256": "d66b95685c1d6b9b0e0cc46c9f19fc96f7ae9a0ca9bcda56a0f3c1feaea7224d"
+  },
+  "english-source-review/root-pdf-text.txt": {
+    "bytes": 20996,
+    "sha256": "958c348ed97b92850ca1687ba0905b57b03fc483cbc249a8977010c17b61e7f5"
+  },
+  "english-source-review/scoped-english-source-review.json": {
+    "bytes": 1177,
+    "sha256": "a2c1aec47fe26234a6860330f072b7a7f0016b6f2c2ca4a03164859eae0fc1bb"
+  },
+  "english-source-review/scoped-english-source-review.md": {
+    "bytes": 4173,
+    "sha256": "ebec377af9a1177310865040d2edf88e0a63b6a99f7fa32261b466ed50047794"
+  },
+  "english-source-review/source-snapshots/answers.json": {
+    "bytes": 84,
+    "sha256": "203af880744195ded8c555b6f6184580a3e2efc5342789d55ac2437b4933cc81"
+  },
+  "english-source-review/source-snapshots/certificate-summary.json": {
+    "bytes": 2384,
+    "sha256": "5ac9655cc062c262204f7563888fb8346e91f6681e93fd361dc39b96f8437a6e"
+  },
+  "english-source-review/source-snapshots/comments.json": {
+    "bytes": 84,
+    "sha256": "7286d6867de3161320fb3b1fbe1eee1f3c481d821a25b94d473347077bdc12ac"
+  },
+  "english-source-review/source-snapshots/counterexample.md": {
+    "bytes": 8359,
+    "sha256": "ad9126ac437db46d68531ab7e53b7992f151e5e0467aa461f6ef6eea03bf0068"
+  },
+  "english-source-review/source-snapshots/final-scope-verdict.json": {
+    "bytes": 1307,
+    "sha256": "496df31b30b0887386e95d872fbb8c5f22c9031f8d67c66de5e9c992e5b8c844"
+  },
+  "english-source-review/source-snapshots/final-scope-verdict.md": {
+    "bytes": 4622,
+    "sha256": "bc1a2bb7757869f8b6dcc4d29ddb5bf8344b6d447d62b4234477ff40a514868c"
+  },
+  "english-source-review/source-snapshots/independent-scalar-row-column.json": {
+    "bytes": 1459,
+    "sha256": "45e2a9fcbe67f97f6996d744925b7e945c4b488f8860d2e2990d8b19d7e4460f"
+  },
+  "english-source-review/source-snapshots/independent-scalar-seminormal-summary.json": {
+    "bytes": 1450,
+    "sha256": "e9a4f869e50f42bafc14f23d8d76cb2655d00ed9069977ba0594b907b89d1cd6"
+  },
+  "english-source-review/source-snapshots/question.json": {
+    "bytes": 5139,
+    "sha256": "dd56753f53f9a00be55998bfe374f7065d80cff1d1d10b0d518ea8e063423485"
+  },
+  "english-source-review/source-snapshots/scope-and-status-review.md": {
+    "bytes": 8736,
+    "sha256": "83ec54fb6d6b9346a943b5cd8b06bcf25f298297da372a19069fb74faa0b6767"
+  },
+  "english-source-review/source-snapshots/source-errors.json": {
+    "bytes": 751,
+    "sha256": "ade8c568d695f43bb7eabaa3d4e1868a0384d37261bfd59bd2d0dec63c8eb16e"
+  },
+  "english-source-review/source-snapshots/symmetric-ideal-leading-certificate.json": {
+    "bytes": 422,
+    "sha256": "df94506d39c6047ecd1ed35c136b8042552d51b6a211b79e112fa3118ddef5fb"
+  },
+  "english-source-review/young-idempotent-polynomial-obstruction.txt": {
+    "bytes": 31777,
+    "sha256": "03aa189a3e1ce5ca4fd7e82f7010118ef813fb2ca6a395cd230606a4926b8f86"
+  }
+}
