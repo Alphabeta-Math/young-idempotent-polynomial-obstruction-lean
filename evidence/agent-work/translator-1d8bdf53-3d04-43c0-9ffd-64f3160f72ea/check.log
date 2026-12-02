@@ -1,0 +1,72 @@
+∀ (n : ℕ),
+  0 < n →
+    let G := Fin n ⊕ Fin (n - 1);
+    let presentation := DegenerateAffineHeckeAlgebra n;
+    let H := presentation.fst.ringCon.Quotient;
+    let x := fun i => presentation.snd.1 (FreeAlgebra.ι ℂ (Sum.inl i));
+    let s := fun i => presentation.snd.1 (FreeAlgebra.ι ℂ (Sum.inr i));
+    let lo := fun i => ⟨↑i, ⋯⟩;
+    let hi := fun i => ⟨↑i + 1, ⋯⟩;
+    let Pn := MvPolynomial (Fin n) ℂ;
+    let symmetry := MvPolynomial.symmetricSubalgebra (Fin n) ℂ;
+    let Z := ↥symmetry;
+    let Artin := (i : Fin n) → Fin (↑i + 1);
+    let W := Equiv.Perm (Fin n);
+    let I := Artin × W;
+    let artinMonomial := fun a => ∏ i, MvPolynomial.X i ^ ↑(a i);
+    ∃ dot perm,
+      (∀ (i : Fin n), dot (MvPolynomial.X i) = x i) ∧
+        Function.Injective ⇑dot ∧
+          (∀ (i : Fin (n - 1)), perm (Equiv.swap (lo i) (hi i)) = s i) ∧
+            ∃ (central : ∀ (c : Z) (y : H), dot ↑c * y = y * dot ↑c),
+              ∃ artin pbw,
+                Fintype.card Artin = n.factorial ∧
+                  Fintype.card I = n.factorial ^ 2 ∧
+                    (∀ (a : Artin), artin a = artinMonomial a) ∧
+                      (∀ (a : Artin) (w : W), pbw (a, w) = dot (artin a) * perm w) ∧
+                        ∃ parameter,
+                          let Partition := { d // d.card = n };
+                          let Cell := ℕ × ℕ;
+                          let Cells := fun d => (↑d).cells;
+                          let Std := fun d =>
+                            { t //
+                              (∀ (i j : ℕ) (h : (i, j) ∈ Cells d) (hr : (i, j + 1) ∈ Cells d),
+                                  t ⟨(i, j), h⟩ < t ⟨(i, j + 1), hr⟩) ∧
+                                ∀ (i j : ℕ) (h : (i, j) ∈ Cells d) (hc : (i + 1, j) ∈ Cells d),
+                                  t ⟨(i, j), h⟩ < t ⟨(i + 1, j), hc⟩ };
+                          let prefixSum := fun d k => (Finset.range k).sum (↑d).rowLen;
+                          let strictDom := fun a b => a ≠ b ∧ ∀ (k : ℕ), prefixSum a k ≤ prefixSum b k;
+                          let cover := fun a b => strictDom a b ∧ ¬∃ d, strictDom a d ∧ strictDom d b;
+                          let content := fun c => Int.ofNat c.2 - Int.ofNat c.1;
+                          let addableContents := fun cells =>
+                            let candidates :=
+                              insert (0, 0)
+                                (Finset.image (fun c => (c.1, c.2 + 1)) cells ∪
+                                  Finset.image (fun c => (c.1 + 1, c.2)) cells);
+                            Finset.image content
+                              ({c ∈ candidates |
+                                c ∉ cells ∧ (c.1 = 0 ∨ (c.1 - 1, c.2) ∈ cells) ∧ (c.2 = 0 ∨ (c.1, c.2 - 1) ∈ cells)});
+                          let projector := fun rowColumn d U =>
+                            let cellAt := fun i => ↑((↑U).symm i);
+                            if rowColumn = true then
+                              let rows := {w | ∀ (k : Fin n), (cellAt (w k)).1 = (cellAt k).1};
+                              let cols := {w | ∀ (k : Fin n), (cellAt (w k)).2 = (cellAt k).2};
+                              let hooks := ∏ c ∈ Cells d, ((↑d).rowLen c.1 + (↑d).colLen c.2 - (c.1 + c.2 + 1));
+                              (↑hooks)⁻¹ • ((∑ w ∈ rows, perm w) * ∑ w ∈ cols, ↑↑⋯ • perm w)
+                            else
+                              (List.ofFn fun k =>
+                                  let earlier := {i | i < k};
+                                  let previous := Finset.image cellAt earlier;
+                                  let others := (addableContents previous).erase (content (cellAt k));
+                                  let J := ∑ i ∈ earlier, perm (Equiv.swap i k);
+                                  (List.map ⋯ (others.sort fun a b => a ≤ b)).prod).prod;
+                          let Coordinate := I → Pn;
+                          let centralCoord := fun y i => (pbw.repr y) i;
+                          let coord := fun y i => parameter (centralCoord y i);
+                          let coordOrder := Fintype.equivFin I;
+                          let order := MonomialOrder.degLex;
+                          let supported := fun v i a => (v i).coeff a ≠ 0;
+                          let leading := fun v i a => supported v i a ∧ ∀ (j : I) (b : Fin n →₀ ℕ), supported v j b → ⋯;
+                          (∀ (i : Fin n),
+                              parameter.symm (MvPolynomial.X i) = ⟨MvPolynomial.esymm (Fin n) ℂ (↑i + 1), ⋯⟩) ∧
+                            ∀ (rowColumn : Bool) (lam mu nu : Partition), cover lam mu → cover mu nu → ⋯ : Prop

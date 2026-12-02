@@ -1,0 +1,2 @@
+import Proofs.SymmetricGroupCoxeterPresentation
+#print axioms SymmetricGroupCoxeterPresentation

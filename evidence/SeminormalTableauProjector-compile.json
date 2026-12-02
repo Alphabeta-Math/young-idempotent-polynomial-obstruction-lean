@@ -1,0 +1,34 @@
+{
+  "source_sha256": "2d8f4dea21e26885fa8609aef35ab610ea182d4152c2051f0670f2cb8695ebe6",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/Proofs/SeminormalTableauProjector.olean",
+      "Proofs/SeminormalTableauProjector.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-43dcb9611a764282.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/SeminormalTableauProjector-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'SeminormalTableauProjector' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "650f1b541f90205d3945c2297976ad753db104865f15b8b68ad6d03bdb2dc324",
+  "olean_sha256": "fd00de06becc403708d4accaad2a9977bbd449a525bf66d5fb52fa8de35ee2be"
+}

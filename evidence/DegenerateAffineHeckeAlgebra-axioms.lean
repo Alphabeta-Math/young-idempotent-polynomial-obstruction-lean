@@ -1,0 +1,2 @@
+import Proofs.DegenerateAffineHeckeAlgebra
+#print axioms DegenerateAffineHeckeAlgebra

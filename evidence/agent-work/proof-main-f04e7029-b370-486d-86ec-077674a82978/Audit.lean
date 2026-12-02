@@ -1,0 +1,2 @@
+import StandardYoungTableau
+#print axioms StandardYoungTableau

@@ -13,6 +13,9 @@
   "itemImports": {
     "EvaluatedRegularModuleNoncollapse": [
       "MackeyDiagrams.AlgebraDot"
+    ],
+    "SymmetricGroupCoxeterPresentation": [
+      "TauCeti.GroupTheory.Perm.Coxeter"
     ]
   }
 }

@@ -1,0 +1,2 @@
+import Proofs.StandardYoungTableau
+#print axioms StandardYoungTableau

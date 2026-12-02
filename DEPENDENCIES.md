@@ -19,6 +19,7 @@ graph TD
   ParabolicSandwichFactorization --> RowColumnTripleProductDegree
   ParabolicSandwichDegreeGap --> RowColumnTripleProductDegree
   DegenerateAffineHeckePBW --> RowColumnTripleProductDegree
+  DominanceOnPartitions --> RowColumnTripleProductDegree
   EvaluatedRegularModuleNoncollapse["EvaluatedRegularModuleNoncollapse"]
   FailureForNormalizedRowColumnIdempotents --> EvaluatedRegularModuleNoncollapse
   ParabolicSandwichFactorization --> EvaluatedRegularModuleNoncollapse
@@ -29,11 +30,14 @@ graph TD
   CoinvariantModel --> RowColumnSeparatingCertificate
   CyclicCommutantSpanning --> RowColumnSeparatingCertificate
   TableauRowColumnStabilizers --> RowColumnSeparatingCertificate
+  DominanceOnPartitions --> RowColumnSeparatingCertificate
+  DegenerateAffineHeckeAlgebra --> RowColumnSeparatingCertificate
   FailureForSeminormalIdempotents["FailureForSeminormalIdempotents"]
   SeminormalSeparatingCertificate --> FailureForSeminormalIdempotents
   DegenerateAffineHeckeAlgebra --> FailureForSeminormalIdempotents
   DominanceOnPartitions --> FailureForSeminormalIdempotents
   SeminormalTableauProjector --> FailureForSeminormalIdempotents
+  CoinvariantModel --> FailureForSeminormalIdempotents
   SeminormalSeparatingCertificate["SeminormalSeparatingCertificate"]
   CoinvariantModel --> SeminormalSeparatingCertificate
   CyclicCommutantSpanning --> SeminormalSeparatingCertificate
@@ -41,6 +45,7 @@ graph TD
   FailureOfSymmetricIdealReduction["FailureOfSymmetricIdealReduction"]
   DegenerateAffineHeckePBW --> FailureOfSymmetricIdealReduction
   TableauRowColumnStabilizers --> FailureOfSymmetricIdealReduction
+  DominanceOnPartitions --> FailureOfSymmetricIdealReduction
   ThreeStrandExamplesVanish["ThreeStrandExamplesVanish"]
   DegenerateAffineHeckePBW --> ThreeStrandExamplesVanish
   PolynomialCollapseOverTheCentre["PolynomialCollapseOverTheCentre"]
@@ -56,4 +61,5 @@ graph TD
   StandardYoungTableau --> SeminormalTableauProjector
   DegenerateAffineHeckePBW["DegenerateAffineHeckePBW"]
   DegenerateAffineHeckeAlgebra --> DegenerateAffineHeckePBW
+  SymmetricGroupCoxeterPresentation --> DegenerateAffineHeckePBW
 ```

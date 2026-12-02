@@ -1,0 +1,2 @@
+import Proofs.TableauRowColumnStabilizers
+#print axioms TableauRowColumnStabilizers

@@ -1,0 +1,410 @@
+{
+  "routes": [
+    {
+      "id": "SymmetricGroupCoxeterPresentation",
+      "deps": [],
+      "available": [
+        {
+          "module": "TauCeti.GroupTheory.Perm.Coxeter",
+          "declaration": "TauCeti.permCoxeterSystem",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/GroupTheory/Perm/Coxeter.lean#L216",
+          "use": "Supplies a Coxeter system of matrix A (n-1) on Equiv.Perm (Fin n) for every n. The endpoint now imports this verified module. Its mulEquiv.symm supplies the group isomorphism after the reviewed word relators are connected to the matrix relators."
+        },
+        {
+          "module": "TauCeti.GroupTheory.Perm.Coxeter",
+          "declaration": "TauCeti.permCoxeterSystem_simple",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/GroupTheory/Perm/Coxeter.lean#L227",
+          "use": "For i : Fin (n-1), matches the simple reflection with the adjacent transposition."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Matrix",
+          "declaration": "CoxeterMatrix.A",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Matrix.lean#L106",
+          "use": "At equal indices its entry is 1, at neighbors it is 3, otherwise it is 2."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Basic",
+          "declaration": "CoxeterMatrix.relation",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Basic.lean#L101",
+          "use": "The matrix relator is (of i * of j) raised to the matrix entry. The group is PresentedGroup of their range."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Basic",
+          "declaration": "CoxeterSystem.mulEquiv_symm_simple",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Basic.lean#L191",
+          "use": "The inverse of the supplied Coxeter system equivalence sends the matrix presentation's simple generator to the concrete simple generator."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.toGroup",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L163",
+          "use": "Construct each direction between the two presented groups after killing every relator."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.toGroup.of",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L167",
+          "use": "A constructed map takes the presented generators to the specified group elements."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.one_of_mem",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L94",
+          "use": "A word in a presentation's relator set becomes 1 in the presented group."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.ext",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L178",
+          "use": "Use agreement on all presented generators to prove the two compositions are identities."
+        },
+        {
+          "module": "TauCeti.GroupTheory.SpecificGroups.Braid.Basic",
+          "declaration": "TauCeti.BraidGroup.transposition_eq_swap",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/GroupTheory/SpecificGroups/Braid/Basic.lean#L265",
+          "use": "Identifies the TauCeti transposition with swap of strand and strandSucc. Fin.ext on their values gives the two reviewed indices for arbitrary n."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Basic",
+          "declaration": "CoxeterMatrix.toCoxeterSystem",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Basic.lean#L165",
+          "use": "The canonical system on M.Group whose simple reflections are the presented generators. Use to check the images in the matrix-relator group."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Basic",
+          "declaration": "CoxeterSystem.simple_sq",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Basic.lean#L221",
+          "use": "Every simple generator of a Coxeter system squares to 1."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Coxeter.Basic",
+          "declaration": "CoxeterSystem.simple_mul_simple_pow",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Coxeter/Basic.lean#L228",
+          "use": "Every pair of simple reflections obeys the prescribed matrix exponent. At neighboring and far distinct indices of A this gives the cube and square relations."
+        },
+        {
+          "module": "Mathlib.GroupTheory.FreeGroup.Basic",
+          "declaration": "FreeGroup.lift_apply_of",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/FreeGroup/Basic.lean#L681",
+          "use": "Rewrites FreeGroup.lift on each free generator. Use with the homomorphism laws to reduce the relator images to identities on two abstract involutions."
+        }
+      ],
+      "approach": "Dispatch this dependency-ready item first. The current itemImports entry and lakefile now supply TauCeti.GroupTheory.Perm.Coxeter from vendor/type-a-coxeter, and the current owner-hold map is empty. The staged source and olean match their manifest. The hash-bound ConsumerImports.lean and consumer-import.log give successful imports in the actual default Mathlib-plus-TauCeti context and report only propext, Classical.choice, and Quot.sound. The binding receipt at SHA256 810744e9b3d573a12f80ef364c5ab37ece95bf9219d89fa1035f9335a9594ed1 records agreement of the 1,582 noncore compiled modules and 205 core files. The retained verified TypeACoxeterPresentationAndLength in FusedCentrality.TypeACoxeterPresentationAndLength at revision 80fb1c49de5f4b758a01ebb2adb0f638b4cfe81f assumes 2 ≤ n and starts from CoxeterMatrix.Group. Its audit is background evidence for the matrix-group result. Use the staged all-n TauCeti declarations directly and let the engine compile and audit the native bridge. https://github.com/Alphabeta-Math/fused-antisymmetrizer-centrality-lean/blob/80fb1c49de5f4b758a01ebb2adb0f638b4cfe81f/evidence/TypeACoxeterPresentationAndLength-compile.json The proof task is the generator-preserving comparison of the reviewed PresentedGroup with (CoxeterMatrix.A (n-1)).Group. Build the two homomorphisms using PresentedGroup.toGroup and the same generator assignment in both directions. In the matrix group use the canonical toCoxeterSystem, simple_sq, and simple_mul_simple_pow. In the reviewed quotient get its equations from PresentedGroup.one_of_mem. Translate with small two-involution lemmas. For exponent two, use (ab)^2=(ab)(ab) and (ab)⁻¹=ba. For exponent three, use (ab)^3=(aba)(bab), with bab its own inverse. Split matrix pairs into diagonal, the two directions of adjacency, and far, and keep Fin arithmetic outside the group identities. Prove both compositions are identities with PresentedGroup.ext and toGroup.of. Compose the resulting equivalence with (TauCeti.permCoxeterSystem n).mulEquiv.symm. Apply permCoxeterSystem_simple and transposition_eq_swap, then use Fin.ext to match the reviewed strand indices. The same proof includes n=0 and n=1, where the generator type is empty. In provenance, attribute the exchange and concrete permutation presentation to the checked TauCeti supplier and explain that the new argument compares only the relator syntax and the adjacent indices."
+    },
+    {
+      "id": "DegenerateAffineHeckeAlgebra",
+      "deps": [
+        "SymmetricGroupCoxeterPresentation"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.RingTheory.Congruence.Basic",
+          "declaration": "RingCon.mkₐ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Basic.lean#L113",
+          "use": "The reviewed quotient map is the algebra homomorphism into the RingCon quotient."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Basic",
+          "declaration": "RingCon.mkₐ_surjective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Basic.lean#L116",
+          "use": "The algebra quotient map is surjective. Use to pass closure of the free generators to the actual quotient."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.basisFreeMonoid",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/FreeAlgebra.lean#L36",
+          "use": "Provides the reviewed free-word basis on FreeMonoid generators before quotienting."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.lift_unique",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L419",
+          "use": "Agreement on ι identifies any algebra homomorphism with the free-algebra lift."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+          "declaration": "TwoSidedIdeal.ker_ringCon_mk'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L63",
+          "use": "The kernel of the quotient map is its defining two-sided ideal. With subset_span each of the seven relator families vanishes."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+          "declaration": "TwoSidedIdeal.subset_span",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L55",
+          "use": "Each specified relation polynomial belongs to its generated two-sided ideal."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.lift",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L368",
+          "use": "Extends any generator assignment into a K-algebra to an algebra homomorphism."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.lift_ι_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L414",
+          "use": "Evaluate the free-algebra lift on each generator."
+        },
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.isMulCommutative_adjoin",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L760",
+          "use": "A pairwise commuting generating set gives IsMulCommutative on its generated subalgebra. Apply to dot operators before using aeval."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.aeval",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L571",
+          "use": "Evaluates multivariate polynomials as an algebra homomorphism into a commutative algebra. For noncommutative ambient targets, compose the commutative dot subalgebra evaluation with its inclusion."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.toGroup",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L163",
+          "use": "Lift the involutive reflection generators as units once the braid and distant relators are checked."
+        },
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.toGroup.of",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L167",
+          "use": "On each adjacent generator the lift evaluates to the corresponding unit."
+        },
+        {
+          "module": "Mathlib.GroupTheory.FreeGroup.Basic",
+          "declaration": "FreeGroup.lift_apply_of",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/FreeGroup/Basic.lean#L681",
+          "use": "Evaluates the free-group lift on each specified generator so relator images in the units of the quotient reduce to the proved square, braid and far equations."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Units.Hom",
+          "declaration": "Units.coeHom",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Units/Hom.lean#L111",
+          "use": "Sends a unit to its underlying element by a monoid homomorphism. Compose it after the group-relator lift into Hˣ."
+        }
+      ],
+      "approach": "Dispatch after the engine compiles and audits the native SymmetricGroupCoxeterPresentation connector. Consume its reviewed word-relator equivalence and adjacent generator formula through the native prerequisite module. Preserve the reviewed value, including its exact two-sided span of seven families, RingCon.mkₐ, word basis in the free algebra and Unique free-algebra lift field. For ordinary support lemmas pass a declared relator through subset_span and ker_ringCon_mk' to obtain the image equation in the quotient. Expose the two mixed relations explicitly, in particular s_i*x_hi - x_lo*s_i = 1, for later sign checks. Make the commuting dot algebra map by aeval into the commutative adjoin followed by inclusion. On the group side supply the same native word relator set as in the Coxeter endpoint. View each reflection as a unit with itself as inverse, lift by PresentedGroup.toGroup, precompose with the inverse of the reviewed generator-preserving MulEquiv, and forget units. Record the generator equations as support for later finite certificates and the Complex PBW specialization. These are local presentation computations with the English §1 sign and chosen quotient; the reviewed definition and its type stay fixed."
+    },
+    {
+      "id": "DegenerateAffineHeckePBW",
+      "deps": [
+        "DegenerateAffineHeckeAlgebra",
+        "SymmetricGroupCoxeterPresentation"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.GroupTheory.PresentedGroup",
+          "declaration": "PresentedGroup.toGroup",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/PresentedGroup.lean#L163",
+          "use": "Given the same relators killed by the involutive units of the arbitrary field quotient, obtain the group map prior to PBW."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Perm.Sign",
+          "declaration": "Equiv.Perm.mclosure_swap_castSucc_succ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Perm/Sign.lean#L125",
+          "use": "The adjacent swaps span the submonoid of permutations of Fin (k+1). Use for generator-wise equality of monoid homomorphisms and for choosing words. It asserts generation."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Rename",
+          "declaration": "MvPolynomial.renameEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Rename.lean#L212",
+          "use": "Each permutation induces a base-field algebra automorphism of ordinary multivariate polynomials."
+        },
+        {
+          "module": "Mathlib.RingTheory.Localization.FractionRing",
+          "declaration": "IsFractionRing.algEquivOfAlgEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Localization/FractionRing.lean#L546",
+          "use": "Extend each polynomial renaming to an algebra equivalence of fraction fields, with the base scalar tower; localization uniqueness proves the action laws."
+        },
+        {
+          "module": "Mathlib.RingTheory.Localization.FractionRing",
+          "declaration": "IsFractionRing.algEquivOfAlgEquiv_algebraMap",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Localization/FractionRing.lean#L551",
+          "use": "The extension agrees on embedded polynomials, giving its action on each coordinate variable."
+        },
+        {
+          "module": "Mathlib.RingTheory.Localization.FractionRing",
+          "declaration": "IsFractionRing.injective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Localization/FractionRing.lean#L144",
+          "use": "In a domain, the polynomial algebra map into its fraction field is injective."
+        },
+        {
+          "module": "Mathlib.Algebra.SkewMonoidAlgebra.Basic",
+          "declaration": "SkewMonoidAlgebra.single_mul_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/SkewMonoidAlgebra/Basic.lean#L1041",
+          "use": "Twisted multiplication is (c[w])(d[v]) = c (w • d)[wv] under a MulSemiringAction."
+        },
+        {
+          "module": "Mathlib.Algebra.SkewMonoidAlgebra.Basic",
+          "declaration": "SkewMonoidAlgebra.coeff_single_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/SkewMonoidAlgebra/Basic.lean#L247",
+          "use": "Read each coefficient of an expanded product, including the chosen maximal-length group coordinate."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.X_injective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L219",
+          "use": "Distinct variable indices give distinct polynomials over a nontrivial field."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.basisMonomials",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Basic.lean#L198",
+          "use": "The basis of ordinary polynomials on finitely supported exponent functions. Use when converting a finite independence test to a coefficient polynomial."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Basic",
+          "declaration": "Module.Basis.mk",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Basic.lean#L111",
+          "use": "Construct a basis from linear independence and a spanning family."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+          "declaration": "TwoSidedIdeal.subset_span",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L55",
+          "use": "Each specified relation polynomial belongs to its generated two-sided ideal."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.lift",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L368",
+          "use": "Extends any generator assignment into a K-algebra to an algebra homomorphism."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeAlgebra",
+          "declaration": "FreeAlgebra.lift_ι_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L414",
+          "use": "Evaluate the free-algebra lift on each generator."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Operations",
+          "declaration": "TwoSidedIdeal.span_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Operations.lean#L76",
+          "use": "To place all defining relators in the kernel ideal, place the given set of relator polynomials there."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+          "declaration": "TwoSidedIdeal.mem_ker",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L46",
+          "use": "Membership of the kernel ideal reduces to the ring homomorphism killing the element."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Hom",
+          "declaration": "RingCon.liftₐ",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Hom.lean#L475",
+          "use": "Descends an algebra homomorphism along the actual ring congruence when it is below the ring-hom kernel."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Hom",
+          "declaration": "RingCon.liftₐ_mk",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Hom.lean#L488",
+          "use": "The descended map evaluated on a quotient generator equals the original free-algebra map evaluated there."
+        },
+        {
+          "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+          "declaration": "Algebra.isMulCommutative_adjoin",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean#L760",
+          "use": "A pairwise commuting generating set gives IsMulCommutative on its generated subalgebra. Apply to dot operators before using aeval."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.aeval",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L571",
+          "use": "Evaluates multivariate polynomials as an algebra homomorphism into a commutative algebra. For noncommutative ambient targets, compose the commutative dot subalgebra evaluation with its inclusion."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.induction_on",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L385",
+          "use": "Use the constant, addition and right-multiplication-by-X cases for an identity about every polynomial."
+        },
+        {
+          "module": "Mathlib.Algebra.FreeAlgebra",
+          "declaration": "Algebra.adjoin_range_eq_range_freeAlgebra_lift",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/FreeAlgebra.lean#L575",
+          "use": "The adjoin of the images of free generators is the range of their free-algebra lift. For f=q∘ι, lift uniqueness identifies this range with that of the surjective quotient map."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Basic",
+          "declaration": "TwoSidedIdeal.ringCon_le_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Basic.lean#L114",
+          "use": "Reflects containment of two-sided ideals into containment of their ring congruences. Turn the span_le kernel proof into the order hypothesis of RingCon.liftₐ."
+        },
+        {
+          "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+          "declaration": "TwoSidedIdeal.ker_ringCon",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L44",
+          "use": "The congruence of the kernel ideal of a ring homomorphism relates x,y exactly when the images are equal. Match RingCon.ker after proving relator containment."
+        },
+        {
+          "module": "Mathlib.RingTheory.Localization.Defs",
+          "declaration": "IsLocalization.ringHom_ext",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Localization/Defs.lean#L540",
+          "use": "Ring maps from a localization agree if their composites with the source algebra map agree. Verify identity and composition for the extended polynomial renamings."
+        },
+        {
+          "module": "Mathlib.RingTheory.Congruence.Basic",
+          "declaration": "RingCon.mkₐ_surjective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Congruence/Basic.lean#L116",
+          "use": "The canonical algebra map onto the actual quotient is surjective, yielding generation by its images of the free generators."
+        }
+      ],
+      "approach": "Dispatch after both direct native prerequisites have compiled. Take the group-relator equivalence from the native Coxeter connector and the reviewed Complex specialization from DegenerateAffineHeckeAlgebra. Construct the group map for the exact arbitrary-Field K quotient by applying SymmetricGroupCoxeterPresentation to the involutive reflection units, and compare the Complex specialization against the reviewed DegenerateAffineHeckeAlgebra by its identical relators and agreement on generators. The Complex group map alone does not provide the required K-valued one. For spanning use the submodule N generated by x^a g(w). Show 1 is in N and that q of each generator preserves N by left multiplication. Use the mixed relations recursively on a dot monomial for a simple reflection: the top term permutes the dot exponents and each correction loses a dot. The elements acting on the left and preserving N form a subalgebra. The generation lemma identifies the adjoin of the quotient generator images with the range of q, which is all of H. Acting on 1 gives spanning. Retain the support bound for crossing words in a given subgroup, the dot-degree upper bound, and the top coefficient rule after Complex specialization. Those are the connections the downstream parabolic and centre endpoints use. For independence adapt the manuscript's Lemma 2 rational calculation before coinvariant specialization. Let L be the fraction field of the K polynomial ring, with the permutation action extended by localization. Require an explicit proof of the action laws via restriction to the polynomial algebra and of scalar commutation so the twisted algebra is a K-algebra. Send x_i to -z_i at the identity and s_i to 1/d_i [1]+(d_i-1)/d_i [s_i], where d_i=z_lo-z_hi. Check square, distant swaps, both mixed relations and the adjacent braid in small coefficient lemmas. Compute the six adjacent group coefficients over the symbolic differences a,b,c=a+b before restoring permutation indices, and identify which terms combine using the permutation square and braid laws. Prove d_i and d_i-1 nonzero in every characteristic from their variable coefficients. Use FreeAlgebra.lift, containment of the relator span in its kernel ideal, the induced congruence inclusion, and RingCon.liftₐ, so this is a homomorphism on the actual H. For a shortest adjacent word for w, only its full reflection selection can have that length. Its w coefficient is a product of nonzero permuted reflection factors. Every proper selection has an expression with fewer letters, even if its group product repeats another selection. Group any finite linear relation by permutation, choose a nonzero coefficient polynomial at a maximal minimal word length, and extract that w coefficient. The coefficient polynomial evaluated at -z is nonzero by the sign change automorphism and injectivity into L. The coefficient calculation contradicts the relation and gives Basis.mk with the exact ordered products. Empty adjacent-index cases use the empty word. In proof comments record why this triangular independence argument extends the manuscript's rational formulas without the finite quotient or a characteristic-zero assumption."
+    }
+  ],
+  "repairs": [],
+  "holds": []
+}

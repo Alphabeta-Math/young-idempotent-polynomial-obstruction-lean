@@ -1,0 +1,2 @@
+import Proofs.CyclicCommutantSpanning
+#print axioms CyclicCommutantSpanning

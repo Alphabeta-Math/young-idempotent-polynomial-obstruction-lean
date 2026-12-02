@@ -1,0 +1,21 @@
+{
+  "at_utc": "2026-12-02T14:10:46.850142+00:00",
+  "clean_controller_checkpoint": true,
+  "registered_proofs_preserved": [
+    "DominanceOnPartitions",
+    "StandardYoungTableau",
+    "CyclicCommutantSpanning",
+    "SeminormalTableauProjector",
+    "TableauRowColumnStabilizers"
+  ],
+  "coordinator_session_preserved": "01a23704-0c80-7812-b533-e556d1793ab5",
+  "item_imports": {
+    "EvaluatedRegularModuleNoncollapse": [
+      "MackeyDiagrams.AlgebraDot"
+    ],
+    "SymmetricGroupCoxeterPresentation": [
+      "TauCeti.GroupTheory.Perm.Coxeter"
+    ]
+  },
+  "native_endpoint_credit_granted": false
+}

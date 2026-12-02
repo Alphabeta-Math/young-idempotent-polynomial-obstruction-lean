@@ -552,7 +552,7 @@ let G := Equiv.Perm (Fin 4)
     sandwich ≠ 0 → 3 ≤ degree sandwich)
 ```
 
-Immediate internal dependencies: ParabolicSandwichFactorization, ParabolicSandwichDegreeGap, DegenerateAffineHeckePBW.
+Immediate internal dependencies: ParabolicSandwichFactorization, ParabolicSandwichDegreeGap, DegenerateAffineHeckePBW, DominanceOnPartitions.
 
 Existing repository dependencies: none.
 
@@ -823,7 +823,7 @@ Files: [reviewed translation](translations/CoinvariantModel.json), [proof](Proof
 
 ## CyclicCommutantSpanning: Cyclic commutant spanning
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -867,7 +867,7 @@ Immediate internal dependencies: none.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibPolynomialInduction, MathlibFiniteCoordinateExpansion (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibPolynomialInduction, MathlibFiniteCoordinateExpansion, MathlibCommuteOfMemAdjoin, MathlibBasisSumRepr, MathlibBasisLinearMapExt (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/CyclicCommutantSpanning.json), [proof](Proofs/CyclicCommutantSpanning.lean), [compilation evidence](evidence/CyclicCommutantSpanning-compile.json).
 
@@ -1064,7 +1064,7 @@ let rc := fun (g : MonoidHom G H) {d : Shape} (U : Tab d) =>
   (∀ F : P, ell (ρ (eT * eval F * eR)) = 0 ∧ target ≠ eT * eval F * eR)
 ```
 
-Immediate internal dependencies: CoinvariantModel, CyclicCommutantSpanning, TableauRowColumnStabilizers.
+Immediate internal dependencies: CoinvariantModel, CyclicCommutantSpanning, TableauRowColumnStabilizers, DominanceOnPartitions, DegenerateAffineHeckeAlgebra.
 
 Existing repository dependencies: none.
 
@@ -1213,7 +1213,7 @@ let rShape : Shape 4 := ⟨YoungDiagram.ofRowLens [3, 1] (by decide), rfl⟩
         e 3 tShape T * eval 3 F * e 3 rShape R
 ```
 
-Immediate internal dependencies: SeminormalSeparatingCertificate, DegenerateAffineHeckeAlgebra, DominanceOnPartitions, SeminormalTableauProjector.
+Immediate internal dependencies: SeminormalSeparatingCertificate, DegenerateAffineHeckeAlgebra, DominanceOnPartitions, SeminormalTableauProjector, CoinvariantModel.
 
 Existing repository dependencies: none.
 
@@ -1543,7 +1543,7 @@ let hookProduct := fun (n : Nat) (shape : Shape n) =>
     dot 3 f * corner ≠ 0
 ```
 
-Immediate internal dependencies: DegenerateAffineHeckePBW, TableauRowColumnStabilizers.
+Immediate internal dependencies: DegenerateAffineHeckePBW, TableauRowColumnStabilizers, DominanceOnPartitions.
 
 Existing repository dependencies: none.
 
@@ -1826,7 +1826,7 @@ Files: [reviewed translation](translations/PolynomialCollapseOverTheCentre.json)
 
 ## SymmetricGroupCoxeterPresentation: The symmetric group has the adjacent-transposition Coxeter presentation
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -1871,13 +1871,13 @@ Immediate internal dependencies: none.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibPresentedGroupToGroup, MathlibAdjacentSwapsGenerate (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibPresentedGroupToGroup, MathlibAdjacentSwapsGenerate, TauCetiPermCoxeterSystem, TauCetiPermCoxeterSystemSimple, TauCetiBraidTranspositionEqSwap (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/SymmetricGroupCoxeterPresentation.json), [proof](Proofs/SymmetricGroupCoxeterPresentation.lean), [compilation evidence](evidence/SymmetricGroupCoxeterPresentation-compile.json).
 
 ## DegenerateAffineHeckeAlgebra: The presentation of the complex degenerate affine Hecke algebra
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -1955,13 +1955,13 @@ Immediate internal dependencies: SymmetricGroupCoxeterPresentation.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibFreeAlgebraLift, MathlibRingQuotRelations, MathlibMonoidAlgebraLift, MathlibCommutativeAdjoin, MathlibMultivariatePolynomialEvaluation (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibFreeAlgebraLift, MathlibRingQuotRelations, MathlibMonoidAlgebraLift, MathlibCommutativeAdjoin, MathlibMultivariatePolynomialEvaluation, MathlibFreeAlgebraWordBasis, MathlibRingConQuotientAlgHom, MathlibTwoSidedIdealQuotientKernel, MathlibPresentedGroupToGroup (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/DegenerateAffineHeckeAlgebra.json), [proof](Proofs/DegenerateAffineHeckeAlgebra.lean), [compilation evidence](evidence/DegenerateAffineHeckeAlgebra-compile.json).
 
 ## StandardYoungTableau: Standard Young tableaux
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -2048,13 +2048,13 @@ Immediate internal dependencies: none.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibYoungDiagramOfRowLens (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibYoungDiagramOfRowLens, MathlibYoungDiagramExt (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/StandardYoungTableau.json), [proof](Proofs/StandardYoungTableau.lean), [compilation evidence](evidence/StandardYoungTableau-compile.json).
 
 ## DominanceOnPartitions: Dominance order on partitions
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -2187,13 +2187,13 @@ Immediate internal dependencies: none.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibYoungDiagramMemIffLtRowLen, MathlibFinsetCardEqSumCardFiberwise (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/DominanceOnPartitions.json), [proof](Proofs/DominanceOnPartitions.lean), [compilation evidence](evidence/DominanceOnPartitions-compile.json).
 
 ## TableauRowColumnStabilizers: Row and column stabilizers of a tableau
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -2453,13 +2453,13 @@ Immediate internal dependencies: StandardYoungTableau.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibPermutationSign (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibPermutationSign, MathlibYoungDiagramMemIffLtRowLen, MathlibYoungDiagramMemIffLtColLen, MathlibYoungDiagramUpLeftMem (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/TableauRowColumnStabilizers.json), [proof](Proofs/TableauRowColumnStabilizers.lean), [compilation evidence](evidence/TableauRowColumnStabilizers-compile.json).
 
 ## SeminormalTableauProjector: The recursive Jucys–Murphy tableau projector
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -2522,7 +2522,7 @@ Immediate internal dependencies: StandardYoungTableau.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibMonoidAlgebraMapDomainAlgHom, MathlibPermViaEmbeddingHom (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/SeminormalTableauProjector.json), [proof](Proofs/SeminormalTableauProjector.lean), [compilation evidence](evidence/SeminormalTableauProjector-compile.json).
 
@@ -2586,7 +2586,7 @@ theorem DegenerateAffineHeckePBW : ∀ (K : Type*) [Field K] (d : Nat),
         b (a, w) = List.prod (List.ofFn (fun i => q (x i) ^ a i)) * groupImage w
 ```
 
-Immediate internal dependencies: DegenerateAffineHeckeAlgebra.
+Immediate internal dependencies: DegenerateAffineHeckeAlgebra, SymmetricGroupCoxeterPresentation.
 
 Existing repository dependencies: none.
 

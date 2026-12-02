@@ -1,0 +1,34 @@
+{
+  "at_utc": "2026-12-02T14:25:29.287439+00:00",
+  "project": "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean",
+  "public_repo": "https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean",
+  "branch": "main",
+  "paper_pdf_sha256": "ff20ac33313c5c47acfde06da7984f4425cd15ed672a14842e7e997eb7fb0cba",
+  "stage": "Native Step4",
+  "translations": 20,
+  "proved": [
+    "CyclicCommutantSpanning",
+    "StandardYoungTableau",
+    "DominanceOnPartitions",
+    "TableauRowColumnStabilizers",
+    "SeminormalTableauProjector",
+    "SymmetricGroupCoxeterPresentation",
+    "DegenerateAffineHeckeAlgebra"
+  ],
+  "plan_items": 20,
+  "coordinator_session": "01a23704-0c80-7812-b533-e556d1793ab5",
+  "controller_service": "young-collapse-lean.service",
+  "controller_scope": "lean-controller-43dcb9611a764282.scope",
+  "supervision_timer": "young-collapse-supervision.timer",
+  "next": "Continue native proof supervision; coinvariant model and PBW are active. No holds remain. Actual source/artifact/axiom receipts and same-coordinator final proof-link verification required before publication/PR.",
+  "delivery_pending": [
+    "Finish native Step4",
+    "Minimal official4.33.1 checker statement/disproof connection",
+    "Publish frozen English PDF to getcurious.cc",
+    "Submit supported statement+disproof LeftToSolve batch",
+    "Final public repo/one-branch and live PDF checks"
+  ],
+  "new_target_PR_submitted": false,
+  "getcurious_new_target_published": false,
+  "previous_task_note": "Nge PR183196 belongs to the already completed previous task; do not resubmit or reopen it."
+}

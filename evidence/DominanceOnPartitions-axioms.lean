@@ -1,0 +1,2 @@
+import Proofs.DominanceOnPartitions
+#print axioms DominanceOnPartitions

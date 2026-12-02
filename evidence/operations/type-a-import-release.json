@@ -1,0 +1,5 @@
+{
+  "id": "SymmetricGroupCoxeterPresentation",
+  "action": "release",
+  "reason": "At clean inactive checkpoint, configured exact staged TauCeti.GroupTheory.Perm.Coxeter import for the existing reviewed endpoint. Existing owner compiled proof, full1582-module exact dependency binding and current default consumer import/Std3 audit are saved. Only the local presentation-syntax bridge remains; do not recreate the symmetric-group Coxeter proof."
+}

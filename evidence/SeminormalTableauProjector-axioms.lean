@@ -1,0 +1,2 @@
+import Proofs.SeminormalTableauProjector
+#print axioms SeminormalTableauProjector
