@@ -1,6 +1,8 @@
 # Source and manuscript review receipts
 
-`freeze-receipt.json` pins the final TeX, PDF, and self-contained certificate verifier. `main-result-inventory.json` lists two negative main theorems and two necessary finite-model helpers. `latexmk-final.log` records successful compilation; the extracted nine-page text and inspected previews are retained. A single harmless underfull abstract line remains; there are no overfull boxes, unresolved references, or missing-text errors.
+`freeze-receipt.json` pins the original verified TeX, PDF, and self-contained certificate verifier. `main-result-inventory.json` lists two negative main theorems and two necessary finite-model helpers. `latexmk-final.log` records successful compilation; the extracted nine-page text and inspected previews are retained. A single harmless underfull abstract line remains; there are no overfull boxes, unresolved references, or missing-text errors.
+
+`ai-disclosure-amendment.json` identifies the current PDF and LaTeX after the user-requested editorial disclosure. The mathematical manuscript is byte-for-byte unchanged after removing the appended disclosure block. Original review/freeze receipts remain historical evidence; no Lean sources were changed or reverified for this editorial amendment.
 
 `source-snapshots/` preserves the complete source question/discussion captures, scoped prior-work review and its limits, confirmed source-inference correction, and original exact-certificate reports. The displayed three-strand examples are zero identities, not source errors. The inference from vanishing for symmetric polynomials to quotienting by their entire positive ideal is the separately documented error. No unrelated source typo is used in the paper.
 

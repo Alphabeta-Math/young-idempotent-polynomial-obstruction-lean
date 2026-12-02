@@ -4,6 +4,7 @@ The displayed universal polynomial-collapse question has a complete negative ans
 
 - [Published PDF](https://getcurious.cc/downloads/young-idempotent-polynomial-obstruction.pdf)
 - [English LaTeX](english/young-idempotent-polynomial-obstruction.tex)
+- [AI-use disclosure](AI_DISCLOSURE.md) and [editorial amendment receipt](english-source-review/ai-disclosure-amendment.json)
 - [Native proof graph](proof-graph.json) and [final built-library axiom audit](evidence/final-library-axioms.log)
 - [Standalone upstream proof and exact-byte verification](submission/compat4.33/VERIFIED.json)
 - [Source fidelity](submission/notes/source-fidelity.md)

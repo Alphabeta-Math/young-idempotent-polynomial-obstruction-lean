@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-02T18:14:01.068044+00:00",
+  "site_commit": "a582d76",
+  "reason": "User-requested AI-use disclosure added to PDF and article",
+  "checks": [
+    {
+      "path": "/downloads/young-idempotent-polynomial-obstruction.pdf",
+      "status": 200,
+      "exit_code": 0,
+      "sha256": "90e6797289771b9f6d8a38fa5509f0a39f801536bfaa1101b404a556148daa35",
+      "bytes": 340265,
+      "matches_updated_pdf": true
+    },
+    {
+      "path": "/articles/math-young-idempotent-polynomial-obstruction",
+      "status": 200,
+      "exit_code": 0,
+      "sha256": "3c484dc33e2375e203952e2bb2b59298cb556a4c280c68a1ceafb1c114483387",
+      "bytes": 7696,
+      "contains_ai_disclosure": true
+    },
+    {
+      "path": "/pagefind/pagefind-entry.json",
+      "status": 200,
+      "exit_code": 0,
+      "sha256": "e39d7492f2f83b21a5a90f9d7d6b0c74eeb2c3dbf5b85279cf2d4f06b3215b32",
+      "bytes": 172,
+      "matches_updated_search_entry": true
+    }
+  ],
+  "published": true
+}

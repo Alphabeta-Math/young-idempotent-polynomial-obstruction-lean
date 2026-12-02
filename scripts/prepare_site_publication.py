@@ -4,6 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import hashlib
+from html import escape
 import json
 import shutil
 import sys
@@ -43,6 +44,9 @@ body = r'''      <div class="article-body container" data-pagefind-body>
         <p>This answers the displayed universal polynomial-existence question. The original author’s broader motivation about an unspecified Koszul algebra is a separate question.</p>
         <p>Original question: <a href="https://mathoverflow.net/questions/469530">Fan Zhou, MathOverflow 469530, 19 April 2024</a>, listed as <a href="https://lefttosolve.com/p/mo-469530">LeftToSolve mo-469530</a>. Diagrammatic background: <a href="https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean">Bimodule String Diagrams and the Generalized Mackey Decomposition</a>.</p>
       </div>'''
+disclosure = (ROOT / 'AI_DISCLOSURE.md').read_text().split('\n\n', 1)[1].strip()
+body = body.replace('        <p>Original question:',
+                    '        <p><strong>AI-use disclosure.</strong> ' + escape(disclosure) + '</p>\n        <p>Original question:')
 template = template[:start] + body + template[end:]
 assert '_HERE' not in template
 (SITE / 'articles' / f'{slug}.html').write_text(template)

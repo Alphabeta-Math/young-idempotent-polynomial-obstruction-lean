@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-02T15:53:39.119437+00:00",
+  "transport": "curl HTTPS GET",
+  "site_commit": "2ec69da",
+  "checks": [
+    {
+      "path": "/downloads/young-idempotent-polynomial-obstruction.pdf",
+      "status": 200,
+      "bytes": 339583,
+      "sha256": "ff20ac33313c5c47acfde06da7984f4425cd15ed672a14842e7e997eb7fb0cba",
+      "matches_frozen_pdf": true
+    },
+    {
+      "path": "/articles/math-young-idempotent-polynomial-obstruction",
+      "status": 200,
+      "exit_code": 0,
+      "bytes": 7022,
+      "sha256": "13d97352d226e79aebef545c124cc753d8c01ffe28be72d57cc5bd850fa75314",
+      "contains_article": true
+    },
+    {
+      "path": "/data/articles.json",
+      "status": 200,
+      "exit_code": 0,
+      "bytes": 25539,
+      "sha256": "2f34931a49a7c269b028f1654972a9881af2c7551c7cad510693acb5202aaefa",
+      "contains_article": true
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "exit_code": 0,
+      "bytes": 12171,
+      "sha256": "44e0be091f1d626f7b5ad907a2caad8fbc031c86ae3e9bffb31a619908485357",
+      "contains_article": true
+    },
+    {
+      "path": "/feed.xml",
+      "status": 200,
+      "exit_code": 0,
+      "bytes": 31737,
+      "sha256": "ec368c0cbeb26bb742608b0f935c8716c7d7a12b6e07f434aa94080616a029ab",
+      "contains_article": true
+    },
+    {
+      "path": "/pagefind/pagefind-entry.json",
+      "status": 200,
+      "exit_code": 0,
+      "bytes": 172,
+      "sha256": "78e55d9065f4e612d0c057ffc75fa67ea442c17c0c08daf63f52c187ccb70619",
+      "matches_site_index": true
+    }
+  ],
+  "published": true
+}

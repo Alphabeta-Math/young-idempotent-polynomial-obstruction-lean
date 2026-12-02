@@ -11,3 +11,5 @@ Only the main branch is used. Lean and Mathlib are pinned; the applicable owner 
 [Consulted-source findings and corrections](docs/consulted-source-findings.md) include exact source locations, evidence, dispositions, and the retained dismissed finding.
 
 [Delivery report](DELIVERY.md) includes the standalone LeftToSolve compatibility proof, exact checker receipts, and current submission status.
+
+**AI-use disclosure.** OpenAI Codex, with GPT-6.2 Sol and GPT-6.1 Sol agents, was used substantially for problem and literature screening, proof exploration, counterexample testing, manuscript drafting and editing, Lean translation and proof development, and review by AI. Reused mathematical results and Lean proofs are attributed separately. The repository records exact sources, compilation results, and axiom audits. Lean kernel acceptance applies to the recorded formal statements; it does not by itself establish their fidelity to the original question, the correctness of every English argument, novelty, or independent human peer review. [Disclosure](AI_DISCLOSURE.md).

@@ -1,6 +1,6 @@
 # English paper and exact certificates
 
-The frozen manuscript is `young-idempotent-polynomial-obstruction.tex`; its compiled nine-page PDF has the same basename. Author: Ian Xiao.
+The current manuscript is `young-idempotent-polynomial-obstruction.tex`; its compiled nine-page PDF has the same basename. Author: Ian Xiao. The current version adds an explicit AI-use disclosure; `../english-source-review/ai-disclosure-amendment.json` records its hashes and confirms that removing only that disclosure restores the original verified manuscript exactly.
 
 Build from the repository root with a standard TeX Live installation containing `amsmath`, `amsthm`, `mathtools`, `booktabs`, `microtype`, `tikz`, and `hyperref`:
 

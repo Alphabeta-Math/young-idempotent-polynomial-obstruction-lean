@@ -1,0 +1,15 @@
+{
+  "amended_at": "2026-12-02T18:08:59.469820+00:00",
+  "reason": "User requested explicit AI-usage disclaimer",
+  "scope": "Append disclosure only; removing the exact new LaTeX block restores the originally verified manuscript byte for byte. No mathematical statements, arguments, or Lean files changed.",
+  "original_tex_sha256": "57c4404a10d1631dbe1f46732bb82618cc70f3aaebcfd55204700dac1dec0695",
+  "original_pdf_sha256": "ff20ac33313c5c47acfde06da7984f4425cd15ed672a14842e7e997eb7fb0cba",
+  "tex_sha256": "ae461cd3fffa66a83908295aeaabef7ce97871e6bf44fbac6e608941516a00e8",
+  "pdf_sha256": "90e6797289771b9f6d8a38fa5509f0a39f801536bfaa1101b404a556148daa35",
+  "pages": 9,
+  "compile_exit_code": 0,
+  "unresolved_references_or_overfull_boxes": false,
+  "lean_reverification": "Not required: all20 registered Lean source hashes remain unchanged.",
+  "all20_lean_source_hashes_unchanged": true,
+  "visual_inspection": "Last page inspected; complete disclosure fits on page9, with no clipping or orphaned paragraph."
+}

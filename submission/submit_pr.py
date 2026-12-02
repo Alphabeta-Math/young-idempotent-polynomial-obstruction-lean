@@ -66,7 +66,7 @@ def main():
     assert json.loads((ROOT / 'publication/live-verification.json').read_text())['published']
     assert hashlib.sha256((ROOT / 'english/young-idempotent-polynomial-obstruction.pdf')
                           .read_bytes()).hexdigest() == \
-        'ff20ac33313c5c47acfde06da7984f4425cd15ed672a14842e7e997eb7fb0cba'
+        '90e6797289771b9f6d8a38fa5509f0a39f801536bfaa1101b404a556148daa35'
     assert gh('user')['login'] == OWNER
     counter = RUNTIME / 'pr-retry-count.json'
     attempts = json.loads(counter.read_text())['attempts'] if counter.exists() else 0
