@@ -1,0 +1,11 @@
+[Unit]
+Description=Bounded retries of the verified MO469530 submission
+
+[Timer]
+OnActiveSec=10min
+OnUnitInactiveSec=10min
+AccuracySec=10s
+Unit=young-collapse-pr-retry.service
+
+[Install]
+WantedBy=timers.target

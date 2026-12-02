@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "stderr": "gh: Server Error (HTTP 502)\n",
+  "time": "2026-12-02T16:13:51.888887+00:00",
+  "preceding_graphql_attempt": "502; exact-head all-state REST lookup returned empty before retry"
+}

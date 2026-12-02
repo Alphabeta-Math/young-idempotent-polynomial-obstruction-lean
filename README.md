@@ -12,9 +12,7 @@ Only the main branch is used. Lean and Mathlib are pinned; the applicable owner 
 
 [Consulted-source findings and corrections](docs/consulted-source-findings.md) include exact source locations, evidence, dispositions, and the retained dismissed finding.
 
-All listed results compiled and passed the axiom audit.
-
-[Article](https://raw.githubusercontent.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean/main/english/young-idempotent-polynomial-obstruction.pdf) · [Alphabeta Math](https://github.com/Alphabeta-Math/young-idempotent-polynomial-obstruction-lean)
+[Delivery report](DELIVERY.md) includes the standalone LeftToSolve compatibility proof, exact checker receipts, and current submission status.
 
 ## Dependency overview
 

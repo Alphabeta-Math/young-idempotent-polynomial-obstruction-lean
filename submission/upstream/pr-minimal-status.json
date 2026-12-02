@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "stderr": "gh: Server Error (HTTP 502)\n",
+  "time": "2026-12-02T16:24:05.849609+00:00",
+  "purpose": "Minimal ASCII body on freshly based verified branch after prior exact-head lookups found no PR."
+}

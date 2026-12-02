@@ -9,3 +9,5 @@ The nine-page English proof and exact rational certificates are complete. All 20
 Only the main branch is used. Lean and Mathlib are pinned; the applicable owner diagram core is source-pinned with an existing compiled artifact archive and a successful import/axiom audit. Staging an upstream artifact is not native endpoint proof credit.
 
 [Consulted-source findings and corrections](docs/consulted-source-findings.md) include exact source locations, evidence, dispositions, and the retained dismissed finding.
+
+[Delivery report](DELIVERY.md) includes the standalone LeftToSolve compatibility proof, exact checker receipts, and current submission status.

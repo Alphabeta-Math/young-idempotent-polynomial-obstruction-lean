@@ -1,0 +1,20 @@
+{
+  "fork": "Alphabeta-Math/open-math-agents",
+  "branch": "mo-469530-young-collapse-20261203",
+  "base_commit": "4ec80d1bcd26fe27dce11e9aea23ea9ee5adbc4e",
+  "tree": "987b45281bfaa531238650b8d6a6a79c88af361d",
+  "commit": "2df885178c38e8b6e3bcb4f7b498ed05c3cdf462",
+  "files": [
+    {
+      "path": "statements/mo-469530.lean",
+      "blob_sha": "bee8e00869e8fae16c55186a72ebeccfbe847463",
+      "sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4"
+    },
+    {
+      "path": "proofs/mo-469530.lean",
+      "blob_sha": "99fce39c8b8972d1060c2dd95b3aa496264fc16b",
+      "sha256": "1120b6e20fe00504d2871544077a5fa5b32a0f78edeb6588c412a752a344edca"
+    }
+  ],
+  "method": "Isolated temporary bare Git object store borrows existing cached base objects read-only; original checkout/index/refs untouched. Standard branch from cached upstream ancestor; exact two-file diff verified. API tree creation timed out and did not create a ref."
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Submit the verified MO469530 batch when GitHub recovers
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean
+Environment=PATH=/home/lazyinspirit/.local/bin:/home/lazyinspirit/.elan/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 /home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/submission/submit_pr.py
+TimeoutStartSec=360
+SuccessExitStatus=75
