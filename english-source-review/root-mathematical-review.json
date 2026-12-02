@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-02T12:51:05.857604+00:00",
+  "reviewer": "root",
+  "scope": "Complete core English argument and source field/convention corrections; rendered title/abstract and diagram; not Lean verification",
+  "findings": [
+    "PBW parabolic-support/right-invariance argument exact for arbitrary F",
+    "Alternating leading coefficient degree-three lower bound and outer noncancellation checked",
+    "Three degree-two contributions sum to1/256 checked",
+    "Coinvariant triangular ideal/basis argument checked",
+    "Rational Coxeter braid coefficients independently checked",
+    "Cyclic-vector argument covers arbitrary complex polynomial degree",
+    "Both projector conventions/dual tables and source transport checked",
+    "V is complex quotient; rational/integral entries describe scalar-defined model",
+    "Rendered9-page title/abstract and diagram readable; text extraction has no replacement glyphs"
+  ],
+  "files": {
+    "english/young-idempotent-polynomial-obstruction.tex": "57c4404a10d1631dbe1f46732bb82618cc70f3aaebcfd55204700dac1dec0695",
+    "english/young-idempotent-polynomial-obstruction.pdf": "ff20ac33313c5c47acfde06da7984f4425cd15ed672a14842e7e997eb7fb0cba"
+  },
+  "pdf_pages": 9,
+  "lean_verification": false
+}

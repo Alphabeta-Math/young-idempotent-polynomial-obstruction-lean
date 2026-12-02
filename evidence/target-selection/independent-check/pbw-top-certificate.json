@@ -1,0 +1,51 @@
+{
+  "convention": "associated-graded PBW, polynomial left and group right; permutations as maps composed a after b",
+  "T": [
+    [
+      0,
+      3
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ]
+  ],
+  "S": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "R": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3
+    ]
+  ],
+  "target": "eT*x1*eS*x1*eR",
+  "degree2_nonzero_coefficient_count": 184,
+  "identity_group_coefficient": [],
+  "first_nonzero": {
+    "group": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "variable_pair": [
+      1,
+      1
+    ],
+    "coefficient": "1/256"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02",
+  "scope": "submission policy and source wording only; no compilation or remote write",
+  "source_repository_local_head": "4ec80d1bcd26fe27dce11e9aea23ea9ee5adbc4e",
+  "catalogue_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "official_lean": "v4.33.1",
+  "official_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "submission-checklist.md": "d6545aad9b84201cb3c5ab108b33d2cd8325b945d57576397e5ed49b996b01d2",
+    "local-README.md": "1fdbfac4af1644f822a79dae17b6a08c63c6e2838583d58e27c50f85f0d5c55d",
+    "current-join.txt": "694f0540f664eadc03f7813794150dc1346aa9f405009c64daec4da91764b73a",
+    "policy-fetch.json": "950e28f7a6433210f374ded110921614f45306838ce582d97b2e82cede361556",
+    "prior-nge-current-checker-identity.json": "1bcb97fc8d89398af0deaa0089a5581ed4a19c966c956dff50379a302e92669d",
+    "source-wording-brief.md": "c5e7a436fdc009bf5daf2438dd041f02b832a3cbb8dfb10f2484600f72be6e5a",
+    "local-CONTRIBUTING_AGENTS.md": "61191520aac1fd61b68542ee695349472afe49f545395e93f6e2cdf80b8d8444",
+    "local-VERIFY.md": "1ddc9e0fa351e053c45d83d01bcf3318b0aa0834cd3b263286466800eb7e6745",
+    "prior-nge-current-tools__batch_pr.sh": "8c4b74a516b18c94fcdf256ef95f781f9e55281aaa15b1d7c53f94bef17a4125",
+    "prior-nge-policy-reading.json": "29b0f65566a5b5430932de05800fb3aa9e1b6ae45be7b3f2cafcfcfb5b98e94e",
+    "local-CONTRIBUTING.md": "4fd5c1d3d92e340732d7e32420c4013a5278afd3b05cd2efee72b7aa9050572b",
+    "local-NOTICE": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+  }
+}

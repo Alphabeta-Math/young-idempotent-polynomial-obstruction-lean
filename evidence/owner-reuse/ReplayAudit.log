@@ -1,0 +1,3 @@
+'MackeyDiagrams.AlgebraUpDot.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MackeyDiagrams.AlgebraUpDot.eval_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MackeyDiagrams.AlgebraUpDot.eval_ofGroupDot' depends on axioms: [propext, Classical.choice, Quot.sound]

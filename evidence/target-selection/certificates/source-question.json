@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "tags": [
+        "rt.representation-theory",
+        "symmetric-groups",
+        "symmetric-functions",
+        "hecke-algebras",
+        "affine-hecke-algebras"
+      ],
+      "owner": {
+        "account_id": 23886962,
+        "reputation": 311,
+        "user_id": 476521,
+        "user_type": "registered",
+        "profile_image": "https://www.gravatar.com/avatar/eaa8894b813dfece141d307841eba8ba?s=256&d=identicon&r=PG",
+        "display_name": "Fan Zhou",
+        "link": "https://mathoverflow.net/users/476521/fan-zhou"
+      },
+      "is_answered": false,
+      "view_count": 149,
+      "answer_count": 0,
+      "score": 3,
+      "last_activity_date": 1713514606,
+      "creation_date": 1713513605,
+      "last_edit_date": 1713514606,
+      "question_id": 469530,
+      "content_license": "CC BY-SA 4.0",
+      "link": "https://mathoverflow.net/questions/469530/how-to-multiply-dots-with-young-idempotents-in-the-degenerate-affine-hecke-algeb",
+      "title": "How to multiply dots with Young idempotents in the degenerate affine Hecke algebra (type A)",
+      "body": "<p>Let <span class=\"math-container\">$\\widehat{\\cal H}_n$</span> be the type A degenerate affine Hecke algebra on <span class=\"math-container\">$n$</span> strands, and let <span class=\"math-container\">$x_1,\\cdots,x_n$</span> be the dots. Inside of this algebra lies the algebra <span class=\"math-container\">$\\mathbb C S_n$</span>, and the Young idempotents (one for each standard Young tableau of any shape) <span class=\"math-container\">$e_T$</span> are certainly still idempotents inside <span class=\"math-container\">$\\widehat{\\cal H}_n$</span>. Let <span class=\"math-container\">$T,S,R$</span> be standard Young tableaux of shapes <span class=\"math-container\">$\\lambda&lt;\\mu&lt;\\nu$</span> which form a ``tight'' chain in the dominance order poset (meaning you can't fit another partition in there). Generically let <span class=\"math-container\">$P(x)$</span> denote a polynomial in dots in <span class=\"math-container\">$\\widehat{\\cal H}_n$</span>.</p>\n<p><strong>Question:</strong> Is there a ''good'' way to compute something like <span class=\"math-container\">$e_T \\cdot P(x) \\cdot e_S \\cdot Q(x) \\cdot e_R$</span>, i.e. find <span class=\"math-container\">$F(x)$</span> such that <span class=\"math-container\">$$e_T \\cdot P(x) \\cdot e_S \\cdot Q(x) \\cdot e_R=e_T \\cdot F(x)\\cdot e_R?$$</span> What is the most I can say about something like this? (My end goal is to get some type of manageable ''quadratic relations''; I don't have to be able to write them down explicitly necessarily, but of course the more I can say the better.) More generally anything about commuting dots past Young idempotents would be great.</p>\n<p>Some further observations: because symmetric polynomials are central in the Hecke, if <span class=\"math-container\">$f$</span> is symmetric, one has <span class=\"math-container\">$e_T f e_S=e_T e_S f=0$</span>, so it suffices to consider <span class=\"math-container\">$P(x)$</span> in (polynomials) mod (positive degree symmetric polynomials), which has a basis given by Schubert polynomials. But this is not the same as multiplying Schubert polynomials because there is an extra idempotent <span class=\"math-container\">$e_S$</span> in the middle.</p>\n<p><em>Example:</em> Let <span class=\"math-container\">$n=3$</span>. Let <span class=\"math-container\">$T$</span> be the standard tableau for the column, <span class=\"math-container\">$S$</span> be the standard (12,3) for the hook, and <span class=\"math-container\">$R$</span> the standard for the row. If my calculations are correct, then <span class=\"math-container\">$$e_T x_1 e_S x_1 e_R=-e_T x_1x_2 e_R.$$</span> Here <span class=\"math-container\">$x_1$</span> and <span class=\"math-container\">$x_1x_2$</span> happen to both be Schubert polynomials; they are <span class=\"math-container\">$\\mathfrak S_{s_1}$</span> and <span class=\"math-container\">$\\mathfrak S_{s_1s_2}$</span>. Another example is\n<span class=\"math-container\">$$e_T x_1 e_S x_2 e_R=e_T(x_1^2+x_1x_2)e_R.$$</span>\nI was not able to divine any pattern from these examples. Another example, not entirely related, is that <span class=\"math-container\">$e_T x_1 e_R=0$</span>, which I believe must be a general phenomenon (<span class=\"math-container\">$T$</span> and <span class=\"math-container\">$R$</span> are ''too far apart'').</p>\n<p><strong>Where I am coming from:</strong> For representation theoretic reasons, I have a subalgebra of the Hecke, and I am expecting it to 1. have a grading 2. be one-generated in this grading 3. be quadratic and 4. be Koszul. Once I can say something about how dots commute past the middle Young idempotent in this ''idempotent sandwich'' I described above (commuting e.g. <span class=\"math-container\">$P$</span> past <span class=\"math-container\">$e_S$</span> in <span class=\"math-container\">$e_T P e_S Q e_R$</span>) I expect to be able to prove Koszulity without too much difficulty.</p>\n"
+    }
+  ],
+  "has_more": false,
+  "quota_max": 300,
+  "quota_remaining": 282
+}

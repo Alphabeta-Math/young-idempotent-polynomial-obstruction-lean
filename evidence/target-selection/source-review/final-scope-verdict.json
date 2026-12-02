@@ -1,0 +1,13 @@
+{
+  "verdict": "eligible scoped full negative answer to displayed universal polynomial-collapse question; source convention disclosed; bounded novelty only",
+  "files": {
+    "/tmp/lts-newtarget-20261202b/young-route/mo469530/question.json": "dd56753f53f9a00be55998bfe374f7065d80cff1d1d10b0d518ea8e063423485",
+    "/tmp/lts-newtarget-20261202b/young-route/mo469530/answers.json": "203af880744195ded8c555b6f6184580a3e2efc5342789d55ac2437b4933cc81",
+    "/tmp/lts-newtarget-20261202b/young-route/mo469530/comments.json": "7286d6867de3161320fb3b1fbe1eee1f3c481d821a25b94d473347077bdc12ac",
+    "/tmp/lts-newtarget-20261202b/young-route/mo469530/scope-and-status-review.md": "83ec54fb6d6b9346a943b5cd8b06bcf25f298297da372a19069fb74faa0b6767",
+    "/tmp/lts-newtarget-20261202b/young-route/mo469530/final-scope-verdict.md": "bc1a2bb7757869f8b6dcc4d29ddb5bf8344b6d447d62b4234477ff40a514868c",
+    "/tmp/lts-newtarget-20261202b/hecke-route/parabolic-pbw-obstruction.md": "8680afcfce33918926d187523a75f7a2bd5e019a7d0a7e42ec22bc6fbed36be7",
+    "/tmp/lts-newtarget-20261202b/hecke-testing/counterexample.md": "ad9126ac437db46d68531ab7e53b7992f151e5e0467aa461f6ef6eea03bf0068",
+    "/tmp/lts-newtarget-20261202b/root-source/status-469530.json": "0f84c0a62b3bf027a20d6f8982e6a9a92500caf1e2eae59b2686a8e30ce790c9"
+  }
+}

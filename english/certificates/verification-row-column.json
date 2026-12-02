@@ -1,0 +1,87 @@
+{
+  "mode": "row-column",
+  "field": "Q, extended by complex linearity",
+  "basis_size": 24,
+  "nonzero_selected_rows": [
+    {
+      "monomial_exponents": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "selected_entries": [
+        "1/4",
+        "-1/8",
+        "-1/16",
+        "1/2",
+        "0"
+      ]
+    },
+    {
+      "monomial_exponents": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "selected_entries": [
+        "-1/16",
+        "0",
+        "-1/32",
+        "1/8",
+        "-3/8"
+      ]
+    },
+    {
+      "monomial_exponents": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "selected_entries": [
+        "1/16",
+        "-1/8",
+        "1/32",
+        "1/8",
+        "-1/2"
+      ]
+    },
+    {
+      "monomial_exponents": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "selected_entries": [
+        "-3/16",
+        "1/8",
+        "-1/32",
+        "-15/16",
+        "5/8"
+      ]
+    }
+  ],
+  "selected_target": [
+    "1/8",
+    "-1/8",
+    "0",
+    "1/4",
+    "-1/4"
+  ],
+  "dual_weights": [
+    -169,
+    -209,
+    -2,
+    32,
+    39
+  ],
+  "dual_on_target": "13/4",
+  "all24_polynomial_basis_images_annihilated": true,
+  "defining_relation_and_idempotency_vector_checks": 744,
+  "all24_cyclic_identities_checked": true,
+  "script_sha256": "c140e97d0a9d607685bb401848b3031f693dec315027faaedabab518b1626a46",
+  "verification_layer": "exact Python rational calculation; not Lean evidence"
+}

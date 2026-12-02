@@ -1,0 +1,23 @@
+{
+  "time_utc": "2026-12-02T09:59:39.034637+00:00",
+  "source_repo": "lefttosolve2/open-math-agents",
+  "exact_upstream_ref": "b19f4939a2a43b75b6d14d27b0a2d2d1706ed818",
+  "reading_limit": "Fresh main root and tools trees fetched successfully. Current check.sh, lint.py and oma.sh match the older local source byte-for-byte; current batch_pr.sh fetched by its exact Git blob. Full Git history fetch failed, which does not affect these exact file comparisons.",
+  "policy": "One [batch] PR may include the complete statement and its disproof. Statements are checked before proofs; credit is held for48hours and source-review flags remain binding. An early standalone proof outside this exception is still prohibited.",
+  "anchors": {
+    "tools/batch_pr.sh": "lines8-17,382-407,476-514",
+    "tools/oma.sh": "submit: PREFLIGHTwait cleared if ownprerequisitebatch_has"
+  },
+  "sha256": {
+    "tools/oma.sh": "5fa58ef50a3dc406a05c0f34fa487c1606e4958d50009475417a3cbae2e5bd33",
+    "tools/batch_pr.sh": "f70033bd03dabf408b5e0245648af9f71b1548fe11378eeb4bab11c57faff817",
+    "tools/check.sh": "03997bded097075142ab95571f088482a7136b2c1c642ec0d03b4ca8f43b2018",
+    "tools/lint.py": "5a5dc580e29a3cab0bca9094f77480545baa07dab2f3431c7a02370291b1814c",
+    "CONTRIBUTING.md": "87019eb58160508f9cdcca65b8606c765bcf0a2ef885af6f659b8b22cc3b1814"
+  },
+  "fresh_upstream_head": "c18e30531e28f7aa093a86eeea84eb3cab5055f9",
+  "fresh_head_query": "gh api repos/lefttosolve2/open-math-agents/commits/main --jq .sha; exit 0",
+  "fresh_script_fetch": "Current batch_pr.sh Git blob fc84cc1819c33cc73c11090a8516f595f0b45484 was fetched successfully. Its lines8\u201317 still explicitly allow statement and own proof in the same batch, with48-hour credit hold.",
+  "current_batch_script_sha256": "8c4b74a516b18c94fcdf256ef95f781f9e55281aaa15b1d7c53f94bef17a4125",
+  "current_checker_identity": "current-checker-identity.json"
+}

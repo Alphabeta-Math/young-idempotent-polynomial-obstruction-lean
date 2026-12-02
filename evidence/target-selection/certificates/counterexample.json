@@ -1,0 +1,67 @@
+{
+  "created_at_utc": "2026-12-02T11:56:49.881177+00:00",
+  "mo_id": "469530",
+  "conclusion": "no universal polynomial collapse; explicit n4 counterexample",
+  "shape_chain": [
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "T": [
+    [
+      1,
+      4
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ]
+  ],
+  "S": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "R": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      4
+    ]
+  ],
+  "P": "x1",
+  "Q": "x1",
+  "certificate_conventions": [
+    "row-column normalized Young",
+    "seminormal primitive orthogonal"
+  ],
+  "dual_target_values": {
+    "row-column": "13/4",
+    "seminormal": "1/3"
+  },
+  "all_polynomials_covered": true,
+  "independent_second_implementation_passed": true,
+  "lean_compilation_performed": false,
+  "literature_eligibility": "separate parent/reviewer check; not claimed by this test",
+  "source_idempotent_convention_unspecified": true
+}

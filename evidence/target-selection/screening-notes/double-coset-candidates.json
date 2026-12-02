@@ -1,0 +1,69 @@
+{
+  "reviewed_at_utc": "2026-12-02T11:48:27.288670+00:00",
+  "eligible_new_full_resolution": null,
+  "candidates": [
+    {
+      "mo_id": "139522",
+      "decision": "resolved_by_author_comment",
+      "decisive_reference": "366265"
+    },
+    {
+      "mo_id": "340069",
+      "decision": "standard_already_referenced_by_author",
+      "decisive_reference": "853259"
+    },
+    {
+      "mo_id": "354728",
+      "decision": "recorded_existing_solution",
+      "decisive_reference": "https://github.com/lefttosolve2/open-math-agents/pull/117212"
+    },
+    {
+      "mo_id": "414413",
+      "decision": "exact_later_author_paper",
+      "decisive_reference": "https://arxiv.org/html/2211.06848v3#S2.SS1"
+    },
+    {
+      "mo_id": "507683",
+      "decision": "literal_existence_already_answered_in_comment",
+      "decisive_reference": "1322425"
+    },
+    {
+      "mo_id": "162643",
+      "decision": "finite_quotient_subcase_only_not_full_literal_source",
+      "decisive_reference": null
+    },
+    {
+      "mo_id": "423042",
+      "decision": "no_complete_universal_construction_resolution",
+      "decisive_reference": null
+    },
+    {
+      "mo_id": "90115",
+      "decision": "prior_public_same_full_S6_obstruction",
+      "decisive_reference": "https://github.com/lefttosolve2/open-math-agents/pull/176110"
+    }
+  ],
+  "source_collection": {
+    "questions": 7,
+    "answers": 0,
+    "question_comments": 25,
+    "answer_comments": 0
+  },
+  "formal_scope_mismatches": [
+    "162643",
+    "414413"
+  ],
+  "confirmed_comment_error": {
+    "mo_id": "354728",
+    "comment_id": 890447,
+    "actual_inertia": "g H g^-1",
+    "incorrect_comment_inertia": "g^-1 H g"
+  },
+  "brauer_display_issue": {
+    "mo_id": "423042",
+    "qualification": "ordinary Brauer permutation-generator convention"
+  },
+  "lean_compilation_performed": false,
+  "new_repo_edits": false,
+  "new_agents": false
+}

@@ -1,0 +1,121 @@
+{
+  "created_at_utc": "2026-12-02T12:45:43.652623+00:00",
+  "mathlib_commit": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "recommended_route": "actual presented DAHA + integral24matrix representation + cyclic commutant + integer dual certificate",
+  "declarations": [
+    {
+      "module": "Mathlib.Algebra.FreeAlgebra",
+      "name": "FreeAlgebra.lift",
+      "source_line": 368,
+      "source_sha256": "d1502f8dc793b7c7df7f085ebbea095f0b99e3c344f00fb975124357050a73cd"
+    },
+    {
+      "module": "Mathlib.Algebra.FreeAlgebra",
+      "name": "FreeAlgebra.lift_\u03b9_apply",
+      "source_line": 414,
+      "source_sha256": "d1502f8dc793b7c7df7f085ebbea095f0b99e3c344f00fb975124357050a73cd"
+    },
+    {
+      "module": "Mathlib.Algebra.RingQuot",
+      "name": "RingQuot.mkAlgHom",
+      "source_line": 454,
+      "source_sha256": "d7eaa47f37e208b17b09b45c62f60d38ab3e9610117018159d7873909cf4d0e2"
+    },
+    {
+      "module": "Mathlib.Algebra.RingQuot",
+      "name": "RingQuot.mkAlgHom_rel",
+      "source_line": 461,
+      "source_sha256": "d7eaa47f37e208b17b09b45c62f60d38ab3e9610117018159d7873909cf4d0e2"
+    },
+    {
+      "module": "Mathlib.Algebra.RingQuot",
+      "name": "RingQuot.liftAlgHom",
+      "source_line": 505,
+      "source_sha256": "d7eaa47f37e208b17b09b45c62f60d38ab3e9610117018159d7873909cf4d0e2"
+    },
+    {
+      "module": "Mathlib.Algebra.RingQuot",
+      "name": "RingQuot.liftAlgHom_mkAlgHom_apply",
+      "source_line": 513,
+      "source_sha256": "d7eaa47f37e208b17b09b45c62f60d38ab3e9610117018159d7873909cf4d0e2"
+    },
+    {
+      "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+      "name": "Algebra.isMulCommutative_adjoin",
+      "source_line": 760,
+      "source_sha256": "6bbd470b2d97e84e8fc258cbb250633b6ea5ec3a9fcdb6f8125fd4cda075fee0"
+    },
+    {
+      "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+      "name": "Algebra.commute_of_mem_adjoin_of_forall_mem_commute",
+      "source_line": 776,
+      "source_sha256": "6bbd470b2d97e84e8fc258cbb250633b6ea5ec3a9fcdb6f8125fd4cda075fee0"
+    },
+    {
+      "module": "Mathlib.Algebra.MvPolynomial.Eval",
+      "name": "MvPolynomial.aeval",
+      "source_line": 571,
+      "source_sha256": "04b86df865b02be827802bea34f871f283f5ecad455282176a170718b7cdf96b"
+    },
+    {
+      "module": "Mathlib.Algebra.MvPolynomial.Basic",
+      "name": "MvPolynomial.induction_on",
+      "source_line": 385,
+      "source_sha256": "1923a96fb14b85577eded07f6cc8820d31a319ecd5f53165f1389ae9b752e9b4"
+    },
+    {
+      "module": "Mathlib.Data.Matrix.Mul",
+      "name": "Matrix.mulVec_single_one",
+      "source_line": 871,
+      "source_sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93"
+    },
+    {
+      "module": "Mathlib.Data.Matrix.Mul",
+      "name": "Matrix.mulVec_mulVec",
+      "source_line": 914,
+      "source_sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93"
+    },
+    {
+      "module": "Mathlib.Data.Matrix.Mul",
+      "name": "Matrix.ext_of_mulVec_single",
+      "source_line": 993,
+      "source_sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93"
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Pi",
+      "name": "pi_eq_sum_univ'",
+      "source_line": 73,
+      "source_sha256": "41395ea24a408657e9e66876dcf596b63f7b3ba35d8d9361e36ffaa44c5e76e0"
+    },
+    {
+      "module": "Mathlib.Data.Matrix.Basic",
+      "name": "RingHom.mapMatrix",
+      "source_line": 613,
+      "source_sha256": "497e8c15adb3c1e595106a666a502b4004536a655f096d7130acc2fef2e4ec3f"
+    },
+    {
+      "module": "Mathlib.GroupTheory.Perm.Sign",
+      "name": "Equiv.Perm.mclosure_swap_castSucc_succ",
+      "source_line": 125,
+      "source_sha256": "de094cc7c5204776bb987f1bd3e108d66e2c39b934f5dbf03a886a11430b2adf"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Permutation",
+      "name": "Matrix.permMatrixHom",
+      "source_line": 89,
+      "source_sha256": "bded49f270058940b46640c031955a442f8c490421048f6089f0a884cd613702"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Quotient.Defs",
+      "name": "Ideal.Quotient.lift",
+      "source_line": 144,
+      "source_sha256": "194ac19a4c3c98e7177c683bb89dd8ac09a0f597833f3223b6ee8e944b99bcfa"
+    }
+  ],
+  "builds_run": 0,
+  "native_decide_used": false,
+  "proof_completion_claimed": false,
+  "owner_usage": "GroupElementDotCriterion is applicable only to included regular-strand group-label interpretation; no owner DAHA/PBW theorem found",
+  "route_sha256": "485544daad7ae201545980738112cf631b626615199814ce638d5dd0b57a47a1"
+}

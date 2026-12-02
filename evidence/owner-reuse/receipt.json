@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "time_utc": "2026-12-02T05:32:23.645724+00:00",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "evidence/owner-reuse/Audit.lean"
+  ],
+  "exit_code": 0,
+  "source_sha256": "ee7bdd131a50601a9e65b50e456676820804dc0f75b4c2c45c2a8a98f8e5bbd9",
+  "log_sha256": "619ecfe2fd22aebbe82f66fff3eef6bc729e9b4b97b70e1a9718d64c99c204d4",
+  "manifest_sha256": "e9bc85c6077085612a4945060c40b434fbbd81db905776e2401f1301b7e83440",
+  "native_endpoint_credit": false,
+  "upstream_rebuild": false
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "source": "MO471913 comment1234422, read with the question's definition P=(1/6) sum of conjugates for n3",
+    "claim": "For shape(2,1), P(x_T)=6+4t+3c where t,c are full transposition/three-cycle class sums.",
+    "status": "confirmed normalization error",
+    "evidence": "x_T=(1+r)(1+s), with r,s distinct transpositions, has identity coefficient1. Conjugation averaging preserves that coefficient, but the displayed expression has identity coefficient6.",
+    "correction": "P(x_T)=1+(2/3)t+(1/2)c. The displayed expression equals the unnormalized sum of conjugates.",
+    "scope": "The subsequent nonproportional-character counterargument remains valid after rescaling: matching dimension3 gives3P=3+2t+(3/2)c, still nonintegral on3-cycles. This is a comment normalization error, not an error in the question's Young-symmetrizer formula."
+  },
+  {
+    "source": "MO242373 answer242498, hook-shape EDIT, sentence declaring h_lambda*c_lambda(t) idempotents",
+    "claim": "The displayed sum of h_lambda*c_lambda(t) is a sum of pairwise orthogonal idempotents.",
+    "status": "confirmed reciprocal-normalization typo",
+    "evidence": "The unnormalized Young symmetrizer satisfies c^2=h*c. At shape(2), h2 and c=1+(12); (2c)^2=8c, unequal2c.",
+    "correction": "Each idempotent is c_lambda(t)/h_lambda, not h_lambda*c_lambda(t).",
+    "scope": "The answer's main counterexample and the hook-shape conclusion survive this scalar correction; it does not create an unresolved target."
+  },
+  {
+    "source": "MO364633 question, sentence asserting c'c' is never alpha*c' for the stated rectangular p-by-q setup",
+    "claim": "For a rectangular shape, c'c' is not alpha*c' for any alpha.",
+    "status": "confirmed missing degenerate-case exclusion",
+    "evidence": "For p1,q2 the column group is trivial and the row group is S2. Thus c'=1+(12), and (c')^2=2c'. The same occurs for one-column rectangles.",
+    "correction": "Exclude one-row and one-column rectangles when asserting failure of quasi-idempotence.",
+    "scope": "This incidental omission does not resolve the requested all-rectangle trace computation and is not proposed as a new problem solution."
+  }
+]

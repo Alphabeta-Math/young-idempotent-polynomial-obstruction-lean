@@ -1,0 +1,298 @@
+{
+  "source_matrix_artifact": "/tmp/lts-newtarget-20261202b/hecke-testing/first-obstruction-row-column.json",
+  "source_sha256": "a5507b0030e90e12b17851d6934e0e558bbf78cfa791397a9a79c1a81d410113",
+  "mode": "row-column",
+  "shape_chain": [
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "basis": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      0,
+      3
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      1
+    ],
+    [
+      0,
+      1,
+      2,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ],
+  "T": [
+    [
+      0,
+      3
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ]
+  ],
+  "S": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "R": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3
+    ]
+  ],
+  "dots": [
+    1,
+    1
+  ],
+  "polynomial_image_dimension": 4,
+  "functional_nonzero_entries": [
+    {
+      "flat_coordinate": 1,
+      "row": 0,
+      "column": 1,
+      "row_monomial": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "input_monomial": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "coefficient": "-13/3"
+    },
+    {
+      "flat_coordinate": 2,
+      "row": 0,
+      "column": 2,
+      "row_monomial": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "input_monomial": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "coefficient": "-209/39"
+    },
+    {
+      "flat_coordinate": 3,
+      "row": 0,
+      "column": 3,
+      "row_monomial": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "input_monomial": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "coefficient": "-2/39"
+    },
+    {
+      "flat_coordinate": 25,
+      "row": 1,
+      "column": 1,
+      "row_monomial": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "input_monomial": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "coefficient": "32/39"
+    },
+    {
+      "flat_coordinate": 26,
+      "row": 1,
+      "column": 2,
+      "row_monomial": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "input_monomial": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "coefficient": "1"
+    }
+  ],
+  "all24_polynomial_images_annihilated": true,
+  "target_value": "1/12",
+  "independence_limit": "This independently checks rational linear separation of supplied matrices, not independent generation of the Hecke representation matrices."
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "source": "MO469530",
+    "locator": "Some further observations paragraph",
+    "finding": "Literal quotient by positive symmetric ideal is not justified; eT(fg)eS=f(eT g eS) can be nonzero.",
+    "evidence": "symmetric-ideal-leading-certificate.json",
+    "severity": "substantive inference if read literally",
+    "limit": "Finite module basis over symmetric centre is valid; vanishing for symmetric f alone is valid."
+  },
+  {
+    "source": "Lascoux arxiv1011.5815v1",
+    "locator": "PDF p1 Vandermonde definition",
+    "finding": "Printed product includes i=j, making it zero; usual intended range i<j.",
+    "evidence": "lascoux-page-1.png",
+    "severity": "local index typo",
+    "limit": "Does not challenge intended theorem."
+  }
+]

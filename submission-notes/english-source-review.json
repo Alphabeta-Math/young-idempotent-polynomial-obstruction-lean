@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02",
+  "scope": "English source/abstract/convention/theory review; not full proof or visual/PDF review",
+  "verdict": "ACCEPT scoped source/abstract/convention/theory review; source license correction completed",
+  "reviewed_source_sha256": "5a23c0efba213ded0bb8249e0a942009592b227a17eea3a8c499df1bff24a63b",
+  "files": {
+    "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/english/young-idempotent-polynomial-obstruction.tex": "5a23c0efba213ded0bb8249e0a942009592b227a17eea3a8c499df1bff24a63b",
+    "/home/lazyinspirit/Projects/young-idempotent-polynomial-obstruction-lean/evidence/target-selection/source-review/question.json": "dd56753f53f9a00be55998bfe374f7065d80cff1d1d10b0d518ea8e063423485",
+    "/home/lazyinspirit/Projects/mackey-bimodule-diagrams-lean/article-revision/mackey-bimodules.tex": "cf321ee9011c51423719262fffed0eaa4523db1a9333586558fc578b31a68a87"
+  },
+  "necessary_correction": "completed: MO question CC BY-SA4.0 attribution/link present",
+  "reviewer_edits": false,
+  "snapshot": "english-reviewed-source.tex",
+  "review_document_sha256": "ebec377af9a1177310865040d2edf88e0a63b6a99f7fa32261b466ed50047794"
+}

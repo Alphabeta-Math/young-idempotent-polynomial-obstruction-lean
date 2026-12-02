@@ -1,0 +1,66 @@
+{
+  "method": "direct polynomial dictionaries, no imported matrices or row elimination",
+  "relation_convention": "tau_i*x_i-x_(i+1)*tau_i=1",
+  "Young_convention": "row symmetrizer times column antisymmetrizer, divided by hook product",
+  "T": [
+    [
+      0,
+      3
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ]
+  ],
+  "S": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "R": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3
+    ]
+  ],
+  "all24_basis_image_values": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "target_value": "13/4",
+  "certificate": "-169 const(A x4)-209 const(A x4^2)-2 const(A x4^3)+32 coeff_x4(A x4)+39 coeff_x4(A x4^2)",
+  "scope": "all polynomials in the coinvariant quotient, hence a necessary obstruction to any polynomial collapse in H4"
+}

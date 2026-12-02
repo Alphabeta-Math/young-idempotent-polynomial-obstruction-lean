@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-02",
+  "question": "MO469530",
+  "verdict": "conditionally viable; no full resolution or novelty certification claimed",
+  "files": {
+    "source-errors.json": "ade8c568d695f43bb7eabaa3d4e1868a0384d37261bfd59bd2d0dec63c8eb16e",
+    "scope-and-status-review.md": "83ec54fb6d6b9346a943b5cd8b06bcf25f298297da372a19069fb74faa0b6767",
+    "lascoux-page-1.png": "8d7347497ddee6cb1c8158309091f8a91ef432f5f0226dc726c1eb6e3e3289db",
+    "stern-2305.08301.txt": "4194e6e5c23089dfaa79e6fc7b5af186564ad0dcb374487d039c4733b751fc02",
+    "stern-2305.08301.pdf": "41f77ba655dc77064863805198256186068fd4563fcb702996bbba2758dc6fa7",
+    "lascoux-1011.5815.txt": "7fc7928df1591e42da80a82fca9be86144d815f74e78096da94a325046c7370f",
+    "lascoux-1011.5815.pdf": "d82159b62e754bd183724dd6c081ce62329f4de098b58ff8b6c9f429ca04138c",
+    "symmetric-ideal-leading-certificate.json": "df94506d39c6047ecd1ed35c136b8042552d51b6a211b79e112fa3118ddef5fb",
+    "search-later.json": "74a7eb27da7128f400e7e7a9948564bf29c513189c34f75fe3af978e065a09fb",
+    "search-initial.json": "23f71e95bf5811b4d83ad0e6ba96ab6f3eb828ed88228861f30f4177400f061e",
+    "author-2024-slide-young.png": "0dc07207fb3ac8eec25810010878792c5528b1f2e3dcdb7c5d8913d261a53cac",
+    "jacobi-trudi-2605.09261.txt": "b8f1d156643568381006c50ca3f12d6a987ca5d1446b9697241d1d5055ffea21",
+    "author-jt-appendix.txt": "5710c8de81783c3559b9c39e7f546fc553b515db87f8f5d8bdc1c37b4cee0687",
+    "author-2024-slides.txt": "c04ce34f8eebeb0686473eaae0ee581b1bb860abe56d6899ab97b132e1b9c120",
+    "author-daha-notes.txt": "9657f4d24bcfd7760f9ca6062b6c26c40254ce2d56dc373a27a59dfc1f5bbffa",
+    "author-daha-notes.pdf": "2a75285330b7a9de75f8507d94cd3d3d53f9ba4d452d521ae34f5d1c1bac7c45",
+    "author-2024-slides.pdf": "115df79aecced0d1f93a039944f5df98b1fcd5650106eef8be45dcc79d7fae8c",
+    "author-jt-appendix.pdf": "49e8417d39f53d4be1e2649c8382c6c83bdda137eaed839b48327dcb5f0f9b90",
+    "jacobi-trudi-2605.09261.pdf": "b29a3dab094de2758b41d00302a89e8d3352c2267a4fcad5ec2dd2e65d02e7f6",
+    "author-page.html": "2c9bed9f46d0ce590781d45a6fa7c8f332ff384f4f35850b4d8cfbdd57273571",
+    "comments.json": "7286d6867de3161320fb3b1fbe1eee1f3c481d821a25b94d473347077bdc12ac",
+    "answers.json": "203af880744195ded8c555b6f6184580a3e2efc5342789d55ac2437b4933cc81",
+    "question.json": "dd56753f53f9a00be55998bfe374f7065d80cff1d1d10b0d518ea8e063423485"
+  }
+}

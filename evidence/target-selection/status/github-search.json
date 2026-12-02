@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-02 12:03:50 UTC",
+  "tool": "mcp__codex_apps__github_search_prs",
+  "arguments": {
+    "query": "\"469530\"",
+    "repository_full_name": "lefttosolve2/open-math-agents",
+    "state": "all",
+    "topn": 20
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "issues": []
+    },
+    "isError": false
+  }
+}

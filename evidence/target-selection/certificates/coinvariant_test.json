@@ -1,0 +1,984 @@
+{
+  "n": 4,
+  "shape_chain": [
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "basis": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      0,
+      3
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      1
+    ],
+    [
+      0,
+      1,
+      2,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ],
+  "representation_relation_checks": 25,
+  "idempotents": "both normalized Young orders and seminormal until first obstruction",
+  "results": [
+    {
+      "mode": "row-column",
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "row-column",
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "row-column",
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "polynomial_span_dimension": 8,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "row-column",
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "row-column",
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "polynomial_span_dimension": 8,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "row-column",
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "row-column",
+      "T": [
+        [
+          0,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_span_dimension": 4,
+      "linear_pairs_tested": 32,
+      "outside_count": 8,
+      "first_outside": [
+        {
+          "S_index": 0,
+          "i": 1,
+          "j": 1,
+          "nonzero_remainder_coordinate": 26,
+          "value": "1/12"
+        }
+      ]
+    },
+    {
+      "mode": "row-column",
+      "T": [
+        [
+          0,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "row-column",
+      "T": [
+        [
+          0,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "R": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "column-row",
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "column-row",
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "column-row",
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "polynomial_span_dimension": 6,
+      "linear_pairs_tested": 32,
+      "outside_count": 16,
+      "first_outside": [
+        {
+          "S_index": 0,
+          "i": 1,
+          "j": 1,
+          "nonzero_remainder_coordinate": 27,
+          "value": "1/48"
+        }
+      ]
+    },
+    {
+      "mode": "column-row",
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "column-row",
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "column-row",
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "column-row",
+      "T": [
+        [
+          0,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "column-row",
+      "T": [
+        [
+          0,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "column-row",
+      "T": [
+        [
+          0,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "R": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "polynomial_span_dimension": 9,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "seminormal",
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_span_dimension": 8,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "seminormal",
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "polynomial_span_dimension": 8,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "seminormal",
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "polynomial_span_dimension": 6,
+      "linear_pairs_tested": 32,
+      "outside_count": 8,
+      "first_outside": [
+        {
+          "S_index": 0,
+          "i": 3,
+          "j": 1,
+          "nonzero_remainder_coordinate": 38,
+          "value": "1/32"
+        }
+      ]
+    },
+    {
+      "mode": "seminormal",
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_span_dimension": 8,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "seminormal",
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "polynomial_span_dimension": 8,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "seminormal",
+      "T": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "R": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "polynomial_span_dimension": 8,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "seminormal",
+      "T": [
+        [
+          0,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_span_dimension": 4,
+      "linear_pairs_tested": 32,
+      "outside_count": 12,
+      "first_outside": [
+        {
+          "S_index": 0,
+          "i": 1,
+          "j": 1,
+          "nonzero_remainder_coordinate": 26,
+          "value": "1/33"
+        }
+      ]
+    },
+    {
+      "mode": "seminormal",
+      "T": [
+        [
+          0,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "polynomial_span_dimension": 8,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    },
+    {
+      "mode": "seminormal",
+      "T": [
+        [
+          0,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "R": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "polynomial_span_dimension": 8,
+      "linear_pairs_tested": 32,
+      "outside_count": 0,
+      "first_outside": []
+    }
+  ],
+  "elapsed_seconds": 2.1594133377075195
+}

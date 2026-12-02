@@ -1,0 +1,5 @@
+# Confirmed source display error, separate from target resolution
+
+**Cho–Huh–Nam, arXiv:1907.09722v1, printed p.5, Eq.(3), matrix A(alpha).** The rendered page (`1907.09722-p5.png`) confirms the q0 branch is printed under `j-i=1`, while the first branch is `i<=j`. The second condition overlaps the upper-triangular branch and leaves the immediate subdiagonal zero. For alpha=(1,1), any precedence interpretation has diagonal q1,q1 and lower-left0, so the determinant is q1^2. But Proposition2.6 Eq.(6) on the same page gives `r_(1,1)=q1^2-q2`, and transpose invariance Eq.(4) gives `r_(1,1)=r_(2)=q2`; Proposition2.4 gives q1^2=2q2. For example at one variable x, q1=2x,q2=2x^2, so the printed determinant is4x^2 while the ribbon function is2x^2.
+
+The standard intended subdiagonal branch is `i-j=1`. This is a confirmed matrix-display typo in the arXivv1, not a failure of the Schur-Q ribbon positivity conjectures and not a new problem resolution. The fresh canonical arXiv page lists onlyv1,23July2019. The2021 journal matrix display was not inspected, so no claim is made about whether its copy corrects this typo.
