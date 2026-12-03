@@ -1,5 +1,11 @@
 # A parabolic obstruction to polynomial collapse between Young idempotents
 
+## AI usage disclaimer
+
+All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in Bimodule String Diagrams and the Generalized Mackey Decomposition.
+
+**✓ Lean verified**: native Steps 2–4; all 20 endpoints.
+
 A complete negative answer to the universal polynomial-existence question in [MathOverflow469530](https://mathoverflow.net/questions/469530), listed as [LeftToSolve mo-469530](https://lefttosolve.com/p/mo-469530). The four-strand counterexample satisfies a saturated dominance chain and works separately for normalized row-column and seminormal Young idempotents.
 
 [Published English PDF](https://getcurious.cc/downloads/young-idempotent-polynomial-obstruction.pdf) · [Repository PDF](english/young-idempotent-polynomial-obstruction.pdf) · [LaTeX source](english/young-idempotent-polynomial-obstruction.tex) · [Exact certificate reproduction](english/README.md) · [Original-source and status assessment](evidence/target-selection/ASSESSMENT.md)
@@ -86,3 +92,7 @@ The proofs use [mathlib](https://github.com/leanprover-community/mathlib4); see 
 - evidence/: reviews, compiler diagnostics and axiom audits.
 
 Run `lake update`, `lake exe cache get`, then `lake build`. The workflow additionally checks each declaration's axioms, permitting only propext, Classical.choice and Quot.sound.
+
+## English disclosure revision
+
+The [editorial revision receipt](publication/ai-usage-disclaimer/revision.json) records the current PDF and source hashes. The mathematical bodies and all tracked Lean sources are unchanged. Earlier review, build and publication hashes describe their historical snapshots.

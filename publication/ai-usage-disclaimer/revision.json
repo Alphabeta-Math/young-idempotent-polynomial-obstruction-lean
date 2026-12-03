@@ -1,0 +1,43 @@
+{
+  "recorded_at_utc": "2026-12-03T12:04:58.659846+00:00",
+  "change": "Owner-requested AI usage disclaimer immediately after Abstract and tick before Lean verified.",
+  "disclaimer": "All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in Bimodule String Diagrams and the Generalized Mackey Decomposition.",
+  "editorial_revision_only": true,
+  "lean_sources_changed": false,
+  "tracked_lean_files": 270,
+  "tracked_lean_tree_sha256": "07741cf8bc72bafe9fc86a654d497466cd1e945c6c2f7e220927c4e86f5f115a",
+  "mathematical_bodies_changed": false,
+  "proof_evidence": "Existing native or standalone compile, axiom and dependency checks; no new proof checks are claimed by rebuilding PDFs.",
+  "historical_hashes": "Earlier source-freeze, English review and publication receipts identify their recorded Git snapshots.",
+  "tex_build_environment": "TeX Live 2025, user-local data packages via TEXMFHOME; SOURCE_DATE_EPOCH=1796256000.",
+  "papers": [
+    {
+      "source": "english/young-idempotent-polynomial-obstruction.tex",
+      "slug": "young-idempotent-polynomial-obstruction",
+      "scope": "native Steps 2–4; all 20 endpoints",
+      "before_commit": "9ed0b4a8dbb1160b851a7380d3e69403bf26a218",
+      "before_source_sha256": "de3ff9fc93ef137d08060f4d240eb19f40456b443c14bc0fa97def885a6f3989",
+      "before_pdf_sha256": "27448204b97de76b92899f72660ff6a308825bd45a7c42fbd069ae38ca7f44f9",
+      "mathematical_body_sha256": "df891be4b0ff17a63df89d9bca801e7407f121be2f852c24a986118974bc546e",
+      "source_sha256": "65cc9a960676f13ad2ed17d0f8ad1e447280d3d8e06e9f3be056bbeb3e31cf2e",
+      "engine": "pdflatex",
+      "pdf_sha256": "07990e5724f0a1dffcbbd26e61abbc8f623a1c74d4bd89f8b51f85f06cb681ea",
+      "pdf_bytes": 351584,
+      "build_command": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "young-idempotent-polynomial-obstruction.tex"
+      ],
+      "passes": 3,
+      "build_warnings": [
+        "Underfull \\hbox (badness 1087) in paragraph at lines 41--56"
+      ],
+      "pages": 9,
+      "pdf_text_disclaimer_verified": true,
+      "pdf_tick_verified": true,
+      "build_log": "publication/ai-usage-disclaimer/young-idempotent-polynomial-obstruction-build.log.gz",
+      "build_log_sha256": "2b0914954ceb29b681c8cdf3afb9b80a89dfe0d45d681b821ccbe4e813990b37"
+    }
+  ]
+}

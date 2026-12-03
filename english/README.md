@@ -1,6 +1,6 @@
 # English paper and exact certificates
 
-The current manuscript is `young-idempotent-polynomial-obstruction.tex`; its compiled nine-page PDF has the same basename. Author: Ian Xiao. The current version uses the short title-page credit requested by the author. `../english-source-review/ai-credit-title-update.json` records its hashes and confirms that restoring the original author/date block restores the verified mathematical manuscript exactly.
+The current manuscript is `young-idempotent-polynomial-obstruction.tex`; its compiled PDF has the same basename. Author: Ian Xiao. The current version includes the author’s requested AI usage disclaimer immediately after the abstract and a ticked Lean verification label. `../english-source-review/ai-credit-title-update.json` records the earlier title-credit revision’s hashes and confirms that restoring the original author/date block restores the verified mathematical manuscript exactly.
 
 Build from the repository root with a standard TeX Live installation containing `amsmath`, `amsthm`, `mathtools`, `booktabs`, `microtype`, `tikz`, and `hyperref`:
 
@@ -22,3 +22,5 @@ These commands reproduce the two four-row tables, all twenty zero selected rows 
 The mathematical scope is the full negative answer to universal polynomial collapse under the declared row-column convention, with a separate seminormal negative result. The paper retains every positive size, tight chain, standard tableau, and unrestricted polynomial degree in its positive statement. It does not claim to resolve the source's unspecified Koszulity program or a rational-localization classification.
 
 Source snapshots, bounded reading limits, owner-language attribution, the main-result inventory, final compilation log, extracted text, and exact hashes are in `../english-source-review/`. Source question text is credited to Fan Zhou under CC BY-SA 4.0. The native workflow separately owns Lean proof planning, authoring, and verification.
+
+The [disclaimer revision receipt](../publication/ai-usage-disclaimer/revision.json) records the current source/PDF hashes and unchanged mathematical body. Earlier review and build hashes identify their historical snapshots.
