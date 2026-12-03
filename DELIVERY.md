@@ -10,7 +10,7 @@ The displayed universal polynomial-collapse question has a complete negative ans
 - [Source fidelity](submission/notes/source-fidelity.md)
 - [Consulted-literature findings, corrections, and dismissed finding](docs/consulted-source-findings.md)
 
-Native Steps 2–4, the complete twenty-module Lake build, and final artifact/axiom audits passed on Lean 4.36.0-rc2. The exact upstream statement and disproof passed the trusted local checker on Lean 4.33.1. Only `propext`, `Classical.choice`, and `Quot.sound` occur in the completed proofs. The LeftToSolve statement has its mandated single intentional placeholder; the disproof refers only to its type.
+Lean verification, the complete twenty-module Lake build, and final artifact/axiom audits passed on Lean 4.36.0-rc2. The exact upstream statement and disproof passed the trusted local checker on Lean 4.33.1. Only `propext`, `Classical.choice`, and `Quot.sound` occur in the completed proofs. The LeftToSolve statement has its mandated single intentional placeholder; the disproof refers only to its type.
 
 The source-status assessment found no posted answer or prior full resolution; fresh pre-submission checks again found zero MathOverflow answers and no matching open PR. This is not a claim about unpublished work. The source's unspecified Koszulity motivation is outside the displayed polynomial-existence question solved here.
 

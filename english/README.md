@@ -23,4 +23,4 @@ The mathematical scope is the full negative answer to universal polynomial colla
 
 Source snapshots, bounded reading limits, owner-language attribution, the main-result inventory, final compilation log, extracted text, and exact hashes are in `../english-source-review/`. Source question text is credited to Fan Zhou under CC BY-SA 4.0. The native workflow separately owns Lean proof planning, authoring, and verification.
 
-The [disclaimer revision receipt](../publication/ai-usage-disclaimer/citation-revision.json) records the current source/PDF hashes and unchanged mathematical body. Earlier review and build hashes identify their historical snapshots.
+The [disclaimer revision receipt](../publication/ai-usage-disclaimer/simple-status-revision.json) records the current source/PDF hashes and unchanged mathematical body. Earlier review and build hashes identify their historical snapshots.

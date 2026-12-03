@@ -4,7 +4,7 @@
 
 All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in [Bimodule String Diagrams and the Generalized Mackey Decomposition](https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean).
 
-**✓ Lean verified**: native Steps 2–4; all 20 endpoints.
+**✓ Lean verified.**
 
 A complete negative answer to the universal polynomial-existence question in [MathOverflow469530](https://mathoverflow.net/questions/469530), listed as [LeftToSolve mo-469530](https://lefttosolve.com/p/mo-469530). The four-strand counterexample satisfies a saturated dominance chain and works separately for normalized row-column and seminormal Young idempotents.
 
@@ -12,7 +12,7 @@ A complete negative answer to the universal polynomial-existence question in [Ma
 
 The paper uses Ian Xiao’s evaluated string-diagram language and the sign/trivial projectors for the parabolic subgroup S3⊂S4. It distinguishes eligible group labels from explicitly defined polynomial Hecke decorations. This answers the displayed polynomial-collapse question; the source author’s unspecified Koszulity motivation is separate.
 
-The nine-page English proof and exact rational certificates are complete. All 20 native Lean endpoints passed two independent translation reviews, compilation, and recursive axiom audits permitting only `propext`, `Classical.choice`, and `Quot.sound`. The continuing Step 4 coordinator verified the actual compiled proof links. The complete graph, source provenance, reviews, and compiler receipts are retained in this repository.
+The nine-page English proof and exact rational certificates are complete. All 20 native Lean endpoints passed two independent translation reviews, compilation, and recursive axiom audits permitting only `propext`, `Classical.choice`, and `Quot.sound`. The proof coordinator verified the actual compiled proof links. The complete graph, source provenance, reviews, and compiler receipts are retained in this repository.
 
 Only the main branch is used. Lean and Mathlib are pinned; the applicable owner diagram core is source-pinned with an existing compiled artifact archive and a successful import/axiom audit. Staging an upstream artifact is not native endpoint proof credit.
 
@@ -95,4 +95,4 @@ Run `lake update`, `lake exe cache get`, then `lake build`. The workflow additio
 
 ## English disclosure revision
 
-The [editorial revision receipt](publication/ai-usage-disclaimer/citation-revision.json) records the current PDF and source hashes. The mathematical bodies and all tracked Lean sources are unchanged. Earlier review, build and publication hashes describe their historical snapshots.
+The [editorial revision receipt](publication/ai-usage-disclaimer/simple-status-revision.json) records the current PDF and source hashes. The mathematical bodies and all tracked Lean sources are unchanged. Earlier review, build and publication hashes describe their historical snapshots.

@@ -1,0 +1,55 @@
+{
+  "recorded_at_utc": "2026-12-03T12:55:15.786244+00:00",
+  "change": "Use plain Lean verified status in PDFs and current reader-facing documentation; omit internal workflow stage numbers.",
+  "lean_sources_changed": false,
+  "mathematical_statements_and_proofs_changed": false,
+  "citation_url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean",
+  "previous_citation_revision": "publication/ai-usage-disclaimer/citation-revision.json",
+  "papers": [
+    {
+      "source": "english/young-idempotent-polynomial-obstruction.tex",
+      "slug": "young-idempotent-polynomial-obstruction",
+      "scope": "Lean-verified results of the paper",
+      "before_commit": "9ed0b4a8dbb1160b851a7380d3e69403bf26a218",
+      "before_source_sha256": "de3ff9fc93ef137d08060f4d240eb19f40456b443c14bc0fa97def885a6f3989",
+      "before_pdf_sha256": "27448204b97de76b92899f72660ff6a308825bd45a7c42fbd069ae38ca7f44f9",
+      "mathematical_body_sha256": "df891be4b0ff17a63df89d9bca801e7407f121be2f852c24a986118974bc546e",
+      "source_sha256": "358d99a4776ebe9d26e6f75ff7c01681dc60bcff19d0685b8b8c2e8200513ccd",
+      "engine": "pdflatex",
+      "pdf_sha256": "32721241500179e2673555fc2558f80c79c15bdd4feb67081149d1e156e320ad",
+      "pdf_bytes": 351624,
+      "build_command": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "young-idempotent-polynomial-obstruction.tex"
+      ],
+      "passes": 3,
+      "build_warnings": [
+        "Underfull \\hbox (badness 1087) in paragraph at lines 41--56"
+      ],
+      "pages": 9,
+      "pdf_text_disclaimer_verified": true,
+      "pdf_tick_verified": true,
+      "build_log": "publication/ai-usage-disclaimer/young-idempotent-polynomial-obstruction-build.log.gz",
+      "build_log_sha256": "2b0914954ceb29b681c8cdf3afb9b80a89dfe0d45d681b821ccbe4e813990b37",
+      "citation_previous_commit": "0599b9b53e8f4ef92ec7f635e8fbba72cdf863d9",
+      "citation_previous_source_sha256": "65cc9a960676f13ad2ed17d0f8ad1e447280d3d8e06e9f3be056bbeb3e31cf2e",
+      "citation_previous_pdf_sha256": "07990e5724f0a1dffcbbd26e61abbc8f623a1c74d4bd89f8b51f85f06cb681ea",
+      "citation_key": "xiao",
+      "citation_url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean",
+      "citation_build_log": "publication/ai-usage-disclaimer/young-idempotent-polynomial-obstruction-citation-build.log.gz",
+      "citation_build_log_sha256": "197b94ccda2a138ae79f6595918439af5b0c854441ef0af3ccd3a6efa2bc6527",
+      "mathematical_statements_and_proofs_sha256": "2cd404f45020b28d0c69773ba9a0ef11cc1b1d97f86d89249bb75e5e1f214948",
+      "disclaimer_citation_verified": true,
+      "github_bibliography_link_verified": true,
+      "status_previous_commit": "fde042b8eafed7488e147fb6147047d2da74dc91",
+      "status_previous_source_sha256": "9dd1a8c6846612ec735bbc14ad8aca85b457297ce135d118cd6b090aeaa22bcf",
+      "status_previous_pdf_sha256": "6d7fb1a3c31b4d5dc9001a6e4a653af858476d37c3ac400fda62487ec219b711",
+      "simple_status_build_log": "publication/ai-usage-disclaimer/young-idempotent-polynomial-obstruction-simple-status-build.log.gz",
+      "simple_status_build_log_sha256": "a19710c903708113a8ab2d53387c40e45aabc4dd70bdf7ea2256b780b029ac7b",
+      "verification_status_simplified": true,
+      "proof_environment_blocks_unchanged": true
+    }
+  ]
+}
