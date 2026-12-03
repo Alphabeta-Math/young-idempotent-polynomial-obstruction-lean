@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-03T03:59:00.011542+00:00",
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "pull request create failed: HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)\n",
+  "method": "gh pr create from canonical fork-tracking local branch, head inferred"
+}

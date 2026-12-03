@@ -1,0 +1,20 @@
+[
+  {
+    "case": "web_compare",
+    "status": 500,
+    "bytes": 164854,
+    "title": "Server Error &middot; GitHub",
+    "diff_files": [],
+    "contains_create_pr": false,
+    "error_phrases": []
+  },
+  {
+    "case": "raw_diff",
+    "status": 500,
+    "bytes": 164854,
+    "title": "Server Error &middot; GitHub",
+    "diff_files": [],
+    "contains_create_pr": false,
+    "error_phrases": []
+  }
+]

@@ -12,8 +12,8 @@ RUNTIME = ROOT / 'submission/official-checker/runtime'
 STATUS = ROOT / 'submission/upstream/pr-status.json'
 REPO = 'lefttosolve2/open-math-agents'
 OWNER = 'Alphabeta-Math'
-BRANCH = 'mo-469530-verified-20261203'
-OLD_BRANCH = 'mo-469530-young-collapse-20261203'
+BRANCH = 'mo-469530-clean-20261203'
+OLD_BRANCHES = ('mo-469530-verified-20261203', 'mo-469530-young-collapse-20261203')
 TIMER = 'young-collapse-pr-retry.timer'
 FILES = {
     'statements/mo-469530.lean': ('submission/StatementCandidate.lean',
@@ -24,15 +24,24 @@ FILES = {
 
 
 def gh(*args):
-    r = subprocess.run(['gh', 'api', *args], text=True, capture_output=True, timeout=75)
+    r = subprocess.run(['gh', 'api', '--include', *args], text=True, capture_output=True, timeout=75)
+    headers, separator, body = r.stdout.partition('\n\n')
     if r.returncode:
-        raise RuntimeError(r.stderr.strip() or r.stdout[:1000] or 'Empty GitHub response')
-    return json.loads(r.stdout)
+        details = [line for line in headers.splitlines()
+                   if line.startswith('HTTP/') or line.lower().startswith('x-github-request-id:')]
+        details.append(r.stderr.strip() or 'Empty GitHub response')
+        raise RuntimeError('; '.join(details))
+    if not separator:
+        raise RuntimeError('GitHub returned no HTTP response body')
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(f'GitHub returned invalid or empty JSON ({headers.splitlines()[0]})') from error
 
 
 def lookup():
     found = []
-    for branch in (BRANCH, OLD_BRANCH):
+    for branch in (BRANCH, *OLD_BRANCHES):
         found += gh('--method', 'GET', f'repos/{REPO}/pulls',
                     '-f', f'head={OWNER}:{branch}', '-f', 'state=all', '-F', 'per_page=20')
     if len(found) > 1:

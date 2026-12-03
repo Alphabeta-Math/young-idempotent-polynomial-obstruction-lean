@@ -2,12 +2,14 @@
   "status": "pending_github",
   "pr_created": false,
   "attempts": 1,
-  "error": "unexpected end of JSON input",
-  "head": "Alphabeta-Math:mo-469530-verified-20261203",
+  "error": "GitHub comparison HTTP 500 with empty JSON body; PR creation HTTP 502.",
+  "head": "Alphabeta-Math:mo-469530-clean-20261203",
   "automatic_retry_limit": 12,
-  "checked_at": "2026-12-03T03:04:09.477493+00:00",
+  "checked_at": "2026-12-03T04:01:29.773507+00:00",
   "automatic_retry_active": false,
-  "latest_attempt": "User-requested single retry: CLI GraphQL internal error, then guarded REST empty/invalid response; post-error lookup found no PR.",
+  "latest_attempt": "Clean non-shallow branch, canonical fork-tracking gh pr create; no PR found after failure.",
   "github_status_at_attempt": "All Systems Operational",
-  "graphql_request_id": "E194:17BF11:155ECF:20DE31:6B10DBC7"
+  "graphql_request_id": "E194:17BF11:155ECF:20DE31:6B10DBC7",
+  "head_sha": "12aceecbe6205d2146e9238c1d4e6ca02e2b7a90",
+  "diagnosis": "upstream/diagnosis.md"
 }

@@ -1,0 +1,50 @@
+[
+  {
+    "case": "fork-identical",
+    "code": 1,
+    "http": "HTTP/2.0 502 Bad Gateway",
+    "body_bytes": 32,
+    "status": null,
+    "ahead_by": null,
+    "behind_by": null,
+    "total_commits": null,
+    "message": "Server Error",
+    "files": 0
+  },
+  {
+    "case": "upstream-identical",
+    "code": 1,
+    "http": "HTTP/2.0 502 Bad Gateway",
+    "body_bytes": 32,
+    "status": null,
+    "ahead_by": null,
+    "behind_by": null,
+    "total_commits": null,
+    "message": "Server Error",
+    "files": 0
+  },
+  {
+    "case": "project-identical",
+    "code": 0,
+    "http": "HTTP/2.0 200 OK",
+    "body_bytes": 8273,
+    "status": "identical",
+    "ahead_by": 0,
+    "behind_by": 0,
+    "total_commits": 0,
+    "message": null,
+    "files": 0
+  },
+  {
+    "case": "project-one-commit",
+    "code": 0,
+    "http": "HTTP/2.0 200 OK",
+    "body_bytes": 28421,
+    "status": "ahead",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "total_commits": 2,
+    "message": null,
+    "files": 8
+  }
+]

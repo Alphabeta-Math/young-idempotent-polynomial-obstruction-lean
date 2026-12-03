@@ -1,0 +1,38 @@
+{
+  "time": "2026-12-03T04:00:27.579847+00:00",
+  "tests": [
+    {
+      "ip": "140.82.112.5",
+      "returncode": 0,
+      "headers": "HTTP/1.1 500 Internal Server Error\nDate: Thu, 03 Dec 2026 04:00:24 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 0\nX-GitHub-Media-Type: github.v3; format=json\nx-github-api-version-selected: 2022-11-28\nAccess-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\nAccess-Control-Allow-Origin: *\nStrict-Transport-Security: max-age=31536000; includeSubdomains; preload\nX-Frame-Options: deny\nX-Content-Type-Options: nosniff\nX-XSS-Protection: 0\nReferrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin\nContent-Security-Policy: default-src 'none'\nVary: Accept-Encoding, Accept, X-Requested-With\nServer: github.com\nX-RateLimit-Limit: 60\nX-RateLimit-Remaining: 59\nX-RateLimit-Used: 1\nX-RateLimit-Resource: core\nX-RateLimit-Reset: 1796274016\nX-GitHub-Request-Id: E17A:2AE73F:AEB2B5:223B518:6B10E950\nx-github-edge-region: iad",
+      "stderr": "",
+      "detail": {
+        "body_bytes": 0,
+        "prefix": ""
+      }
+    },
+    {
+      "ip": "20.205.243.168",
+      "returncode": 0,
+      "headers": "HTTP/1.1 500 Internal Server Error\nDate: Thu, 03 Dec 2026 04:00:23 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 0\nX-GitHub-Media-Type: github.v3; format=json\nx-github-api-version-selected: 2022-11-28\nAccess-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\nAccess-Control-Allow-Origin: *\nStrict-Transport-Security: max-age=31536000; includeSubdomains; preload\nX-Frame-Options: deny\nX-Content-Type-Options: nosniff\nX-XSS-Protection: 0\nReferrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin\nContent-Security-Policy: default-src 'none'\nVary: Accept-Encoding, Accept, X-Requested-With\nServer: github.com\nX-RateLimit-Limit: 60\nX-RateLimit-Remaining: 59\nX-RateLimit-Used: 1\nX-RateLimit-Resource: core\nX-RateLimit-Reset: 1796274016\nX-GitHub-Request-Id: E17E:20B5E5:51EAF1:7F4B63:6B10E950\nx-github-edge-region: southeastasia",
+      "stderr": "",
+      "detail": {
+        "body_bytes": 0,
+        "prefix": ""
+      }
+    },
+    {
+      "ip": "4.228.31.149",
+      "returncode": 0,
+      "headers": "HTTP/1.1 502 Bad Gateway\nDate: Thu, 03 Dec 2026 04:00:27 GMT\nContent-Type: application/json\nContent-Length: 32\nETag: \"6b10d785-20\"\nVary: Accept-Encoding, Accept, X-Requested-With\nServer: github.com\nX-RateLimit-Limit: 60\nX-RateLimit-Remaining: 59\nX-RateLimit-Used: 1\nX-RateLimit-Resource: core\nX-RateLimit-Reset: 1796274016\nX-GitHub-Request-Id: E18C:3BD72F:3119C4:51E251:6B10E950\nx-github-edge-region: brazilsouth",
+      "stderr": "",
+      "detail": {
+        "status": null,
+        "ahead_by": null,
+        "total_commits": null,
+        "message": "Server Error",
+        "files": []
+      }
+    }
+  ]
+}

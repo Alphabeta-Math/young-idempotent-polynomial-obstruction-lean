@@ -1,0 +1,16 @@
+{
+  "method": "Ordinary git commit from clean non-shallow sparse checkout; no alternates or borrowed index",
+  "branch": "mo-469530-clean-20261203",
+  "base": "af924c0fa627bdf7f5bf94785c14718b772213dc",
+  "commit": "12aceecbe6205d2146e9238c1d4e6ca02e2b7a90",
+  "files": [
+    {
+      "path": "statements/mo-469530.lean",
+      "sha256": "b6a71dd21bb03824cf4a8bd051c64c6e978905eb3daa41ad623f5a701e4242d4"
+    },
+    {
+      "path": "proofs/mo-469530.lean",
+      "sha256": "1120b6e20fe00504d2871544077a5fa5b32a0f78edeb6588c412a752a344edca"
+    }
+  ]
+}
